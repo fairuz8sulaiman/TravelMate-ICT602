@@ -1,3 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
+
+    <!-- ================================== -->
+    <!-- APPLICATION INFORMATION            -->
+    <!-- ================================== -->
+
     <string name="app_name">TravelMate</string>
+
+    <!-- ================================== -->
+    <!-- PREMIUM SPLASH SCREEN              -->
+    <!-- ================================== -->
+
+    <string name="premium_splash_tagline">Your journey starts here.</string>
+
+    <string name="premium_splash_loading">Getting things ready...</string>
+
+    <string name="premium_splash_project">JAVON GROUP</string>
+
+    <string name="premium_splash_version">Version 1.0</string>
+
+    <string name="premium_splash_logo_desc">TravelMate Smart Travel Companion official logo</string>
+
+    <!-- ================================== -->
+    <!-- EXISTING SPLASH SCREEN REFERENCES  -->
+    <!-- ================================== -->
+
+    <string name="splash_logo_description">@string/premium_splash_logo_desc</string>
+
+    <string name="splash_project">@string/premium_splash_project</string>
+
+    <string name="splash_version">@string/premium_splash_version</string>
+
 </resources>
