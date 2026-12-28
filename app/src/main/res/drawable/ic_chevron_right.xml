@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+    TravelMate - Chevron Right Vector Icon
+    ICT602 Group Project
+    JAVON GROUP
+
+    STEP 2F.6.9
+    Premium Chevron Right Outline Icon
+
+    Reusable for:
+    - My Journey Dashboard Card
+    - Profile Menu
+    - Account Settings
+    - About Page
+    - User Guide
+    - Other Clickable Menu Items
+-->
+
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Chevron Right Direction Indicator -->
+
+    <path
+        android:fillColor="@color/transparent"
+        android:strokeColor="@color/dashboard_gold"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M9,6
+            L15,12
+            L9,18" />
+
+</vector>

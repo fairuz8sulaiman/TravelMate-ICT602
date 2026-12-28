@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+    TravelMate - Voice Icon Background
+    ICT602 Group Project
+    JAVON GROUP
+
+    STEP 2F.5.5
+    Voice Translator Premium Icon Container
+-->
+
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <!-- Premium Emerald Green Background -->
+
+    <solid
+        android:color="@color/feature_voice_background" />
+
+    <!-- Rounded Icon Container -->
+
+    <corners
+        android:radius="12dp" />
+
+</shape>

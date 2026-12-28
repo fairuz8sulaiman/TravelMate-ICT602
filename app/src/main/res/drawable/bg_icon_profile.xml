@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+    TravelMate - Profile Icon Background
+    ICT602 Group Project
+    JAVON GROUP
+
+    STEP 2F.5.8
+    Premium Circular Profile Button
+    with Gold Ripple Effect
+-->
+
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/dashboard_ripple">
+
+    <!-- Profile Button Background -->
+
+    <item>
+
+        <shape android:shape="oval">
+
+            <!-- Deep Navy Background -->
+
+            <solid
+                android:color="@color/dashboard_profile_background" />
+
+            <!-- Subtle Circular Border -->
+
+            <stroke
+                android:width="1dp"
+                android:color="@color/dashboard_card_border" />
+
+        </shape>
+
+    </item>
+
+    <!-- Circular Ripple Mask -->
+
+    <item android:id="@android:id/mask">
+
+        <shape android:shape="oval">
+
+            <solid
+                android:color="@color/white" />
+
+        </shape>
+
+    </item>
+
+</ripple>

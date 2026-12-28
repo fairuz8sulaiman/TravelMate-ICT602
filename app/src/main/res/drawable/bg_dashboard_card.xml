@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+    TravelMate - Premium Dashboard Card
+    ICT602 Group Project
+    JAVON GROUP
+
+    STEP 2F.5.1
+    Rounded Card Background with Ripple Effect
+-->
+
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/dashboard_ripple">
+
+    <!-- Premium card background -->
+
+    <item>
+
+        <shape android:shape="rectangle">
+
+            <!-- Card surface colour -->
+
+            <solid
+                android:color="@color/dashboard_card_background" />
+
+            <!-- Rounded corners -->
+
+            <corners
+                android:radius="18dp" />
+
+            <!-- Subtle card border -->
+
+            <stroke
+                android:width="1dp"
+                android:color="@color/dashboard_card_border" />
+
+        </shape>
+
+    </item>
+
+    <!-- Ripple mask to retain rounded corners -->
+
+    <item android:id="@android:id/mask">
+
+        <shape android:shape="rectangle">
+
+            <solid
+                android:color="@color/white" />
+
+            <corners
+                android:radius="18dp" />
+
+        </shape>
+
+    </item>
+
+</ripple>

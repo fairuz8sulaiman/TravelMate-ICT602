@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+    TravelMate - Profile Vector Icon
+    ICT602 Group Project
+    JAVON GROUP
+
+    STEP 2F.6.6
+    Premium User Profile Outline Icon
+
+    Reusable for:
+    - Dashboard Header Profile Button
+    - Profile Bottom Navigation
+    - My Profile Page
+-->
+
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- User Head -->
+
+    <path
+        android:fillColor="@color/transparent"
+        android:strokeColor="@color/dashboard_profile_icon"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M12,3
+            A4,4 0,1 1,12 11
+            A4,4 0,1 1,12 3
+            Z" />
+
+    <!-- User Shoulders and Body -->
+
+    <path
+        android:fillColor="@color/transparent"
+        android:strokeColor="@color/dashboard_profile_icon"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M4,21
+            V19
+            C4,15.7 7.6,13 12,13
+            S20,15.7 20,19
+            V21" />
+
+</vector>

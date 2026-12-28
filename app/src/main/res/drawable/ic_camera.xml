@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+    TravelMate - Camera Translator Vector Icon
+    ICT602 Group Project
+    JAVON GROUP
+
+    STEP 2F.6.2
+    Premium Camera Outline Icon
+-->
+
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Outer Camera Body -->
+
+    <path
+        android:fillColor="@color/transparent"
+        android:strokeColor="@color/feature_camera_accent"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M4,6
+            H7
+            L9,3
+            H15
+            L17,6
+            H20
+            Q22,6 22,8
+            V19
+            Q22,21 20,21
+            H4
+            Q2,21 2,19
+            V8
+            Q2,6 4,6
+            Z" />
+
+    <!-- Inner Camera Lens -->
+
+    <path
+        android:fillColor="@color/transparent"
+        android:strokeColor="@color/feature_camera_accent"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M12,9
+            A4,4 0,1 1,12 17
+            A4,4 0,1 1,12 9
+            Z" />
+
+</vector>

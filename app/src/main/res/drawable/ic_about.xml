@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+    TravelMate - About Vector Icon
+    ICT602 Group Project
+    JAVON GROUP
+
+    STEP 2F.6.12
+    Premium Information Circle Outline Icon
+
+    Used for:
+    - Bottom Navigation About Menu
+    - Application Information
+    - About TravelMate Page
+-->
+
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Outer Information Circle -->
+
+    <path
+        android:fillColor="@color/transparent"
+        android:strokeColor="@color/navigation_selected"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M12,2
+            A10,10 0,1 1,12 22
+            A10,10 0,1 1,12 2
+            Z" />
+
+    <!-- Information Symbol Vertical Line -->
+
+    <path
+        android:fillColor="@color/transparent"
+        android:strokeColor="@color/navigation_selected"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M12,11
+            V17" />
+
+    <!-- Information Symbol Dot -->
+
+    <path
+        android:fillColor="@color/navigation_selected"
+        android:pathData="M12,6
+            A1,1 0,1 1,12 8
+            A1,1 0,1 1,12 6
+            Z" />
+
+</vector>

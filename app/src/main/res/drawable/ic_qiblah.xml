@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+    TravelMate - Qiblah Finder Vector Icon
+    ICT602 Group Project
+    JAVON GROUP
+
+    STEP 2F.6.4
+    Premium Directional Compass Outline Icon
+-->
+
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Outer Compass Circle -->
+
+    <path
+        android:fillColor="@color/transparent"
+        android:strokeColor="@color/feature_qiblah_accent"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M12,2
+            A10,10 0,1 1,12 22
+            A10,10 0,1 1,12 2
+            Z" />
+
+    <!-- Inner Compass Direction Needle -->
+
+    <path
+        android:fillColor="@color/transparent"
+        android:strokeColor="@color/feature_qiblah_accent"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M16.5,7.5
+            L14,14
+            L7.5,16.5
+            L10,10
+            Z" />
+
+</vector>
