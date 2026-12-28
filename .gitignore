@@ -1,0 +1,51 @@
+# =====================================
+# TravelMate - ICT602 Group Project
+# Git Ignore Configuration
+# =====================================
+
+# Android Studio and IntelliJ
+*.iml
+.idea/
+.gradle/
+.kotlin/
+
+# Local configuration
+local.properties
+secrets.properties
+keystore.properties
+.env
+.env.*
+!.env.example
+
+# Build files
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+out/
+
+# Android application packages
+*.apk
+*.aab
+*.ap_
+
+# Firebase local configuration
+google-services.json
+
+# Private keys and credentials
+*.jks
+*.keystore
+*.pem
+*.key
+*service-account*.json
+*firebase-adminsdk*.json
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.log
+*.tmp
+*.bak
