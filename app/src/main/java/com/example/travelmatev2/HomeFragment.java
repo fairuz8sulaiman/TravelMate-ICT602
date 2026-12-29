@@ -20,7 +20,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
  * ICT602 Group Project
  * JAVON GROUP
  *
- * STEP 2F.9
+ * STEP 2F.9 / STEP 2G.17
  *
  * Responsibilities:
  * 1. Inflate the premium dashboard layout.
@@ -224,13 +224,10 @@ public class HomeFragment extends Fragment {
 
     private void openProfile() {
 
-        // Future implementation:
-        // Navigate to ProfileFragment.
-        // Display authenticated Firebase user.
-
-        showComingSoonDialog(
-                R.string.profile_title
-        );
+        if (getActivity() instanceof MainActivity) {
+            ((MainActivity) getActivity())
+                    .navigateToTab(R.id.nav_profile);
+        }
     }
 
     // ==========================================
@@ -328,14 +325,10 @@ public class HomeFragment extends Fragment {
 
     private void openMyJourney() {
 
-        // Future implementation:
-        // Navigate to TripsFragment.
-        // Create and manage travel itineraries.
-        // Store trip information in online database.
-
-        showComingSoonDialog(
-                R.string.trips_title
-        );
+        if (getActivity() instanceof MainActivity) {
+            ((MainActivity) getActivity())
+                    .navigateToTab(R.id.nav_trips);
+        }
     }
 
     // ==========================================
@@ -530,3 +523,4 @@ public class HomeFragment extends Fragment {
         super.onDestroyView();
     }
 }
+

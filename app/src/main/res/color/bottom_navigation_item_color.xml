@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+    TravelMate - Bottom Navigation Colour Selector
+    ICT602 Group Project
+    JAVON GROUP
+
+    STEP 2G.3
+    Premium Navy and Gold Navigation Colour States
+
+    Reuses existing application colour resources.
+-->
+
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Disabled navigation item -->
+
+    <item
+        android:state_enabled="false"
+        android:color="@color/dashboard_text_disabled" />
+
+
+    <!-- Selected navigation item -->
+
+    <item
+        android:state_checked="true"
+        android:color="@color/navigation_selected" />
+
+
+    <!-- Default unselected navigation item -->
+
+    <item
+        android:color="@color/navigation_unselected" />
+
+</selector>

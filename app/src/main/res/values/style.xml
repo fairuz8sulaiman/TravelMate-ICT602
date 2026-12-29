@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+    TravelMate - Reusable Application Styles
+    ICT602 Group Project
+    JAVON GROUP
+
+    STEP 2G.6
+    Premium Bottom Navigation Styling
+
+    Existing application themes and resources retained.
+-->
+
+<resources>
+
+    <!-- ====================================== -->
+    <!-- BOTTOM NAVIGATION - MAIN WIDGET        -->
+    <!-- ====================================== -->
+
+    <style
+        name="Widget.TravelMate.BottomNavigationView"
+        parent="Widget.Material3.BottomNavigationView">
+
+        <!-- Navigation background -->
+
+        <item name="android:background">
+            @drawable/bg_bottom_navigation
+        </item>
+
+        <item name="backgroundTint">
+            @null
+        </item>
+
+        <!-- Navigation elevation -->
+
+        <item name="android:elevation">
+            0dp
+        </item>
+
+        <!-- Navigation height -->
+
+        <item name="android:minHeight">
+            80dp
+        </item>
+
+        <!-- Navigation icon size -->
+
+        <item name="itemIconSize">
+            24dp
+        </item>
+
+        <!-- Icon colour state selector -->
+
+        <item name="itemIconTint">
+            @color/bottom_navigation_item_color
+        </item>
+
+        <!-- Label colour state selector -->
+
+        <item name="itemTextColor">
+            @color/bottom_navigation_item_color
+        </item>
+
+        <!-- Active label appearance -->
+
+        <item name="itemTextAppearanceActive">
+            @style/TextAppearance.TravelMate.Navigation.Active
+        </item>
+
+        <!-- Inactive label appearance -->
+
+        <item name="itemTextAppearanceInactive">
+            @style/TextAppearance.TravelMate.Navigation.Inactive
+        </item>
+
+        <!-- Always display navigation labels -->
+
+        <item name="labelVisibilityMode">
+            labeled
+        </item>
+
+        <!-- Maintain consistent item widths -->
+
+        <item name="itemHorizontalTranslationEnabled">
+            false
+        </item>
+
+        <!-- Navigation ripple effect -->
+
+        <item name="itemRippleColor">
+            @color/navigation_ripple
+        </item>
+
+        <!-- Premium active indicator -->
+
+        <item name="itemActiveIndicatorStyle">
+            @style/Widget.TravelMate.Navigation.ActiveIndicator
+        </item>
+
+    </style>
+
+
+    <!-- ====================================== -->
+    <!-- ACTIVE NAVIGATION LABEL                -->
+    <!-- ====================================== -->
+
+    <style
+        name="TextAppearance.TravelMate.Navigation.Active"
+        parent="TextAppearance.Material3.LabelMedium">
+
+        <item name="android:textSize">
+            12sp
+        </item>
+
+        <item name="android:fontFamily">
+            sans-serif-medium
+        </item>
+
+        <item name="android:textStyle">
+            normal
+        </item>
+
+        <item name="android:textAllCaps">
+            false
+        </item>
+
+        <item name="android:letterSpacing">
+            0
+        </item>
+
+    </style>
+
+
+    <!-- ====================================== -->
+    <!-- INACTIVE NAVIGATION LABEL              -->
+    <!-- ====================================== -->
+
+    <style
+        name="TextAppearance.TravelMate.Navigation.Inactive"
+        parent="TextAppearance.Material3.LabelMedium">
+
+        <item name="android:textSize">
+            11sp
+        </item>
+
+        <item name="android:fontFamily">
+            sans-serif
+        </item>
+
+        <item name="android:textStyle">
+            normal
+        </item>
+
+        <item name="android:textAllCaps">
+            false
+        </item>
+
+        <item name="android:letterSpacing">
+            0
+        </item>
+
+    </style>
+
+
+    <!-- ====================================== -->
+    <!-- NAVIGATION ACTIVE INDICATOR            -->
+    <!-- ====================================== -->
+
+    <style
+        name="Widget.TravelMate.Navigation.ActiveIndicator"
+        parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+
+        <!-- Indicator dimensions -->
+
+        <item name="android:width">
+            56dp
+        </item>
+
+        <item name="android:height">
+            32dp
+        </item>
+
+        <!-- Indicator background colour -->
+
+        <item name="android:color">
+            @color/navigation_indicator
+        </item>
+
+        <!-- Indicator shape -->
+
+        <item name="shapeAppearance">
+            @style/ShapeAppearance.TravelMate.NavigationIndicator
+        </item>
+
+    </style>
+
+
+    <!-- ====================================== -->
+    <!-- NAVIGATION INDICATOR SHAPE             -->
+    <!-- ====================================== -->
+
+    <style
+        name="ShapeAppearance.TravelMate.NavigationIndicator"
+        parent="ShapeAppearance.Material3.Corner.Full">
+
+        <item name="cornerFamily">
+            rounded
+        </item>
+
+        <item name="cornerSize">
+            16dp
+        </item>
+
+    </style>
+
+</resources>

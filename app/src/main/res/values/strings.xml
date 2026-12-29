@@ -1,22 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
+
+<!--
+    TravelMate - Application String Resources
+    ICT602 Group Project
+    JAVON GROUP
+
+    STEP 2G.2
+    Bottom Navigation String Resources
+
+    Existing Splash and Dashboard Resources Retained
+-->
+
 <resources>
 
-    <!-- ================================== -->
-    <!-- APPLICATION INFORMATION            -->
-    <!-- ================================== -->
+    <!-- ====================================== -->
+    <!-- APPLICATION INFORMATION                -->
+    <!-- ====================================== -->
 
     <string name="app_name">TravelMate</string>
-
     <string name="app_tagline">Smart Travel Companion</string>
-
     <string name="app_group_name">JAVON GROUP</string>
-
     <string name="app_version">Version 1.0</string>
 
-    <!-- ================================== -->
-    <!-- PREMIUM SPLASH SCREEN              -->
-    <!-- EXISTING RESOURCES - RETAINED      -->
-    <!-- ================================== -->
+
+    <!-- ====================================== -->
+    <!-- PREMIUM SPLASH SCREEN                  -->
+    <!-- ====================================== -->
 
     <string name="premium_splash_tagline">Your journey starts here.</string>
 
@@ -28,9 +37,8 @@
 
     <string name="premium_splash_logo_desc">TravelMate Smart Travel Companion official logo</string>
 
-    <!-- ================================== -->
-    <!-- EXISTING SPLASH SCREEN REFERENCES  -->
-    <!-- ================================== -->
+
+    <!-- Legacy Splash Resource Compatibility -->
 
     <string name="splash_logo_description">@string/premium_splash_logo_desc</string>
 
@@ -38,9 +46,10 @@
 
     <string name="splash_version">@string/premium_splash_version</string>
 
-    <!-- ================================== -->
-    <!-- MAIN DASHBOARD HEADER              -->
-    <!-- ================================== -->
+
+    <!-- ====================================== -->
+    <!-- MAIN DASHBOARD                         -->
+    <!-- ====================================== -->
 
     <string name="dashboard_brand_tagline">SMART TRAVEL COMPANION</string>
 
@@ -54,9 +63,10 @@
 
     <string name="dashboard_footer">Travel smarter. Explore further.</string>
 
-    <!-- ================================== -->
-    <!-- CURRENT LOCATION                   -->
-    <!-- ================================== -->
+
+    <!-- ====================================== -->
+    <!-- CURRENT LOCATION                       -->
+    <!-- ====================================== -->
 
     <string name="dashboard_location_title">CURRENT LOCATION</string>
 
@@ -74,9 +84,10 @@
 
     <string name="dashboard_location_refresh">Refresh location</string>
 
-    <!-- ================================== -->
-    <!-- TRAVEL ESSENTIALS                  -->
-    <!-- ================================== -->
+
+    <!-- ====================================== -->
+    <!-- TRAVEL ESSENTIALS                      -->
+    <!-- ====================================== -->
 
     <string name="dashboard_tools_title">Travel Essentials</string>
 
@@ -84,9 +95,10 @@
 
     <string name="dashboard_tools_description">Everything you need for a smarter journey.</string>
 
-    <!-- ================================== -->
-    <!-- CORE FEATURE 01 - GPS NAVIGATION   -->
-    <!-- ================================== -->
+
+    <!-- ====================================== -->
+    <!-- FEATURE 1 - SMART NAVIGATION           -->
+    <!-- ====================================== -->
 
     <string name="feature_navigation_title">Smart Navigation</string>
 
@@ -96,9 +108,10 @@
 
     <string name="feature_navigation_detail">Discover your current location, explore nearby places and navigate to your destination.</string>
 
-    <!-- ================================== -->
-    <!-- CORE FEATURE 02 - CAMERA           -->
-    <!-- ================================== -->
+
+    <!-- ====================================== -->
+    <!-- FEATURE 2 - CAMERA TRANSLATOR          -->
+    <!-- ====================================== -->
 
     <string name="feature_camera_title">Camera Translator</string>
 
@@ -108,9 +121,10 @@
 
     <string name="feature_camera_detail">Capture signs, menus and foreign text using your camera for text recognition and translation.</string>
 
-    <!-- ================================== -->
-    <!-- CORE FEATURE 03 - VOICE            -->
-    <!-- ================================== -->
+
+    <!-- ====================================== -->
+    <!-- FEATURE 3 - VOICE TRANSLATOR           -->
+    <!-- ====================================== -->
 
     <string name="feature_voice_title">Voice Translator</string>
 
@@ -120,9 +134,10 @@
 
     <string name="feature_voice_detail">Communicate across languages using two-way voice and text translation.</string>
 
-    <!-- ================================== -->
-    <!-- CORE FEATURE 04 - QIBLAH           -->
-    <!-- ================================== -->
+
+    <!-- ====================================== -->
+    <!-- FEATURE 4 - QIBLAH FINDER              -->
+    <!-- ====================================== -->
 
     <string name="feature_qiblah_title">Qiblah Finder</string>
 
@@ -132,9 +147,10 @@
 
     <string name="feature_qiblah_detail">Determine the Qiblah direction using your current location and device orientation.</string>
 
-    <!-- ================================== -->
-    <!-- MY JOURNEY                         -->
-    <!-- ================================== -->
+
+    <!-- ====================================== -->
+    <!-- MY JOURNEY DASHBOARD                   -->
+    <!-- ====================================== -->
 
     <string name="dashboard_journey_title">My Journey</string>
 
@@ -142,17 +158,10 @@
 
     <string name="dashboard_journey_description">Organise your travel itinerary</string>
 
-    <string name="trips_title">My Trips</string>
 
-    <string name="trips_empty_title">No upcoming trips</string>
-
-    <string name="trips_empty_description">Your future journeys will appear here.</string>
-
-    <string name="trips_create">Create a trip</string>
-
-    <!-- ================================== -->
-    <!-- BOTTOM NAVIGATION                  -->
-    <!-- ================================== -->
+    <!-- ====================================== -->
+    <!-- BOTTOM NAVIGATION                      -->
+    <!-- ====================================== -->
 
     <string name="nav_home">Home</string>
 
@@ -164,9 +173,85 @@
 
     <string name="nav_about">About</string>
 
-    <!-- ================================== -->
-    <!-- USER PROFILE                       -->
-    <!-- ================================== -->
+
+    <!-- Navigation Page Labels -->
+
+    <string name="nav_home_breadcrumb">TRAVELMATE / HOME</string>
+
+    <string name="nav_tools_breadcrumb">TRAVELMATE / TOOLS</string>
+
+    <string name="nav_trips_breadcrumb">TRAVELMATE / TRIPS</string>
+
+    <string name="nav_profile_breadcrumb">TRAVELMATE / PROFILE</string>
+
+    <string name="nav_about_breadcrumb">TRAVELMATE / ABOUT</string>
+
+
+    <!-- ====================================== -->
+    <!-- TOOLS PAGE                             -->
+    <!-- ====================================== -->
+
+    <string name="tools_title">@string/dashboard_tools_title</string>
+
+    <string name="tools_subtitle">@string/dashboard_tools_description</string>
+
+    <string name="tools_available_count">4 smart travel tools</string>
+
+    <string name="tools_core_features">Core Features</string>
+
+    <string name="tools_hardware_label">Mobile Hardware &amp; Sensors</string>
+
+    <string name="tools_open_feature">Open feature</string>
+
+    <string name="tools_feature_status">Currently under development</string>
+
+    <string name="tools_footer">Explore with confidence, wherever you go.</string>
+
+
+    <!-- ====================================== -->
+    <!-- TRIPS PAGE                             -->
+    <!-- ====================================== -->
+
+    <string name="trips_title">My Trips</string>
+
+    <string name="trips_subtitle">Plan, organise and enjoy your journeys.</string>
+
+    <string name="trips_empty_title">No upcoming trips</string>
+
+    <string name="trips_empty_description">Your future journeys will appear here.</string>
+
+    <string name="trips_create">Create a trip</string>
+
+    <string name="trips_upcoming">Upcoming Trips</string>
+
+    <string name="trips_past">Past Trips</string>
+
+    <string name="trips_destination">Destination</string>
+
+    <string name="trips_start_date">Start Date</string>
+
+    <string name="trips_end_date">End Date</string>
+
+    <string name="trips_notes">Travel Notes</string>
+
+    <string name="trips_edit">Edit Trip</string>
+
+    <string name="trips_delete">Delete Trip</string>
+
+    <string name="trips_save">Save Trip</string>
+
+    <string name="trips_delete_confirmation">Are you sure you want to delete this trip?</string>
+
+    <string name="trips_login_required">Log in to create and manage your trips.</string>
+
+    <string name="trips_development_message">Trip creation and online storage will be available in a later development phase.</string>
+
+    <string name="trips_footer">Every great journey begins with a plan.</string>
+
+
+    <!-- ====================================== -->
+    <!-- PROFILE PAGE                           -->
+    <!-- ====================================== -->
 
     <string name="profile_title">My Profile</string>
 
@@ -184,9 +269,38 @@
 
     <string name="profile_account_settings">Account Settings</string>
 
-    <!-- ================================== -->
-    <!-- ABOUT APPLICATION                  -->
-    <!-- ================================== -->
+    <string name="profile_subtitle">Manage your account and travel preferences.</string>
+
+    <string name="profile_guest_description">Sign in to personalise your travel experience.</string>
+
+    <string name="profile_settings_description">Available after authentication</string>
+
+    <string name="profile_personal_information">Personal Information</string>
+
+    <string name="profile_full_name">Full Name</string>
+
+    <string name="profile_email">Email Address</string>
+
+    <string name="profile_password">Password</string>
+
+    <string name="profile_confirm_password">Confirm Password</string>
+
+    <string name="profile_forgot_password">Forgot Password?</string>
+
+    <string name="profile_login_required">Please log in to access this feature.</string>
+
+    <string name="profile_login_development">Login will be connected to Firebase Authentication in a later development phase.</string>
+
+    <string name="profile_register_development">Account registration will be available in a later development phase.</string>
+
+    <string name="profile_logout_confirmation">Are you sure you want to log out?</string>
+
+    <string name="profile_footer">Your journey. Your preferences.</string>
+
+
+    <!-- ====================================== -->
+    <!-- ABOUT PAGE                             -->
+    <!-- ====================================== -->
 
     <string name="about_title">About TravelMate</string>
 
@@ -210,9 +324,91 @@
 
     <string name="about_copyright">Copyright © JAVON GROUP. All rights reserved.</string>
 
-    <!-- ================================== -->
-    <!-- USER FEEDBACK AND MESSAGES         -->
-    <!-- ================================== -->
+    <string name="about_subtitle">Learn more about TravelMate and its developers.</string>
+
+    <string name="about_project_information">Project Information</string>
+
+    <string name="about_project_title">TravelMate - Smart Travel Companion</string>
+
+    <string name="about_developer_description">Developed by JAVON GROUP for the ICT602 group project.</string>
+
+    <string name="about_team_members">Development Team</string>
+
+    <string name="about_member_fairuz" translatable="false">Fairuz</string>
+
+    <string name="about_member_syakir" translatable="false">Syakir</string>
+
+    <string name="about_member_faiz" translatable="false">Faiz</string>
+
+    <string name="about_member_nasrullah" translatable="false">Nasrullah</string>
+
+    <string name="about_github_description">View the public source code and project repository.</string>
+
+    <string name="about_open_github">Open GitHub Repository</string>
+
+    <string name="about_github_error">Unable to open the GitHub repository.</string>
+
+    <string name="about_technology">Application Technology</string>
+
+    <string name="about_technology_description">Developed using Java, XML, Android SDK and Material Components.</string>
+
+    <string name="about_feature_status">Core features are currently under development.</string>
+
+    <string name="about_footer">Designed for smarter and more confident travel.</string>
+
+
+    <!-- ====================================== -->
+    <!-- USER GUIDE                             -->
+    <!-- ====================================== -->
+
+    <string name="guide_title">How to Use TravelMate</string>
+
+    <string name="guide_intro">Use the bottom navigation menu to explore the application and access its travel tools.</string>
+
+    <string name="guide_home_title">1. Home Dashboard</string>
+
+    <string name="guide_home_description">Access your current location, travel essentials and journey shortcuts from the Home page.</string>
+
+    <string name="guide_tools_title">2. Travel Tools</string>
+
+    <string name="guide_tools_description">Open the Tools page to access the four core travel features.</string>
+
+    <string name="guide_navigation_title">Smart Navigation</string>
+
+    <string name="guide_navigation_description">Enable location services and grant location permission to discover your location and nearby places when this feature becomes available.</string>
+
+    <string name="guide_camera_title">Camera Translator</string>
+
+    <string name="guide_camera_description">Grant camera permission, capture foreign text and select your preferred translation language when this feature becomes available.</string>
+
+    <string name="guide_voice_title">Voice Translator</string>
+
+    <string name="guide_voice_description">Grant microphone permission, select your languages and speak to translate conversations when this feature becomes available.</string>
+
+    <string name="guide_qiblah_title">Qiblah Finder</string>
+
+    <string name="guide_qiblah_description">Enable location services and hold your device flat to determine the Qiblah direction when this feature becomes available.</string>
+
+    <string name="guide_trips_title">3. My Trips</string>
+
+    <string name="guide_trips_description">Use the Trips page to plan and organise your travel itineraries once online trip management is implemented.</string>
+
+    <string name="guide_profile_title">4. My Profile</string>
+
+    <string name="guide_profile_description">Use the Profile page to log in, register and manage your account once authentication is implemented.</string>
+
+    <string name="guide_about_title">5. About TravelMate</string>
+
+    <string name="guide_about_description">View application information, developer details, the user guide and the public GitHub repository.</string>
+
+    <string name="guide_show">Show User Guide</string>
+
+    <string name="guide_hide">Hide User Guide</string>
+
+
+    <!-- ====================================== -->
+    <!-- GENERAL MESSAGES                       -->
+    <!-- ====================================== -->
 
     <string name="message_loading">Please wait...</string>
 
@@ -230,9 +426,20 @@
 
     <string name="message_hardware_unavailable">This feature is not supported on your device.</string>
 
-    <!-- ================================== -->
-    <!-- COMMON BUTTONS                     -->
-    <!-- ================================== -->
+    <string name="message_success">Success</string>
+
+    <string name="message_warning">Warning</string>
+
+    <string name="message_confirmation">Confirmation</string>
+
+    <string name="message_not_available">This feature is not available yet.</string>
+
+    <string name="message_login_required">Login Required</string>
+
+
+    <!-- ====================================== -->
+    <!-- GENERAL BUTTONS                        -->
+    <!-- ====================================== -->
 
     <string name="button_ok">OK</string>
 
@@ -250,9 +457,22 @@
 
     <string name="button_settings">Open Settings</string>
 
-    <!-- ================================== -->
-    <!-- ACCESSIBILITY DESCRIPTIONS         -->
-    <!-- ================================== -->
+    <string name="button_create">Create</string>
+
+    <string name="button_edit">Edit</string>
+
+    <string name="button_delete">Delete</string>
+
+    <string name="button_confirm">Confirm</string>
+
+    <string name="button_open">Open</string>
+
+    <string name="button_learn_more">Learn More</string>
+
+
+    <!-- ====================================== -->
+    <!-- ACCESSIBILITY DESCRIPTIONS             -->
+    <!-- ====================================== -->
 
     <string name="desc_dashboard_logo">TravelMate official logo</string>
 
@@ -275,5 +495,31 @@
     <string name="desc_open_feature">Open feature</string>
 
     <string name="desc_github_icon">Open TravelMate GitHub repository</string>
+
+    <string name="desc_bottom_navigation">Main application navigation</string>
+
+    <string name="desc_nav_home">Open Home dashboard</string>
+
+    <string name="desc_nav_tools">Open travel tools</string>
+
+    <string name="desc_nav_trips">Open My Trips</string>
+
+    <string name="desc_nav_profile">Open My Profile</string>
+
+    <string name="desc_nav_about">Open About TravelMate</string>
+
+    <string name="desc_create_trip">Create a new travel itinerary</string>
+
+    <string name="desc_profile_avatar">User profile avatar</string>
+
+    <string name="desc_developer_information">View developer information</string>
+
+    <string name="desc_user_guide">View TravelMate user guide</string>
+
+    <string name="desc_expand_guide">Expand user guide</string>
+
+    <string name="desc_collapse_guide">Collapse user guide</string>
+
+    <string name="desc_external_link">Open external website</string>
 
 </resources>

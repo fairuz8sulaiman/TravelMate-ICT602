@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+    TravelMate - Bottom Navigation Background
+    ICT602 Group Project
+    JAVON GROUP
+
+    STEP 2G.4
+    Premium Navy Navigation Background
+
+    Existing colour resources reused.
+-->
+
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Top border background -->
+
+    <item>
+        <shape android:shape="rectangle">
+
+            <solid
+                android:color="@color/navigation_border" />
+
+        </shape>
+    </item>
+
+
+    <!-- Main navigation background -->
+
+    <item android:top="1dp">
+
+        <shape android:shape="rectangle">
+
+            <solid
+                android:color="@color/navigation_background" />
+
+        </shape>
+
+    </item>
+
+</layer-list>
