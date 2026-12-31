@@ -8,6 +8,7 @@ import android.view.View;
 import android.view.animation.DecelerateInterpolator;
 import android.widget.ImageView;
 
+import androidx.annotation.IdRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
@@ -17,634 +18,266 @@ import androidx.fragment.app.Fragment;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
-/**
- * TravelMate - About Fragment
- * ICT602 Group Project
- * JAVON GROUP
- *
- * STEP 2G.14
- * About Page Interaction Controller
- *
- * Responsibilities:
- * 1. Manage expandable information sections.
- * 2. Animate chevron indicators.
- * 3. Open the public GitHub repository.
- * 4. Handle external browser errors.
- * 5. Preserve section states during recreation.
- * 6. Support accessibility compatibility.
- * 7. Perform Fragment lifecycle cleanup.
- *
- * All existing resources are retained and reused.
- */
 public class AboutFragment extends Fragment {
 
-    // ==========================================
-    // SAVED INSTANCE STATE KEYS
-    // ==========================================
-
-    private static final String STATE_DEVELOPERS =
-            "state_developers_expanded";
-
-    private static final String STATE_USER_GUIDE =
-            "state_user_guide_expanded";
-
-    private static final String STATE_FEATURES =
-            "state_features_expanded";
-
-
-    // ==========================================
-    // ANIMATION CONFIGURATION
-    // ==========================================
+    private static final String STATE_DEVELOPERS = "state_developers_expanded";
+    private static final String STATE_USER_GUIDE = "state_user_guide_expanded";
+    private static final String STATE_FEATURES = "state_features_expanded";
 
     private static final long CHEVRON_DURATION = 200L;
-
     private static final float ROTATION_EXPANDED = -90f;
-
     private static final float ROTATION_COLLAPSED = 90f;
 
+    private final Section developers = new Section(
+            STATE_DEVELOPERS,
+            R.id.rowAboutDevelopers,
+            R.id.aboutDevelopersContent,
+            R.id.imgDevelopersChevron,
+            true);
 
-    // ==========================================
-    // DEFAULT SECTION STATES
-    // ==========================================
+    private final Section userGuide = new Section(
+            STATE_USER_GUIDE,
+            R.id.rowAboutUserGuide,
+            R.id.aboutUserGuideContent,
+            R.id.imgUserGuideChevron,
+            false);
 
-    private boolean developersExpanded = true;
+    private final Section features = new Section(
+            STATE_FEATURES,
+            R.id.rowAboutFeatures,
+            R.id.aboutFeaturesContent,
+            R.id.imgFeaturesChevron,
+            false);
 
-    private boolean userGuideExpanded = false;
-
-    private boolean featuresExpanded = false;
-
-
-    // ==========================================
-    // VIEW REFERENCES
-    // ==========================================
-
-    private View rowAboutDevelopers;
-
-    private View rowAboutUserGuide;
-
-    private View rowAboutFeatures;
-
-    private View aboutDevelopersContent;
-
-    private View aboutUserGuideContent;
-
-    private View aboutFeaturesContent;
-
-    private ImageView imgDevelopersChevron;
-
-    private ImageView imgUserGuideChevron;
-
-    private ImageView imgFeaturesChevron;
+    private final Section[] sections = {developers, userGuide, features};
 
     private View cardAboutGithub;
-
     private AlertDialog activeDialog;
-
-
-    // ==========================================
-    // FRAGMENT CONSTRUCTOR
-    // ==========================================
 
     public AboutFragment() {
         super(R.layout.fragment_about);
     }
 
-
-    // ==========================================
-    // RESTORE SAVED INSTANCE STATE
-    // ==========================================
-
     @Override
-    public void onCreate(
-            @Nullable Bundle savedInstanceState
-    ) {
-
+    public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
         if (savedInstanceState != null) {
-
-            developersExpanded =
-                    savedInstanceState.getBoolean(
-                            STATE_DEVELOPERS,
-                            true
-                    );
-
-            userGuideExpanded =
-                    savedInstanceState.getBoolean(
-                            STATE_USER_GUIDE,
-                            false
-                    );
-
-            featuresExpanded =
-                    savedInstanceState.getBoolean(
-                            STATE_FEATURES,
-                            false
-                    );
+            for (Section section : sections) {
+                section.expanded = savedInstanceState.getBoolean(
+                        section.stateKey, section.expanded);
+            }
         }
     }
-
-
-    // ==========================================
-    // FRAGMENT VIEW INITIALISATION
-    // ==========================================
 
     @Override
-    public void onViewCreated(
-            @NonNull View view,
-            @Nullable Bundle savedInstanceState
-    ) {
-
+    public void onViewCreated(@NonNull View view,
+                              @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        initialiseViews(view);
-
-        configureAccessibility(view);
-
-        applyInitialSectionStates();
-
-        configureClickListeners();
-    }
-
-
-    // ==========================================
-    // INITIALISE VIEW REFERENCES
-    // ==========================================
-
-    private void initialiseViews(
-            @NonNull View rootView
-    ) {
-
-        rowAboutDevelopers =
-                rootView.findViewById(
-                        R.id.rowAboutDevelopers
-                );
-
-        rowAboutUserGuide =
-                rootView.findViewById(
-                        R.id.rowAboutUserGuide
-                );
-
-        rowAboutFeatures =
-                rootView.findViewById(
-                        R.id.rowAboutFeatures
-                );
-
-        aboutDevelopersContent =
-                rootView.findViewById(
-                        R.id.aboutDevelopersContent
-                );
-
-        aboutUserGuideContent =
-                rootView.findViewById(
-                        R.id.aboutUserGuideContent
-                );
-
-        aboutFeaturesContent =
-                rootView.findViewById(
-                        R.id.aboutFeaturesContent
-                );
-
-        imgDevelopersChevron =
-                rootView.findViewById(
-                        R.id.imgDevelopersChevron
-                );
-
-        imgUserGuideChevron =
-                rootView.findViewById(
-                        R.id.imgUserGuideChevron
-                );
-
-        imgFeaturesChevron =
-                rootView.findViewById(
-                        R.id.imgFeaturesChevron
-                );
-
-        cardAboutGithub =
-                rootView.findViewById(
-                        R.id.cardAboutGithub
-                );
-    }
-
-
-    // ==========================================
-    // ACCESSIBILITY CONFIGURATION
-    // ==========================================
-
-    private void configureAccessibility(
-            @NonNull View rootView
-    ) {
-
         ViewCompat.setAccessibilityHeading(
-                rootView.findViewById(
-                        R.id.txtAboutTitle
-                ),
-                true
-        );
+                view.findViewById(R.id.txtAboutTitle), true);
 
-        ViewCompat.setAccessibilityHeading(
-                rowAboutDevelopers,
-                true
-        );
+        for (Section section : sections) {
+            section.bind(view);
 
-        ViewCompat.setAccessibilityHeading(
-                rowAboutUserGuide,
-                true
-        );
+            ViewCompat.setAccessibilityHeading(section.header, true);
+            ViewCompat.setScreenReaderFocusable(section.header, true);
 
-        ViewCompat.setAccessibilityHeading(
-                rowAboutFeatures,
-                true
-        );
-
-        ViewCompat.setScreenReaderFocusable(
-                rowAboutDevelopers,
-                true
-        );
-
-        ViewCompat.setScreenReaderFocusable(
-                rowAboutUserGuide,
-                true
-        );
-
-        ViewCompat.setScreenReaderFocusable(
-                rowAboutFeatures,
-                true
-        );
-
-        ViewCompat.setScreenReaderFocusable(
-                cardAboutGithub,
-                true
-        );
-
-        cardAboutGithub.setContentDescription(
-                getString(R.string.desc_github_icon)
-        );
-    }
-
-
-    // ==========================================
-    // APPLY INITIAL SECTION STATES
-    // ==========================================
-
-    private void applyInitialSectionStates() {
-
-        updateSection(
-                rowAboutDevelopers,
-                aboutDevelopersContent,
-                imgDevelopersChevron,
-                developersExpanded,
-                false
-        );
-
-        updateSection(
-                rowAboutUserGuide,
-                aboutUserGuideContent,
-                imgUserGuideChevron,
-                userGuideExpanded,
-                false
-        );
-
-        updateSection(
-                rowAboutFeatures,
-                aboutFeaturesContent,
-                imgFeaturesChevron,
-                featuresExpanded,
-                false
-        );
-    }
-
-
-    // ==========================================
-    // CONFIGURE CLICK LISTENERS
-    // ==========================================
-
-    private void configureClickListeners() {
-
-        // DEVELOPER INFORMATION
-
-        rowAboutDevelopers.setOnClickListener(
-                view -> {
-
-                    developersExpanded =
-                            !developersExpanded;
-
-                    updateSection(
-                            rowAboutDevelopers,
-                            aboutDevelopersContent,
-                            imgDevelopersChevron,
-                            developersExpanded,
-                            true
-                    );
+            section.header.setOnClickListener(clickedView -> {
+                if (!isViewAvailable()) {
+                    return;
                 }
-        );
 
+                section.expanded = !section.expanded;
+                updateSection(section, true);
+            });
 
-        // USER GUIDE
-
-        rowAboutUserGuide.setOnClickListener(
-                view -> {
-
-                    userGuideExpanded =
-                            !userGuideExpanded;
-
-                    updateSection(
-                            rowAboutUserGuide,
-                            aboutUserGuideContent,
-                            imgUserGuideChevron,
-                            userGuideExpanded,
-                            true
-                    );
-                }
-        );
-
-
-        // APPLICATION FEATURES
-
-        rowAboutFeatures.setOnClickListener(
-                view -> {
-
-                    featuresExpanded =
-                            !featuresExpanded;
-
-                    updateSection(
-                            rowAboutFeatures,
-                            aboutFeaturesContent,
-                            imgFeaturesChevron,
-                            featuresExpanded,
-                            true
-                    );
-                }
-        );
-
-
-        // GITHUB REPOSITORY
-
-        cardAboutGithub.setOnClickListener(
-                view -> openGithubRepository()
-        );
-    }
-
-
-    // ==========================================
-    // REUSABLE EXPAND / COLLAPSE METHOD
-    // ==========================================
-
-    private void updateSection(
-            @NonNull View header,
-            @NonNull View content,
-            @NonNull ImageView chevron,
-            boolean expanded,
-            boolean animate
-    ) {
-
-        // Update content visibility.
-
-        content.setVisibility(
-                expanded
-                        ? View.VISIBLE
-                        : View.GONE
-        );
-
-
-        // Determine chevron rotation.
-
-        float targetRotation =
-                expanded
-                        ? ROTATION_EXPANDED
-                        : ROTATION_COLLAPSED;
-
-
-        // Cancel previous animation to support
-        // rapid repeated user taps.
-
-        chevron.animate().cancel();
-
-
-        // Animate only during user interaction.
-
-        if (animate) {
-
-            chevron.animate()
-                    .rotation(targetRotation)
-                    .setDuration(CHEVRON_DURATION)
-                    .setInterpolator(
-                            new DecelerateInterpolator()
-                    )
-                    .start();
-
-        } else {
-
-            chevron.setRotation(targetRotation);
+            updateSection(section, false);
         }
 
-
-        // Provide section state to accessibility services.
-
-        ViewCompat.setStateDescription(
-                header,
-                getString(expanded
-                        ? R.string.accessibility_state_expanded
-                        : R.string.accessibility_state_collapsed)
-        );
+        cardAboutGithub = view.findViewById(R.id.cardAboutGithub);
+        ViewCompat.setScreenReaderFocusable(cardAboutGithub, true);
+        cardAboutGithub.setContentDescription(
+                getString(R.string.desc_github_icon));
+        cardAboutGithub.setOnClickListener(clickedView -> openGithubRepository());
     }
 
+    @Override
+    public void onViewStateRestored(@Nullable Bundle savedInstanceState) {
+        super.onViewStateRestored(savedInstanceState);
 
-    // ==========================================
-    // OPEN PUBLIC GITHUB REPOSITORY
-    // ==========================================
+        for (Section section : sections) {
+            updateSection(section, false);
+        }
+    }
+
+    private void updateSection(@NonNull Section section, boolean animate) {
+        if (section.header == null
+                || section.content == null
+                || section.chevron == null) {
+            return;
+        }
+
+        section.content.setVisibility(
+                section.expanded ? View.VISIBLE : View.GONE);
+
+        float rotation = section.expanded
+                ? ROTATION_EXPANDED : ROTATION_COLLAPSED;
+
+        section.chevron.animate().cancel();
+
+        if (animate && ViewCompat.isLaidOut(section.chevron)) {
+            section.chevron.animate()
+                    .rotation(rotation)
+                    .setDuration(CHEVRON_DURATION)
+                    .setInterpolator(new DecelerateInterpolator())
+                    .start();
+        } else {
+            section.chevron.setRotation(rotation);
+        }
+
+        ViewCompat.setStateDescription(
+                section.header,
+                getString(section.expanded
+                        ? R.string.accessibility_state_expanded
+                        : R.string.accessibility_state_collapsed));
+    }
 
     private void openGithubRepository() {
-
-        if (!isAdded() || getView() == null) {
+        if (!isViewAvailable()) {
             return;
         }
 
         try {
+            String repositoryUrl = getString(R.string.about_github_url).trim();
+            Uri repositoryUri = Uri.parse(repositoryUrl);
 
-            // Reuse existing repository URL resource.
-
-            String repositoryUrl =
-                    getString(
-                            R.string.about_github_url
-                    ).trim();
-
-
-            // Validate repository URL.
-
-            Uri repositoryUri =
-                    Uri.parse(repositoryUrl);
-
-            if (!"https".equalsIgnoreCase(
-                    repositoryUri.getScheme()
-            ) || !"github.com".equalsIgnoreCase(
-                    repositoryUri.getHost()
-            )) {
-
+            if (!"https".equalsIgnoreCase(repositoryUri.getScheme())
+                    || !"github.com".equalsIgnoreCase(repositoryUri.getHost())) {
                 showErrorDialog();
-
                 return;
             }
 
-
-            // Open repository using an external
-            // browser or compatible application.
-
-            Intent browserIntent =
-                    new Intent(
-                            Intent.ACTION_VIEW,
-                            repositoryUri
-                    );
-
-            browserIntent.addCategory(
-                    Intent.CATEGORY_BROWSABLE
-            );
-
+            Intent browserIntent = new Intent(Intent.ACTION_VIEW, repositoryUri);
+            browserIntent.addCategory(Intent.CATEGORY_BROWSABLE);
             startActivity(browserIntent);
 
         } catch (ActivityNotFoundException
                  | SecurityException
                  | IllegalArgumentException exception) {
-
             showErrorDialog();
         }
     }
 
-
-    // ==========================================
-    // MATERIAL ERROR DIALOG
-    // ==========================================
+    private boolean isViewAvailable() {
+        return isAdded() && getView() != null
+                && getActivity() != null
+                && !getActivity().isFinishing()
+                && !getActivity().isDestroyed();
+    }
 
     private void showErrorDialog() {
-
-        if (!isAdded() || getView() == null) {
+        if (!isViewAvailable()
+                || (activeDialog != null && activeDialog.isShowing())) {
             return;
         }
 
-        if (activeDialog != null
-                && activeDialog.isShowing()) {
-            return;
+        AlertDialog dialog = new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.about_github)
+                .setIcon(R.drawable.ic_about)
+                .setMessage(R.string.about_github_open_error)
+                .setPositiveButton(R.string.button_ok, null)
+                .setCancelable(true)
+                .create();
+
+        activeDialog = dialog;
+
+        dialog.setOnDismissListener(dismissedDialog -> {
+            if (activeDialog == dialog) {
+                activeDialog = null;
+            }
+        });
+
+        dialog.show();
+
+        if (dialog.getButton(AlertDialog.BUTTON_POSITIVE) != null) {
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(
+                    ContextCompat.getColor(requireContext(), R.color.dashboard_gold));
         }
-
-        activeDialog =
-                new MaterialAlertDialogBuilder(
-                        requireContext()
-                )
-                        .setTitle(
-                                R.string.about_github
-                        )
-                        .setIcon(
-                                R.drawable.ic_about
-                        )
-                        .setMessage(R.string.about_github_open_error)
-                        .setPositiveButton(
-                                R.string.button_ok,
-                                (dialog, which) ->
-                                        dialog.dismiss()
-                        )
-                        .setCancelable(true)
-                        .create();
-
-        activeDialog.setOnDismissListener(
-                dialog -> activeDialog = null
-        );
-
-        activeDialog.show();
-
-        activeDialog.getButton(
-                AlertDialog.BUTTON_POSITIVE
-        ).setTextColor(
-                ContextCompat.getColor(
-                        requireContext(),
-                        R.color.dashboard_gold
-                )
-        );
     }
-
-
-    // ==========================================
-    // SAVE EXPANDABLE SECTION STATES
-    // ==========================================
 
     @Override
-    public void onSaveInstanceState(
-            @NonNull Bundle outState
-    ) {
-
+    public void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
 
-        outState.putBoolean(
-                STATE_DEVELOPERS,
-                developersExpanded
-        );
-
-        outState.putBoolean(
-                STATE_USER_GUIDE,
-                userGuideExpanded
-        );
-
-        outState.putBoolean(
-                STATE_FEATURES,
-                featuresExpanded
-        );
+        for (Section section : sections) {
+            outState.putBoolean(section.stateKey, section.expanded);
+        }
     }
-
-
-    // ==========================================
-    // FRAGMENT VIEW LIFECYCLE CLEANUP
-    // ==========================================
 
     @Override
     public void onDestroyView() {
-
-        // Cancel active chevron animations.
-
-        if (imgDevelopersChevron != null) {
-            imgDevelopersChevron.animate().cancel();
+        for (Section section : sections) {
+            section.releaseViews();
         }
 
-        if (imgUserGuideChevron != null) {
-            imgUserGuideChevron.animate().cancel();
+        if (cardAboutGithub != null) {
+            cardAboutGithub.setOnClickListener(null);
+            cardAboutGithub = null;
         }
-
-        if (imgFeaturesChevron != null) {
-            imgFeaturesChevron.animate().cancel();
-        }
-
-
-        // Safely dismiss active dialog.
 
         if (activeDialog != null) {
-
             activeDialog.setOnDismissListener(null);
-
             activeDialog.dismiss();
-
             activeDialog = null;
         }
 
-
-        // Release view references.
-
-        rowAboutDevelopers = null;
-
-        rowAboutUserGuide = null;
-
-        rowAboutFeatures = null;
-
-        aboutDevelopersContent = null;
-
-        aboutUserGuideContent = null;
-
-        aboutFeaturesContent = null;
-
-        imgDevelopersChevron = null;
-
-        imgUserGuideChevron = null;
-
-        imgFeaturesChevron = null;
-
-        cardAboutGithub = null;
-
         super.onDestroyView();
+    }
+
+    private static final class Section {
+
+        private final String stateKey;
+        private final int headerId;
+        private final int contentId;
+        private final int chevronId;
+
+        private boolean expanded;
+        private View header;
+        private View content;
+        private ImageView chevron;
+
+        private Section(String stateKey,
+                        @IdRes int headerId,
+                        @IdRes int contentId,
+                        @IdRes int chevronId,
+                        boolean expanded) {
+            this.stateKey = stateKey;
+            this.headerId = headerId;
+            this.contentId = contentId;
+            this.chevronId = chevronId;
+            this.expanded = expanded;
+        }
+
+        private void bind(@NonNull View rootView) {
+            header = rootView.findViewById(headerId);
+            content = rootView.findViewById(contentId);
+            chevron = rootView.findViewById(chevronId);
+        }
+
+        private void releaseViews() {
+            if (header != null) {
+                header.setOnClickListener(null);
+            }
+
+            if (chevron != null) {
+                chevron.animate().cancel();
+            }
+
+            header = null;
+            content = null;
+            chevron = null;
+        }
     }
 }
