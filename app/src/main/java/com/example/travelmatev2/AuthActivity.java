@@ -265,9 +265,11 @@ public class AuthActivity extends AppCompatActivity {
                 registerMode ? View.GONE : View.VISIBLE
         );
 
-        edtAuthPassword.setAutofillHints(
-                registerMode ? "newPassword" : "password"
-        );
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+            edtAuthPassword.setAutofillHints(
+                    registerMode ? "newPassword" : "password"
+            );
+        }
 
         if (registerMode) {
 

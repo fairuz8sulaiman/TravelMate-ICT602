@@ -218,7 +218,7 @@ public class ProfileFragment extends Fragment {
         ViewCompat.setAccessibilityHeading(
                 view.findViewById(R.id.txtProfileTravelSummaryTitle), true);
         ViewCompat.setAccessibilityLiveRegion(
-                txtProfileTripsSyncStatus, View.ACCESSIBILITY_LIVE_REGION_POLITE);
+                txtProfileTripsSyncStatus, ViewCompat.ACCESSIBILITY_LIVE_REGION_POLITE);
     }
 
     private void refreshUserProfile() {
