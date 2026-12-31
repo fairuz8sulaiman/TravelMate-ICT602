@@ -155,7 +155,6 @@ public class HomeFragment extends Fragment {
 
         if (displayName == null
                 || displayName.trim().isEmpty()) {
-
             txtDashboardWelcome.setText(
                     R.string.dashboard_welcome
             );
@@ -169,25 +168,19 @@ public class HomeFragment extends Fragment {
     }
 
     private void setupAccessibility(@NonNull View view) {
-        ViewCompat.setAccessibilityHeading(
-                view.findViewById(R.id.txtDashboardTitle),
-                true
-        );
+        int[] headingIds = {
+                R.id.txtDashboardTitle,
+                R.id.txtLocationLabel,
+                R.id.txtTravelEssentials,
+                R.id.txtMyJourney
+        };
 
-        ViewCompat.setAccessibilityHeading(
-                view.findViewById(R.id.txtLocationLabel),
-                true
-        );
-
-        ViewCompat.setAccessibilityHeading(
-                view.findViewById(R.id.txtTravelEssentials),
-                true
-        );
-
-        ViewCompat.setAccessibilityHeading(
-                view.findViewById(R.id.txtMyJourney),
-                true
-        );
+        for (int headingId : headingIds) {
+            ViewCompat.setAccessibilityHeading(
+                    view.findViewById(headingId),
+                    true
+            );
+        }
 
         ViewCompat.setScreenReaderFocusable(
                 cardSmartNavigation,
@@ -251,15 +244,24 @@ public class HomeFragment extends Fragment {
 
     private void openProfile() {
         if (getActivity() instanceof MainActivity) {
-            ((MainActivity) getActivity())
-                    .navigateToTab(R.id.nav_profile);
+            MainActivity mainActivity =
+                    (MainActivity) getActivity();
+
+            mainActivity.navigateToTab(
+                    R.id.nav_profile
+            );
         }
     }
 
-    private void refreshCurrentLocation() {
-        showComingSoonDialog(
-                R.string.dashboard_location_refresh
-        );
+    private void openMyJourney() {
+        if (getActivity() instanceof MainActivity) {
+            MainActivity mainActivity =
+                    (MainActivity) getActivity();
+
+            mainActivity.navigateToTab(
+                    R.id.nav_trips
+            );
+        }
     }
 
     private void openSmartNavigation() {
@@ -275,9 +277,8 @@ public class HomeFragment extends Fragment {
     }
 
     private void openVoiceTranslator() {
-        showFeatureDialog(
-                R.string.feature_voice_title,
-                R.string.feature_voice_detail
+        openFeatureActivity(
+                VoiceTranslatorActivity.class
         );
     }
 
@@ -287,17 +288,10 @@ public class HomeFragment extends Fragment {
         );
     }
 
-    private void openMyJourney() {
-        if (getActivity() instanceof MainActivity) {
-            ((MainActivity) getActivity())
-                    .navigateToTab(R.id.nav_trips);
-        }
-    }
-
     private void openFeatureActivity(
             @NonNull Class<?> activityClass
     ) {
-        if (!canShowDialog()) {
+        if (!canInteract()) {
             return;
         }
 
@@ -309,33 +303,16 @@ public class HomeFragment extends Fragment {
         startActivity(intent);
     }
 
-    private void showFeatureDialog(
-            @StringRes int titleResId,
-            @StringRes int detailResId
-    ) {
-        if (!canShowDialog()) {
-            return;
-        }
-
-        String featureTitle = getString(titleResId);
-        String featureDetail = getString(detailResId);
-
-        String developmentMessage = getString(
-                R.string.message_feature_development,
-                featureTitle
+    private void refreshCurrentLocation() {
+        showComingSoonDialog(
+                R.string.dashboard_location_refresh
         );
-
-        String message = featureDetail
-                + "\n\n"
-                + developmentMessage;
-
-        showInformationDialog(featureTitle, message);
     }
 
     private void showComingSoonDialog(
             @StringRes int titleResId
     ) {
-        if (!canShowDialog()) {
+        if (!canInteract()) {
             return;
         }
 
@@ -353,7 +330,7 @@ public class HomeFragment extends Fragment {
             @NonNull String title,
             @NonNull String message
     ) {
-        if (!canShowDialog()) {
+        if (!canInteract()) {
             return;
         }
 
@@ -363,7 +340,9 @@ public class HomeFragment extends Fragment {
         }
 
         activeDialog =
-                new MaterialAlertDialogBuilder(requireContext())
+                new MaterialAlertDialogBuilder(
+                        requireContext()
+                )
                         .setTitle(title)
                         .setMessage(message)
                         .setPositiveButton(
@@ -380,7 +359,7 @@ public class HomeFragment extends Fragment {
         activeDialog.show();
     }
 
-    private boolean canShowDialog() {
+    private boolean canInteract() {
         return isAdded()
                 && getView() != null
                 && getActivity() != null
@@ -389,32 +368,20 @@ public class HomeFragment extends Fragment {
     }
 
     private void clearClickListeners() {
-        if (btnDashboardProfile != null) {
-            btnDashboardProfile.setOnClickListener(null);
-        }
+        View[] clickableViews = {
+                btnDashboardProfile,
+                btnRefreshLocation,
+                cardSmartNavigation,
+                cardCameraTranslator,
+                cardVoiceTranslator,
+                cardQiblahFinder,
+                cardMyJourney
+        };
 
-        if (btnRefreshLocation != null) {
-            btnRefreshLocation.setOnClickListener(null);
-        }
-
-        if (cardSmartNavigation != null) {
-            cardSmartNavigation.setOnClickListener(null);
-        }
-
-        if (cardCameraTranslator != null) {
-            cardCameraTranslator.setOnClickListener(null);
-        }
-
-        if (cardVoiceTranslator != null) {
-            cardVoiceTranslator.setOnClickListener(null);
-        }
-
-        if (cardQiblahFinder != null) {
-            cardQiblahFinder.setOnClickListener(null);
-        }
-
-        if (cardMyJourney != null) {
-            cardMyJourney.setOnClickListener(null);
+        for (View view : clickableViews) {
+            if (view != null) {
+                view.setOnClickListener(null);
+            }
         }
     }
 
