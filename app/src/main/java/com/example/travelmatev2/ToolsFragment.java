@@ -15,6 +15,7 @@ public class ToolsFragment extends Fragment {
     private View cardToolsCamera;
     private View cardToolsVoice;
     private View cardToolsQiblah;
+    private View cardToolsCurrencyConverter;
 
     public ToolsFragment() {
         super(R.layout.fragment_tools);
@@ -44,35 +45,44 @@ public class ToolsFragment extends Fragment {
 
         cardToolsQiblah =
                 view.findViewById(R.id.cardToolsQiblah);
+
+        cardToolsCurrencyConverter =
+                view.findViewById(R.id.cardToolsCurrencyConverter);
     }
 
-    private void configureAccessibility(
-            @NonNull View view
-    ) {
+    private void configureAccessibility(@NonNull View view) {
         int[] headingIds = {
                 R.id.txtToolsTitle,
-                R.id.txtToolsCoreFeaturesTitle
+                R.id.txtToolsCoreFeaturesTitle,
+                R.id.txtToolsTravelUtilities
         };
 
-        for (int headingId : headingIds) {
-            ViewCompat.setAccessibilityHeading(
-                    view.findViewById(headingId),
-                    true
-            );
+        for (int id : headingIds) {
+            View heading = view.findViewById(id);
+
+            if (heading != null) {
+                ViewCompat.setAccessibilityHeading(
+                        heading,
+                        true
+                );
+            }
         }
 
         View[] featureCards = {
                 cardToolsNavigation,
                 cardToolsCamera,
                 cardToolsVoice,
-                cardToolsQiblah
+                cardToolsQiblah,
+                cardToolsCurrencyConverter
         };
 
         for (View card : featureCards) {
-            ViewCompat.setScreenReaderFocusable(
-                    card,
-                    true
-            );
+            if (card != null) {
+                ViewCompat.setScreenReaderFocusable(
+                        card,
+                        true
+                );
+            }
         }
     }
 
@@ -91,6 +101,10 @@ public class ToolsFragment extends Fragment {
 
         cardToolsQiblah.setOnClickListener(
                 view -> openQiblahFinder()
+        );
+
+        cardToolsCurrencyConverter.setOnClickListener(
+                view -> openCurrencyConverter()
         );
     }
 
@@ -115,6 +129,12 @@ public class ToolsFragment extends Fragment {
     private void openQiblahFinder() {
         openFeatureActivity(
                 QiblahFinderActivity.class
+        );
+    }
+
+    private void openCurrencyConverter() {
+        openFeatureActivity(
+                CurrencyConverterActivity.class
         );
     }
 
@@ -146,7 +166,8 @@ public class ToolsFragment extends Fragment {
                 cardToolsNavigation,
                 cardToolsCamera,
                 cardToolsVoice,
-                cardToolsQiblah
+                cardToolsQiblah,
+                cardToolsCurrencyConverter
         };
 
         for (View card : featureCards) {
@@ -164,6 +185,7 @@ public class ToolsFragment extends Fragment {
         cardToolsCamera = null;
         cardToolsVoice = null;
         cardToolsQiblah = null;
+        cardToolsCurrencyConverter = null;
 
         super.onDestroyView();
     }

@@ -1,27 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 
-<!--
-    TravelMate - Home Fragment Layout
-    ICT602 Group Project
-    JAVON GROUP
-
-    STEP 2F.8
-    Premium Main Dashboard
-
-    Components:
-    1. Official TravelMate Branding
-    2. Profile Button
-    3. Welcome Section
-    4. Current Location Card
-    5. Travel Essentials
-    6. Smart Navigation
-    7. Camera Translator
-    8. Voice Translator
-    9. Qiblah Finder
-    10. My Journey
-    11. Dashboard Footer
--->
-
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/homeScrollView"
@@ -41,10 +19,6 @@
         android:paddingTop="16dp"
         android:paddingEnd="20dp"
         android:paddingBottom="24dp">
-
-        <!-- ================================== -->
-        <!-- 1. OFFICIAL HEADER                 -->
-        <!-- ================================== -->
 
         <LinearLayout
             android:id="@+id/dashboardHeader"
@@ -78,10 +52,6 @@
 
         </LinearLayout>
 
-        <!-- ================================== -->
-        <!-- 2. WELCOME SECTION                 -->
-        <!-- ================================== -->
-
         <TextView
             android:id="@+id/txtDashboardWelcome"
             android:layout_width="match_parent"
@@ -113,10 +83,6 @@
             android:textColor="@color/dashboard_text_secondary"
             android:textSize="14sp" />
 
-        <!-- ================================== -->
-        <!-- 3. CURRENT LOCATION CARD           -->
-        <!-- ================================== -->
-
         <LinearLayout
             android:id="@+id/cardCurrentLocation"
             android:layout_width="match_parent"
@@ -127,7 +93,6 @@
             android:orientation="horizontal"
             android:padding="16dp">
 
-
             <ImageView
                 android:id="@+id/imgCurrentLocation"
                 android:layout_width="28dp"
@@ -136,7 +101,6 @@
                 android:contentDescription="@null"
                 android:importantForAccessibility="no"
                 android:src="@drawable/ic_location" />
-
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -191,10 +155,6 @@
 
         </LinearLayout>
 
-        <!-- ================================== -->
-        <!-- 4. TRAVEL ESSENTIALS HEADER        -->
-        <!-- ================================== -->
-
         <LinearLayout
             android:id="@+id/travelEssentialsHeader"
             android:layout_width="match_parent"
@@ -225,10 +185,6 @@
 
         </LinearLayout>
 
-        <!-- ================================== -->
-        <!-- 5. FEATURE GRID - FIRST ROW        -->
-        <!-- ================================== -->
-
         <LinearLayout
             android:id="@+id/featureRowOne"
             android:layout_width="match_parent"
@@ -236,8 +192,6 @@
             android:layout_marginTop="14dp"
             android:baselineAligned="false"
             android:orientation="horizontal">
-
-            <!-- SMART NAVIGATION CARD -->
 
             <LinearLayout
                 android:id="@+id/cardSmartNavigation"
@@ -286,8 +240,6 @@
                     android:textSize="12sp" />
 
             </LinearLayout>
-
-            <!-- CAMERA TRANSLATOR CARD -->
 
             <LinearLayout
                 android:id="@+id/cardCameraTranslator"
@@ -339,10 +291,6 @@
 
         </LinearLayout>
 
-        <!-- ================================== -->
-        <!-- 6. FEATURE GRID - SECOND ROW       -->
-        <!-- ================================== -->
-
         <LinearLayout
             android:id="@+id/featureRowTwo"
             android:layout_width="match_parent"
@@ -350,8 +298,6 @@
             android:layout_marginTop="12dp"
             android:baselineAligned="false"
             android:orientation="horizontal">
-
-            <!-- VOICE TRANSLATOR CARD -->
 
             <LinearLayout
                 android:id="@+id/cardVoiceTranslator"
@@ -400,8 +346,6 @@
                     android:textSize="12sp" />
 
             </LinearLayout>
-
-            <!-- QIBLAH FINDER CARD -->
 
             <LinearLayout
                 android:id="@+id/cardQiblahFinder"
@@ -453,9 +397,86 @@
 
         </LinearLayout>
 
-        <!-- ================================== -->
-        <!-- 7. MY JOURNEY SECTION              -->
-        <!-- ================================== -->
+        <TextView
+            android:id="@+id/txtTravelUtilities"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:text="Travel Utilities"
+            android:textColor="@color/dashboard_text_primary"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:id="@+id/cardCurrencyConverter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_dashboard_card"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:minHeight="100dp"
+            android:orientation="horizontal"
+            android:padding="16dp">
+
+            <FrameLayout
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:layout_marginEnd="12dp"
+                android:background="@drawable/bg_icon_journey">
+
+                <ImageView
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_currency" />
+
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="Currency Converter"
+                    android:textColor="@color/dashboard_text_primary"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:text="Exchange rates • Offline support"
+                    android:textColor="@color/dashboard_text_secondary"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:text="Convert currencies worldwide"
+                    android:textColor="@color/dashboard_text_gold"
+                    android:textSize="12sp" />
+
+            </LinearLayout>
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginStart="8dp"
+                android:contentDescription="@null"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_chevron_right" />
+
+        </LinearLayout>
 
         <TextView
             android:id="@+id/txtMyJourney"
@@ -529,10 +550,6 @@
                 android:src="@drawable/ic_chevron_right" />
 
         </LinearLayout>
-
-        <!-- ================================== -->
-        <!-- 8. PREMIUM DASHBOARD FOOTER        -->
-        <!-- ================================== -->
 
         <View
             android:layout_width="48dp"

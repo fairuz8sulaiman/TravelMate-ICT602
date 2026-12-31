@@ -34,6 +34,7 @@ public class HomeFragment extends Fragment {
     private View cardCameraTranslator;
     private View cardVoiceTranslator;
     private View cardQiblahFinder;
+    private View cardCurrencyConverter;
     private View cardMyJourney;
 
     private AlertDialog activeDialog;
@@ -71,21 +72,6 @@ public class HomeFragment extends Fragment {
         updatePersonalizedGreeting();
     }
 
-    @Override
-    public void onResume() {
-        super.onResume();
-        updatePersonalizedGreeting();
-    }
-
-    @Override
-    public void onHiddenChanged(boolean hidden) {
-        super.onHiddenChanged(hidden);
-
-        if (!hidden) {
-            updatePersonalizedGreeting();
-        }
-    }
-
     private void initialiseViews(@NonNull View view) {
         txtDashboardWelcome =
                 view.findViewById(R.id.txtDashboardWelcome);
@@ -114,6 +100,9 @@ public class HomeFragment extends Fragment {
         cardQiblahFinder =
                 view.findViewById(R.id.cardQiblahFinder);
 
+        cardCurrencyConverter =
+                view.findViewById(R.id.cardCurrencyConverter);
+
         cardMyJourney =
                 view.findViewById(R.id.cardMyJourney);
     }
@@ -129,86 +118,6 @@ public class HomeFragment extends Fragment {
 
         txtLocationDescription.setText(
                 R.string.dashboard_location_description
-        );
-    }
-
-    private void updatePersonalizedGreeting() {
-        if (txtDashboardWelcome == null || !isAdded()) {
-            return;
-        }
-
-        if (firebaseAuth == null) {
-            firebaseAuth = FirebaseAuth.getInstance();
-        }
-
-        FirebaseUser currentUser =
-                firebaseAuth.getCurrentUser();
-
-        if (currentUser == null) {
-            txtDashboardWelcome.setText(
-                    R.string.dashboard_welcome
-            );
-            return;
-        }
-
-        String displayName = currentUser.getDisplayName();
-
-        if (displayName == null
-                || displayName.trim().isEmpty()) {
-            txtDashboardWelcome.setText(
-                    R.string.dashboard_welcome
-            );
-            return;
-        }
-
-        String greeting =
-                "Welcome, " + displayName.trim() + "!";
-
-        txtDashboardWelcome.setText(greeting);
-    }
-
-    private void setupAccessibility(@NonNull View view) {
-        int[] headingIds = {
-                R.id.txtDashboardTitle,
-                R.id.txtLocationLabel,
-                R.id.txtTravelEssentials,
-                R.id.txtMyJourney
-        };
-
-        for (int headingId : headingIds) {
-            ViewCompat.setAccessibilityHeading(
-                    view.findViewById(headingId),
-                    true
-            );
-        }
-
-        ViewCompat.setScreenReaderFocusable(
-                cardSmartNavigation,
-                true
-        );
-
-        ViewCompat.setScreenReaderFocusable(
-                cardCameraTranslator,
-                true
-        );
-
-        ViewCompat.setScreenReaderFocusable(
-                cardVoiceTranslator,
-                true
-        );
-
-        ViewCompat.setScreenReaderFocusable(
-                cardQiblahFinder,
-                true
-        );
-
-        ViewCompat.setScreenReaderFocusable(
-                cardMyJourney,
-                true
-        );
-
-        txtCurrentLocation.setAccessibilityLiveRegion(
-                View.ACCESSIBILITY_LIVE_REGION_POLITE
         );
     }
 
@@ -237,31 +146,111 @@ public class HomeFragment extends Fragment {
                 view -> openQiblahFinder()
         );
 
+        cardCurrencyConverter.setOnClickListener(
+                view -> openCurrencyConverter()
+        );
+
         cardMyJourney.setOnClickListener(
                 view -> openMyJourney()
         );
     }
 
+    private void setupAccessibility(@NonNull View view) {
+        int[] headingIds = {
+                R.id.txtDashboardTitle,
+                R.id.txtLocationLabel,
+                R.id.txtTravelEssentials,
+                R.id.txtTravelUtilities,
+                R.id.txtMyJourney
+        };
+
+        for (int id : headingIds) {
+            View heading = view.findViewById(id);
+
+            if (heading != null) {
+                ViewCompat.setAccessibilityHeading(
+                        heading,
+                        true
+                );
+            }
+        }
+
+        View[] dashboardCards = {
+                cardSmartNavigation,
+                cardCameraTranslator,
+                cardVoiceTranslator,
+                cardQiblahFinder,
+                cardCurrencyConverter,
+                cardMyJourney
+        };
+
+        for (View card : dashboardCards) {
+            if (card != null) {
+                ViewCompat.setScreenReaderFocusable(
+                        card,
+                        true
+                );
+            }
+        }
+
+        txtCurrentLocation.setAccessibilityLiveRegion(
+                View.ACCESSIBILITY_LIVE_REGION_POLITE
+        );
+    }
+
+    private void updatePersonalizedGreeting() {
+        if (txtDashboardWelcome == null || !isAdded()) {
+            return;
+        }
+
+        if (firebaseAuth == null) {
+            firebaseAuth = FirebaseAuth.getInstance();
+        }
+
+        FirebaseUser currentUser =
+                firebaseAuth.getCurrentUser();
+
+        if (currentUser == null) {
+            txtDashboardWelcome.setText(
+                    R.string.dashboard_welcome
+            );
+            return;
+        }
+
+        String displayName = currentUser.getDisplayName();
+
+        if (displayName == null
+                || displayName.trim().isEmpty()) {
+
+            txtDashboardWelcome.setText(
+                    R.string.dashboard_welcome
+            );
+            return;
+        }
+
+        String greeting =
+                "Welcome, " + displayName.trim() + "!";
+
+        txtDashboardWelcome.setText(greeting);
+    }
+
     private void openProfile() {
+        if (!canInteract()) {
+            return;
+        }
+
         if (getActivity() instanceof MainActivity) {
             MainActivity mainActivity =
                     (MainActivity) getActivity();
 
-            mainActivity.navigateToTab(
-                    R.id.nav_profile
-            );
+            mainActivity.navigateToTab(R.id.nav_profile);
         }
     }
 
-    private void openMyJourney() {
-        if (getActivity() instanceof MainActivity) {
-            MainActivity mainActivity =
-                    (MainActivity) getActivity();
-
-            mainActivity.navigateToTab(
-                    R.id.nav_trips
-            );
-        }
+    private void refreshCurrentLocation() {
+        showComingSoonDialog(
+                R.string.dashboard_location_refresh
+        );
     }
 
     private void openSmartNavigation() {
@@ -288,6 +277,25 @@ public class HomeFragment extends Fragment {
         );
     }
 
+    private void openCurrencyConverter() {
+        openFeatureActivity(
+                CurrencyConverterActivity.class
+        );
+    }
+
+    private void openMyJourney() {
+        if (!canInteract()) {
+            return;
+        }
+
+        if (getActivity() instanceof MainActivity) {
+            MainActivity mainActivity =
+                    (MainActivity) getActivity();
+
+            mainActivity.navigateToTab(R.id.nav_trips);
+        }
+    }
+
     private void openFeatureActivity(
             @NonNull Class<?> activityClass
     ) {
@@ -301,12 +309,6 @@ public class HomeFragment extends Fragment {
         );
 
         startActivity(intent);
-    }
-
-    private void refreshCurrentLocation() {
-        showComingSoonDialog(
-                R.string.dashboard_location_refresh
-        );
     }
 
     private void showComingSoonDialog(
@@ -367,6 +369,21 @@ public class HomeFragment extends Fragment {
                 && !getActivity().isDestroyed();
     }
 
+    @Override
+    public void onResume() {
+        super.onResume();
+        updatePersonalizedGreeting();
+    }
+
+    @Override
+    public void onHiddenChanged(boolean hidden) {
+        super.onHiddenChanged(hidden);
+
+        if (!hidden) {
+            updatePersonalizedGreeting();
+        }
+    }
+
     private void clearClickListeners() {
         View[] clickableViews = {
                 btnDashboardProfile,
@@ -375,6 +392,7 @@ public class HomeFragment extends Fragment {
                 cardCameraTranslator,
                 cardVoiceTranslator,
                 cardQiblahFinder,
+                cardCurrencyConverter,
                 cardMyJourney
         };
 
@@ -406,6 +424,7 @@ public class HomeFragment extends Fragment {
         cardCameraTranslator = null;
         cardVoiceTranslator = null;
         cardQiblahFinder = null;
+        cardCurrencyConverter = null;
         cardMyJourney = null;
 
         firebaseAuth = null;
