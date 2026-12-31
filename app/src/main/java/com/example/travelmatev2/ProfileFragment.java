@@ -2,6 +2,8 @@ package com.example.travelmatev2;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.TextUtils;
 import android.view.View;
 import android.widget.TextView;
@@ -23,21 +25,11 @@ import com.google.android.material.textfield.TextInputLayout;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.auth.UserProfileChangeRequest;
+import com.google.firebase.firestore.ListenerRegistration;
 
-/**
- * TravelMate - Firebase User Profile
- * ICT602 Group Project
- * JAVON GROUP
- *
- * FT-03E - Firestore profile synchronization
- *
- * Features:
- * - Firebase user profile
- * - Authentication status
- * - Edit display name
- * - Password reset
- * - Secure logout navigation
- */
+import java.util.ArrayList;
+import java.util.List;
+
 public class ProfileFragment extends Fragment {
 
     private FirebaseAuth firebaseAuth;
@@ -57,7 +49,37 @@ public class ProfileFragment extends Fragment {
     private View rowEditProfile;
     private View rowAccountSettings;
 
+    private View cardProfileTravelSummary;
+    private TextView txtProfileTotalTrips;
+    private TextView txtProfileUpcomingTrips;
+    private TextView txtProfileOngoingTrips;
+    private TextView txtProfileCompletedTrips;
+    private TextView txtProfileTripsSyncStatus;
+    private MaterialButton btnProfileMyJourney;
+
+    private TripRepository tripRepository;
+    private ListenerRegistration tripRegistration;
+    private FirebaseAuth.AuthStateListener authStateListener;
+    private String summaryUid;
+    private long summaryGeneration;
+    private boolean summaryActive;
+    private List<Trip> latestTrips;
+    private final Handler summaryHandler = new Handler(Looper.getMainLooper());
+    private final Runnable summaryClock = new Runnable() {
+        @Override
+        public void run() {
+            if (!summaryActive || !isViewAvailable()) {
+                return;
+            }
+            if (latestTrips != null && isCurrentUid(summaryUid)) {
+                renderTripCounts(latestTrips);
+            }
+            summaryHandler.postDelayed(this, 60_000L);
+        }
+    };
+
     private AlertDialog activeDialog;
+    private String dialogUid;
 
     private boolean isUpdatingProfile = false;
 
@@ -65,10 +87,6 @@ public class ProfileFragment extends Fragment {
 
         super(R.layout.fragment_profile);
     }
-
-    // ==========================================
-    // FRAGMENT INITIALIZATION
-    // ==========================================
 
     @Override
     public void onViewCreated(
@@ -79,6 +97,7 @@ public class ProfileFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
 
         firebaseAuth = FirebaseAuth.getInstance();
+        tripRepository = TripRepository.getInstance();
 
         initialiseViews(view);
 
@@ -94,15 +113,34 @@ public class ProfileFragment extends Fragment {
 
         super.onResume();
 
-        if (firebaseAuth != null && getView() != null) {
-
-            refreshUserProfile();
+        if (!isViewAvailable()) {
+            return;
         }
+
+        summaryActive = true;
+        discardStaleDialog();
+        refreshUserProfile();
+        reconcileTripSummary();
+
+        authStateListener = auth -> {
+            if (!summaryActive || !isViewAvailable()) {
+                return;
+            }
+            discardStaleDialog();
+            refreshUserProfile();
+            reconcileTripSummary();
+        };
+        firebaseAuth.addAuthStateListener(authStateListener);
+
+        summaryHandler.removeCallbacks(summaryClock);
+        summaryHandler.postDelayed(summaryClock, 60_000L);
     }
 
-    // ==========================================
-    // INITIALIZE VIEWS
-    // ==========================================
+    @Override
+    public void onPause() {
+        stopSummaryObservation();
+        super.onPause();
+    }
 
     private void initialiseViews(@NonNull View view) {
 
@@ -138,11 +176,16 @@ public class ProfileFragment extends Fragment {
 
         rowAccountSettings =
                 view.findViewById(R.id.rowAccountSettings);
-    }
 
-    // ==========================================
-    // ACCESSIBILITY
-    // ==========================================
+        cardProfileTravelSummary = view.findViewById(R.id.cardProfileTravelSummary);
+        txtProfileTotalTrips = view.findViewById(R.id.txtProfileTotalTrips);
+        txtProfileUpcomingTrips = view.findViewById(R.id.txtProfileUpcomingTrips);
+        txtProfileOngoingTrips = view.findViewById(R.id.txtProfileOngoingTrips);
+        txtProfileCompletedTrips = view.findViewById(R.id.txtProfileCompletedTrips);
+        txtProfileTripsSyncStatus = view.findViewById(R.id.txtProfileTripsSyncStatus);
+        btnProfileMyJourney = view.findViewById(R.id.btnProfileMyJourney);
+        clearTripCounts();
+    }
 
     private void configureAccessibility(
             @NonNull View view
@@ -171,11 +214,12 @@ public class ProfileFragment extends Fragment {
         txtProfileStatus.setAccessibilityLiveRegion(
                 View.ACCESSIBILITY_LIVE_REGION_POLITE
         );
-    }
 
-    // ==========================================
-    // FIREBASE USER PROFILE
-    // ==========================================
+        ViewCompat.setAccessibilityHeading(
+                view.findViewById(R.id.txtProfileTravelSummaryTitle), true);
+        ViewCompat.setAccessibilityLiveRegion(
+                txtProfileTripsSyncStatus, View.ACCESSIBILITY_LIVE_REGION_POLITE);
+    }
 
     private void refreshUserProfile() {
 
@@ -289,10 +333,6 @@ public class ProfileFragment extends Fragment {
         );
     }
 
-    // ==========================================
-    // CLICK LISTENERS
-    // ==========================================
-
     private void configureClickListeners() {
 
         btnProfileLogin.setOnClickListener(
@@ -314,11 +354,233 @@ public class ProfileFragment extends Fragment {
         rowAccountSettings.setOnClickListener(
                 view -> showAccountSettingsDialog()
         );
+        btnProfileMyJourney.setOnClickListener(view -> openMyJourney());
     }
 
-    // ==========================================
-    // EDIT PROFILE
-    // ==========================================
+    private boolean isCurrentUid(@Nullable String uid) {
+        if (uid == null || firebaseAuth == null) {
+            return false;
+        }
+        FirebaseUser user = firebaseAuth.getCurrentUser();
+        return user != null && uid.equals(user.getUid());
+    }
+
+    private void reconcileTripSummary() {
+        if (!summaryActive || !isViewAvailable()) {
+            return;
+        }
+
+        String uid = tripRepository.getCurrentUserId();
+        if (uid == null) {
+            detachTripListener();
+            hideTripSummary();
+            return;
+        }
+
+        if (uid.equals(summaryUid)) {
+            return;
+        }
+
+        detachTripListener();
+        summaryUid = uid;
+        final long generation = summaryGeneration;
+
+        clearTripCounts();
+        cardProfileTravelSummary.setVisibility(View.VISIBLE);
+        btnProfileMyJourney.setEnabled(true);
+        setSummaryStatus("Loading your travel summary...", R.color.dashboard_text_secondary);
+
+        try {
+            ListenerRegistration registration =
+                    tripRepository.observeTrips(new TripRepository.TripsListener() {
+                        @Override
+                        public void onTripsChanged(@NonNull List<Trip> trips,
+                                                   boolean fromCache,
+                                                   boolean hasPendingWrites) {
+                            if (!canRenderSummary(uid, generation)) {
+                                return;
+                            }
+                            showTripSnapshot(trips, fromCache, hasPendingWrites);
+                        }
+
+                        @Override
+                        public void onError(@NonNull String message) {
+                            if (!canRenderSummary(uid, generation)) {
+                                return;
+                            }
+                            showSummaryError(message);
+                        }
+                    });
+
+            if (canRenderSummary(uid, generation)) {
+                tripRegistration = registration;
+            } else {
+                registration.remove();
+            }
+        } catch (RuntimeException exception) {
+            if (canRenderSummary(uid, generation)) {
+                showSummaryError("Unable to load your trips.");
+            }
+        }
+    }
+
+    private boolean canRenderSummary(@NonNull String uid, long generation) {
+        return summaryActive
+                && isViewAvailable()
+                && cardProfileTravelSummary != null
+                && generation == summaryGeneration
+                && uid.equals(summaryUid)
+                && isCurrentUid(uid);
+    }
+
+    private void showTripSnapshot(@NonNull List<Trip> trips,
+                                  boolean fromCache,
+                                  boolean hasPendingWrites) {
+        if (fromCache && trips.isEmpty() && !hasPendingWrites) {
+            latestTrips = null;
+            clearTripCounts();
+            setSummaryStatus("No cached trips available. Waiting for server...",
+                    R.color.dashboard_text_secondary);
+            return;
+        }
+
+        latestTrips = new ArrayList<>(trips);
+        renderTripCounts(latestTrips);
+
+        if (hasPendingWrites) {
+            setSummaryStatus("Local changes pending synchronization.",
+                    R.color.dashboard_warning);
+        } else if (fromCache) {
+            setSummaryStatus("Showing cached trips. Data may not be up to date.",
+                    R.color.dashboard_warning);
+        } else {
+            setSummaryStatus(trips.isEmpty()
+                            ? "No trips yet. Start your next journey!"
+                            : "Travel summary synchronized.",
+                    R.color.dashboard_success);
+        }
+    }
+
+    private void renderTripCounts(@NonNull List<Trip> trips) {
+        String today = TripRepository.getTodayDate();
+        int total = 0;
+        int upcoming = 0;
+        int ongoing = 0;
+        int completed = 0;
+
+        for (Trip trip : trips) {
+            if (trip == null) {
+                continue;
+            }
+            total++;
+
+            String departure = trip.getDepartureDate();
+            String end = trip.getReturnDate();
+            if (!TripRepository.isValidDate(departure)
+                    || !TripRepository.isValidDate(end)
+                    || departure.compareTo(end) > 0) {
+                continue;
+            }
+
+            if (today.compareTo(departure) < 0) {
+                upcoming++;
+            } else if (today.compareTo(end) > 0) {
+                completed++;
+            } else {
+                ongoing++;
+            }
+        }
+
+        setTripCount(txtProfileTotalTrips, "Total trips", total);
+        setTripCount(txtProfileUpcomingTrips, "Upcoming trips", upcoming);
+        setTripCount(txtProfileOngoingTrips, "Ongoing trips", ongoing);
+        setTripCount(txtProfileCompletedTrips, "Completed trips", completed);
+    }
+
+    private void setTripCount(@NonNull TextView view, String label, int count) {
+        String value = String.valueOf(count);
+        if (!TextUtils.equals(view.getText(), value)) {
+            view.setText(value);
+        }
+        view.setContentDescription(label + ": " + value);
+    }
+
+    private void clearTripCounts() {
+        setUnavailableCount(txtProfileTotalTrips, "Total trips");
+        setUnavailableCount(txtProfileUpcomingTrips, "Upcoming trips");
+        setUnavailableCount(txtProfileOngoingTrips, "Ongoing trips");
+        setUnavailableCount(txtProfileCompletedTrips, "Completed trips");
+    }
+
+    private void setUnavailableCount(@Nullable TextView view, String label) {
+        if (view != null) {
+            view.setText("—");
+            view.setContentDescription(label + ": unavailable");
+        }
+    }
+
+    private void setSummaryStatus(@NonNull String message, int colorRes) {
+        if (txtProfileTripsSyncStatus == null || !isAdded()) {
+            return;
+        }
+        txtProfileTripsSyncStatus.setText(message);
+        txtProfileTripsSyncStatus.setTextColor(
+                ContextCompat.getColor(requireContext(), colorRes));
+    }
+
+    private void showSummaryError(@NonNull String message) {
+        latestTrips = null;
+        clearTripCounts();
+        setSummaryStatus(message + " Open My Journey to retry.",
+                R.color.dashboard_error);
+    }
+
+    private void detachTripListener() {
+        summaryGeneration++;
+        summaryUid = null;
+        latestTrips = null;
+        if (tripRegistration != null) {
+            tripRegistration.remove();
+            tripRegistration = null;
+        }
+    }
+
+    private void hideTripSummary() {
+        clearTripCounts();
+        if (cardProfileTravelSummary != null) {
+            cardProfileTravelSummary.setVisibility(View.GONE);
+        }
+        if (btnProfileMyJourney != null) {
+            btnProfileMyJourney.setEnabled(false);
+        }
+        if (txtProfileTripsSyncStatus != null) {
+            txtProfileTripsSyncStatus.setText("");
+        }
+    }
+
+    private void stopSummaryObservation() {
+        summaryActive = false;
+        summaryHandler.removeCallbacks(summaryClock);
+        if (firebaseAuth != null && authStateListener != null) {
+            firebaseAuth.removeAuthStateListener(authStateListener);
+            authStateListener = null;
+        }
+        detachTripListener();
+        hideTripSummary();
+    }
+
+    private void openMyJourney() {
+        if (!isViewAvailable() || !summaryActive) {
+            return;
+        }
+        if (!isCurrentUid(summaryUid)) {
+            reconcileTripSummary();
+            return;
+        }
+        if (getActivity() instanceof MainActivity) {
+            ((MainActivity) getActivity()).navigateToTab(R.id.nav_trips);
+        }
+    }
 
     private void showEditProfileDialog() {
 
@@ -449,6 +711,10 @@ public class ProfileFragment extends Fragment {
             TextInputEditText editName
     ) {
 
+        if (!isCurrentUid(user.getUid()) || activeDialog != dialog) {
+            return;
+        }
+
         isUpdatingProfile = true;
 
         dialog.setCancelable(false);
@@ -487,8 +753,6 @@ public class ProfileFragment extends Fragment {
                         return;
                     }
 
-                    // Synchronize Auth identity to Firestore, creating the
-                    // document if necessary and preserving createdAt.
                     FirestoreRepository.getInstance()
                             .syncCurrentUserProfile()
                             .addOnCompleteListener(syncTask -> {
@@ -512,10 +776,14 @@ public class ProfileFragment extends Fragment {
                                      TextInputEditText editName,
                                      boolean success,
                                      String message) {
-        isUpdatingProfile = false;
-        if (!isViewAvailable()) {
+        if (!isViewAvailable() || activeDialog != dialog) {
             return;
         }
+        if (!isCurrentUid(dialogUid)) {
+            discardStaleDialog();
+            return;
+        }
+        isUpdatingProfile = false;
         refreshUserProfile();
         if (activeDialog == dialog && dialog.isShowing()) {
             if (success) {
@@ -530,10 +798,6 @@ public class ProfileFragment extends Fragment {
         }
         showToast(message);
     }
-
-    // ==========================================
-    // ACCOUNT SETTINGS
-    // ==========================================
 
     private void showAccountSettingsDialog() {
 
@@ -603,6 +867,12 @@ public class ProfileFragment extends Fragment {
             return;
         }
 
+        FirebaseUser user = firebaseAuth.getCurrentUser();
+        if (user == null || !email.equals(user.getEmail())) {
+            return;
+        }
+        String uid = user.getUid();
+        View originalView = getView();
         rowAccountSettings.setEnabled(false);
 
         showToast("Sending password reset email...");
@@ -610,11 +880,14 @@ public class ProfileFragment extends Fragment {
         firebaseAuth.sendPasswordResetEmail(email)
                 .addOnCompleteListener(task -> {
 
-                    if (!isViewAvailable()) {
+                    if (!isViewAvailable() || getView() != originalView) {
                         return;
                     }
 
                     rowAccountSettings.setEnabled(true);
+                    if (!isCurrentUid(uid)) {
+                        return;
+                    }
 
                     if (task.isSuccessful()) {
 
@@ -633,10 +906,6 @@ public class ProfileFragment extends Fragment {
                 });
     }
 
-    // ==========================================
-    // LOGOUT CONFIRMATION
-    // ==========================================
-
     private void showLogoutConfirmation() {
 
         if (!isViewAvailable()
@@ -644,6 +913,13 @@ public class ProfileFragment extends Fragment {
 
             return;
         }
+
+        FirebaseUser user = firebaseAuth.getCurrentUser();
+        if (user == null) {
+            openAuthentication(false);
+            return;
+        }
+        String uid = user.getUid();
 
         AlertDialog dialog =
                 new MaterialAlertDialogBuilder(
@@ -658,7 +934,11 @@ public class ProfileFragment extends Fragment {
                         .setNegativeButton("Cancel", null)
                         .setPositiveButton(
                                 "Log Out",
-                                (d, which) -> logoutUser()
+                                (d, which) -> {
+                                    if (isCurrentUid(uid)) {
+                                        logoutUser();
+                                    }
+                                }
                         )
                         .create();
 
@@ -680,16 +960,13 @@ public class ProfileFragment extends Fragment {
             return;
         }
 
+        stopSummaryObservation();
         firebaseAuth.signOut();
 
         showToast("Logged out successfully.");
 
         openAuthentication(false);
     }
-
-    // ==========================================
-    // AUTHENTICATION NAVIGATION
-    // ==========================================
 
     private void openAuthentication(
             boolean registerMode
@@ -719,21 +996,27 @@ public class ProfileFragment extends Fragment {
         requireActivity().finish();
     }
 
-    // ==========================================
-    // DIALOG MANAGEMENT
-    // ==========================================
+    private void discardStaleDialog() {
+        if (activeDialog != null && !isCurrentUid(dialogUid)) {
+            activeDialog.dismiss();
+            isUpdatingProfile = false;
+        }
+    }
 
     private void displayDialog(
             @NonNull AlertDialog dialog
     ) {
 
         activeDialog = dialog;
+        FirebaseUser user = firebaseAuth.getCurrentUser();
+        dialogUid = user == null ? null : user.getUid();
 
         dialog.setOnDismissListener(d -> {
 
             if (activeDialog == dialog) {
 
                 activeDialog = null;
+                dialogUid = null;
             }
         });
 
@@ -759,10 +1042,6 @@ public class ProfileFragment extends Fragment {
         return activeDialog != null
                 && activeDialog.isShowing();
     }
-
-    // ==========================================
-    // UTILITY METHODS
-    // ==========================================
 
     private boolean isViewAvailable() {
 
@@ -791,12 +1070,13 @@ public class ProfileFragment extends Fragment {
         }
     }
 
-    // ==========================================
-    // FRAGMENT CLEANUP
-    // ==========================================
-
     @Override
     public void onDestroyView() {
+        stopSummaryObservation();
+
+        if (btnProfileMyJourney != null) {
+            btnProfileMyJourney.setOnClickListener(null);
+        }
 
         if (activeDialog != null) {
 
@@ -821,6 +1101,17 @@ public class ProfileFragment extends Fragment {
 
         rowEditProfile = null;
         rowAccountSettings = null;
+
+        cardProfileTravelSummary = null;
+        txtProfileTotalTrips = null;
+        txtProfileUpcomingTrips = null;
+        txtProfileOngoingTrips = null;
+        txtProfileCompletedTrips = null;
+        txtProfileTripsSyncStatus = null;
+        btnProfileMyJourney = null;
+        tripRepository = null;
+        dialogUid = null;
+        isUpdatingProfile = false;
 
         super.onDestroyView();
     }
