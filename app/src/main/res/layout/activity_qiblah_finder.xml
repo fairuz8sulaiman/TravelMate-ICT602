@@ -1,0 +1,464 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/qiblahRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_dashboard_premium"
+    android:fillViewport="true"
+    android:clipToPadding="false"
+    android:overScrollMode="never"
+    tools:context=".QiblahFinderActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingTop="16dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="24dp">
+
+        <!-- ================================== -->
+        <!-- QIBLAH SCREEN HEADER               -->
+        <!-- ================================== -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/btnQiblahBack"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_icon_profile"
+                android:contentDescription="Back to dashboard"
+                android:padding="13dp"
+                android:rotation="180"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_chevron_right"
+                app:tint="@color/dashboard_gold" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/txtQiblahTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="Qiblah Finder"
+                    android:textColor="@color/dashboard_text_primary"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:text="Your direction to the Holy Kaaba"
+                    android:textColor="@color/dashboard_text_secondary"
+                    android:textSize="12sp" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- ================================== -->
+        <!-- CURRENT LOCATION CARD              -->
+        <!-- ================================== -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:background="@drawable/bg_dashboard_card"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="16dp">
+
+            <ImageView
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_icon_qiblah"
+                android:contentDescription="@null"
+                android:importantForAccessibility="no"
+                android:padding="11dp"
+                android:src="@drawable/ic_location"
+                app:tint="@color/dashboard_gold" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:letterSpacing="0.06"
+                    android:text="CURRENT LOCATION"
+                    android:textColor="@color/dashboard_gold"
+                    android:textSize="10sp" />
+
+                <TextView
+                    android:id="@+id/txtQiblahLocation"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:accessibilityLiveRegion="polite"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="Waiting for location..."
+                    android:textColor="@color/dashboard_text_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    tools:text="Kuala Lumpur, Malaysia" />
+
+                <TextView
+                    android:id="@+id/txtQiblahCoordinates"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Coordinates unavailable"
+                    android:textColor="@color/dashboard_text_secondary"
+                    android:textSize="11sp"
+                    tools:text="3.1390° N, 101.6869° E" />
+
+            </LinearLayout>
+
+            <ImageButton
+                android:id="@+id/btnRefreshQiblahLocation"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_icon_profile"
+                android:contentDescription="Refresh current location"
+                android:padding="13dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_location_refresh"
+                app:tint="@color/dashboard_gold" />
+
+        </LinearLayout>
+
+        <!-- ================================== -->
+        <!-- LOCATION LOADING INDICATOR         -->
+        <!-- ================================== -->
+
+        <ProgressBar
+            android:id="@+id/qiblahLocationProgress"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="4dp"
+            android:layout_marginTop="8dp"
+            android:indeterminate="true"
+            android:indeterminateTint="@color/dashboard_gold"
+            android:visibility="gone" />
+
+        <!-- ================================== -->
+        <!-- CUSTOM LIVE QIBLAH COMPASS         -->
+        <!-- ================================== -->
+
+        <com.example.travelmatev2.QiblahCompassView
+            android:id="@+id/qiblahCompassView"
+            android:layout_width="match_parent"
+            android:layout_height="300dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="4dp"
+            android:contentDescription="Live Qiblah compass"
+            android:padding="4dp" />
+
+        <!-- ================================== -->
+        <!-- QIBLAH BEARING INFORMATION         -->
+        <!-- ================================== -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:letterSpacing="0.10"
+            android:text="QIBLAH BEARING"
+            android:textColor="@color/dashboard_text_secondary"
+            android:textSize="11sp" />
+
+        <TextView
+            android:id="@+id/txtQiblahBearing"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:accessibilityLiveRegion="polite"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:text="--°"
+            android:textColor="@color/dashboard_gold"
+            android:textSize="42sp"
+            android:textStyle="bold"
+            tools:text="292.5°" />
+
+        <TextView
+            android:id="@+id/txtQiblahDirection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center"
+            android:text="Direction unavailable"
+            android:textColor="@color/dashboard_text_primary"
+            android:textSize="15sp"
+            tools:text="West-Northwest" />
+
+        <TextView
+            android:id="@+id/txtQiblahHeading"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:gravity="center"
+            android:text="Phone heading: --°"
+            android:textColor="@color/dashboard_text_muted"
+            android:textSize="12sp"
+            tools:text="Phone heading: 0.0° N" />
+
+        <!-- ================================== -->
+        <!-- ALIGNMENT STATUS CARD              -->
+        <!-- ================================== -->
+
+        <LinearLayout
+            android:id="@+id/qiblahAlignmentCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/bg_dashboard_card"
+            android:gravity="center"
+            android:minHeight="60dp"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                android:id="@+id/txtQiblahAlignment"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:text="Preparing Qiblah compass..."
+                android:textColor="@color/dashboard_gold"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                tools:text="Rotate left 67.5°" />
+
+            <TextView
+                android:id="@+id/txtQiblahAlignmentDescription"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:text="Waiting for location and sensor data."
+                android:textColor="@color/dashboard_text_secondary"
+                android:textSize="11sp"
+                tools:text="Turn your phone towards the gold arrow." />
+
+        </LinearLayout>
+
+        <!-- ================================== -->
+        <!-- SENSOR AND GPS STATUS CARDS        -->
+        <!-- ================================== -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <!-- Sensor accuracy card -->
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_dashboard_card"
+                android:gravity="center"
+                android:minHeight="84dp"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:letterSpacing="0.03"
+                    android:text="SENSOR ACCURACY"
+                    android:textColor="@color/dashboard_text_secondary"
+                    android:textSize="10sp" />
+
+                <TextView
+                    android:id="@+id/txtQiblahSensorAccuracy"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:gravity="center"
+                    android:text="Checking..."
+                    android:textColor="@color/dashboard_warning"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    tools:text="High"
+                    tools:textColor="@color/dashboard_success" />
+
+            </LinearLayout>
+
+            <!-- GPS status card -->
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_dashboard_card"
+                android:gravity="center"
+                android:minHeight="84dp"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:letterSpacing="0.03"
+                    android:text="GPS STATUS"
+                    android:textColor="@color/dashboard_text_secondary"
+                    android:textSize="10sp" />
+
+                <TextView
+                    android:id="@+id/txtQiblahGpsStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:accessibilityLiveRegion="polite"
+                    android:fontFamily="sans-serif-medium"
+                    android:gravity="center"
+                    android:text="Waiting..."
+                    android:textColor="@color/dashboard_warning"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    tools:text="Connected"
+                    tools:textColor="@color/dashboard_success" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- ================================== -->
+        <!-- LOCATION PERMISSION ACTION         -->
+        <!-- ================================== -->
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnEnableQiblahLocation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:minHeight="52dp"
+            android:text="Enable Location"
+            android:textAllCaps="false"
+            android:textColor="@color/midnight_navy"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            app:backgroundTint="@color/dashboard_gold"
+            app:cornerRadius="14dp"
+            app:icon="@drawable/ic_location"
+            app:iconGravity="textStart"
+            app:iconTint="@color/midnight_navy" />
+
+        <!-- ================================== -->
+        <!-- SENSOR CALIBRATION TIPS            -->
+        <!-- ================================== -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/bg_dashboard_card"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:padding="3dp"
+                    android:src="@drawable/ic_qiblah"
+                    app:tint="@color/dashboard_gold" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="Calibration Tips"
+                    android:textColor="@color/dashboard_gold"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:lineSpacingExtra="4dp"
+                android:text="• Hold your phone flat and level.\n• Move your phone in a figure-eight motion.\n• Keep away from metal objects and magnets.\n• Allow location access for the Qiblah bearing."
+                android:textColor="@color/dashboard_text_secondary"
+                android:textSize="12sp" />
+
+        </LinearLayout>
+
+        <!-- ================================== -->
+        <!-- ACCURACY INFORMATION               -->
+        <!-- ================================== -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center"
+            android:lineSpacingExtra="3dp"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:text="Qiblah direction is calculated from your location towards the Holy Kaaba. Accuracy depends on your device sensors and surrounding magnetic conditions."
+            android:textColor="@color/dashboard_text_muted"
+            android:textSize="11sp" />
+
+        <!-- ================================== -->
+        <!-- TRAVELMATE FOOTER                  -->
+        <!-- ================================== -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:gravity="center"
+            android:letterSpacing="0.15"
+            android:text="TRAVELMATE • JAVON GROUP"
+            android:textColor="@color/dashboard_gold"
+            android:textSize="10sp" />
+
+    </LinearLayout>
+
+</ScrollView>

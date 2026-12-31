@@ -1,9 +1,8 @@
-
 package com.example.travelmatev2;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.TextView;
 
 import androidx.annotation.DrawableRes;
 import androidx.annotation.IdRes;
@@ -17,138 +16,53 @@ import androidx.fragment.app.Fragment;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
-/**
- * TravelMate - Tools Fragment
- * ICT602 Group Project
- * JAVON GROUP
- * <p>
- * STEP 2G.8
- * Travel Essentials Interaction Controller
- * <p>
- * STEP 2H.4.1D.6C.3D
- * Accessibility Compatibility Refinement
- * <p>
- * Responsibilities:
- * 1. Display the Tools Fragment layout.
- * 2. Initialise four core feature cards.
- * 3. Handle feature card click events.
- * 4. Display Material information dialogs.
- * 5. Improve accessibility compatibility.
- * 6. Manage dialog lifecycle safely.
- * <p>
- * Actual hardware and API implementations
- * will be added in later development phases.
- */
 public class ToolsFragment extends Fragment {
 
     private AlertDialog activeDialog;
-
-
-    // ==========================================
-    // FRAGMENT CONSTRUCTOR
-    // ==========================================
 
     public ToolsFragment() {
         super(R.layout.fragment_tools);
     }
 
-
-    // ==========================================
-    // FRAGMENT VIEW INITIALISATION
-    // ==========================================
-
     @Override
     public void onViewCreated(
             @NonNull View view,
-            @Nullable Bundle savedInstanceState
-    ) {
+            @Nullable Bundle savedInstanceState) {
 
         super.onViewCreated(view, savedInstanceState);
 
         configureAccessibility(view);
-
         initialiseFeatureCards(view);
     }
 
-
-    // ==========================================
-    // ACCESSIBILITY CONFIGURATION
-    // ==========================================
-
-    private void configureAccessibility(
-            @NonNull View rootView
-    ) {
-
-        // Configure the main page heading.
-
-        TextView pageTitle =
-                rootView.findViewById(R.id.txtToolsTitle);
+    private void configureAccessibility(@NonNull View rootView) {
+        ViewCompat.setAccessibilityHeading(
+                rootView.findViewById(R.id.txtToolsTitle), true);
 
         ViewCompat.setAccessibilityHeading(
-                pageTitle,
-                true
-        );
-
-
-        // Configure the Core Features section heading.
-
-        TextView coreFeaturesTitle =
-                rootView.findViewById(
-                        R.id.txtToolsCoreFeaturesTitle
-                );
-
-        ViewCompat.setAccessibilityHeading(
-                coreFeaturesTitle,
-                true
-        );
-
-
-        // Configure screen reader focus for all
-        // four core mobile feature cards.
+                rootView.findViewById(R.id.txtToolsCoreFeaturesTitle), true);
 
         ViewCompat.setScreenReaderFocusable(
-                rootView.findViewById(R.id.cardToolsNavigation),
-                true
-        );
+                rootView.findViewById(R.id.cardToolsNavigation), true);
 
         ViewCompat.setScreenReaderFocusable(
-                rootView.findViewById(R.id.cardToolsCamera),
-                true
-        );
+                rootView.findViewById(R.id.cardToolsCamera), true);
 
         ViewCompat.setScreenReaderFocusable(
-                rootView.findViewById(R.id.cardToolsVoice),
-                true
-        );
+                rootView.findViewById(R.id.cardToolsVoice), true);
 
         ViewCompat.setScreenReaderFocusable(
-                rootView.findViewById(R.id.cardToolsQiblah),
-                true
-        );
+                rootView.findViewById(R.id.cardToolsQiblah), true);
     }
 
-
-    // ==========================================
-    // INITIALISE FOUR CORE FEATURE CARDS
-    // ==========================================
-
-    private void initialiseFeatureCards(
-            @NonNull View rootView
-    ) {
-
-        // FEATURE 1 - SMART NAVIGATION
-
+    private void initialiseFeatureCards(@NonNull View rootView) {
         configureFeatureCard(
                 rootView,
                 R.id.cardToolsNavigation,
                 R.string.feature_navigation_title,
                 R.string.feature_navigation_detail,
                 R.string.feature_navigation_hardware,
-                R.drawable.ic_navigation
-        );
-
-
-        // FEATURE 2 - CAMERA TRANSLATOR
+                R.drawable.ic_navigation);
 
         configureFeatureCard(
                 rootView,
@@ -156,11 +70,7 @@ public class ToolsFragment extends Fragment {
                 R.string.feature_camera_title,
                 R.string.feature_camera_detail,
                 R.string.feature_camera_hardware,
-                R.drawable.ic_camera
-        );
-
-
-        // FEATURE 3 - VOICE TRANSLATOR
+                R.drawable.ic_camera);
 
         configureFeatureCard(
                 rootView,
@@ -168,26 +78,25 @@ public class ToolsFragment extends Fragment {
                 R.string.feature_voice_title,
                 R.string.feature_voice_detail,
                 R.string.feature_voice_hardware,
-                R.drawable.ic_voice
-        );
+                R.drawable.ic_voice);
 
-
-        // FEATURE 4 - QIBLAH FINDER
-
-        configureFeatureCard(
-                rootView,
-                R.id.cardToolsQiblah,
-                R.string.feature_qiblah_title,
-                R.string.feature_qiblah_detail,
-                R.string.feature_qiblah_hardware,
-                R.drawable.ic_qiblah
-        );
+        View qiblahCard = rootView.findViewById(R.id.cardToolsQiblah);
+        qiblahCard.setOnClickListener(view -> openQiblahFinder());
     }
 
+    private void openQiblahFinder() {
+        if (!isAdded() || getView() == null
+                || getActivity() == null
+                || getActivity().isFinishing()
+                || getActivity().isDestroyed()) {
+            return;
+        }
 
-    // ==========================================
-    // REUSABLE FEATURE CARD CLICK LISTENER
-    // ==========================================
+        Intent intent = new Intent(
+                requireContext(), QiblahFinderActivity.class);
+
+        startActivity(intent);
+    }
 
     private void configureFeatureCard(
             @NonNull View rootView,
@@ -195,138 +104,71 @@ public class ToolsFragment extends Fragment {
             @StringRes int titleRes,
             @StringRes int descriptionRes,
             @StringRes int hardwareRes,
-            @DrawableRes int iconRes
-    ) {
+            @DrawableRes int iconRes) {
 
-        View featureCard =
-                rootView.findViewById(cardId);
+        View featureCard = rootView.findViewById(cardId);
 
-        featureCard.setOnClickListener(clickedView ->
+        featureCard.setOnClickListener(view ->
                 showFeatureInformationDialog(
                         titleRes,
                         descriptionRes,
                         hardwareRes,
-                        iconRes
-                )
-        );
+                        iconRes));
     }
-
-
-    // ==========================================
-    // PREMIUM FEATURE INFORMATION DIALOG
-    // ==========================================
 
     private void showFeatureInformationDialog(
             @StringRes int titleRes,
             @StringRes int descriptionRes,
             @StringRes int hardwareRes,
-            @DrawableRes int iconRes
-    ) {
-
-        // Ensure Fragment is attached and its view exists.
+            @DrawableRes int iconRes) {
 
         if (!isAdded() || getView() == null) {
             return;
         }
 
-
-        // Prevent duplicate dialogs from rapid taps.
-
-        if (activeDialog != null
-                && activeDialog.isShowing()) {
+        if (activeDialog != null && activeDialog.isShowing()) {
             return;
         }
 
+        String featureTitle = getString(titleRes);
+        String featureDescription = getString(descriptionRes);
+        String hardwareLabel = getString(R.string.tools_hardware_label);
+        String hardwareDescription = getString(hardwareRes);
 
-        // Retrieve existing string resources.
+        String developmentMessage = getString(
+                R.string.message_feature_development, featureTitle);
 
-        String featureTitle =
-                getString(titleRes);
+        String dialogMessage = featureDescription
+                + "\n\n"
+                + hardwareLabel
+                + ":\n"
+                + hardwareDescription
+                + "\n\n"
+                + developmentMessage;
 
-        String featureDescription =
-                getString(descriptionRes);
+        activeDialog = new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(featureTitle)
+                .setIcon(iconRes)
+                .setMessage(dialogMessage)
+                .setPositiveButton(
+                        R.string.button_ok,
+                        (dialog, which) -> dialog.dismiss())
+                .setCancelable(true)
+                .create();
 
-        String hardwareLabel =
-                getString(R.string.tools_hardware_label);
-
-        String hardwareDescription =
-                getString(hardwareRes);
-
-        String developmentMessage =
-                getString(
-                        R.string.message_feature_development,
-                        featureTitle
-                );
-
-
-        // Prepare complete dialog content.
-
-        String dialogMessage =
-                featureDescription
-                        + "\n\n"
-                        + hardwareLabel
-                        + ":\n"
-                        + hardwareDescription
-                        + "\n\n"
-                        + developmentMessage;
-
-
-        // Create Material 3 information dialog.
-
-        activeDialog =
-                new MaterialAlertDialogBuilder(
-                        requireContext()
-                )
-                        .setTitle(featureTitle)
-                        .setIcon(iconRes)
-                        .setMessage(dialogMessage)
-                        .setPositiveButton(
-                                R.string.button_ok,
-                                (dialog, which) ->
-                                        dialog.dismiss()
-                        )
-                        .setCancelable(true)
-                        .create();
-
-
-        // Release the dialog reference when dismissed.
-
-        activeDialog.setOnDismissListener(dialog ->
-                activeDialog = null
-        );
-
-
-        // Display the dialog.
-
+        activeDialog.setOnDismissListener(dialog -> activeDialog = null);
         activeDialog.show();
 
-
-        // Apply TravelMate premium gold button colour.
-
-        activeDialog.getButton(
-                AlertDialog.BUTTON_POSITIVE
-        ).setTextColor(
-                ContextCompat.getColor(
-                        requireContext(),
-                        R.color.dashboard_gold
-                )
-        );
+        activeDialog.getButton(AlertDialog.BUTTON_POSITIVE)
+                .setTextColor(ContextCompat.getColor(
+                        requireContext(), R.color.dashboard_gold));
     }
-
-
-    // ==========================================
-    // FRAGMENT VIEW LIFECYCLE CLEANUP
-    // ==========================================
 
     @Override
     public void onDestroyView() {
-
         if (activeDialog != null) {
-
             activeDialog.setOnDismissListener(null);
-
             activeDialog.dismiss();
-
             activeDialog = null;
         }
 
