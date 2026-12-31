@@ -20,10 +20,10 @@ import java.text.NumberFormat;
  * TravelMate - Trips Fragment
  * ICT602 Group Project
  * JAVON GROUP
- *
+ * <p>
  * STEP 2G.10
  * My Trips Interaction Controller
- *
+ * <p>
  * Responsibilities:
  * 1. Display the Trips Fragment layout.
  * 2. Initialise trip statistics.
@@ -32,7 +32,7 @@ import java.text.NumberFormat;
  * 5. Display Material information dialog.
  * 6. Support accessibility compatibility.
  * 7. Prepare for future Firebase integration.
- *
+ * <p>
  * Actual trip storage and database operations
  * will be implemented in future development phases.
  */
@@ -78,10 +78,7 @@ public class TripsFragment extends Fragment {
     // ==========================================
 
     @Override
-    public void onViewCreated(
-            @NonNull View view,
-            @Nullable Bundle savedInstanceState
-    ) {
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
 
         super.onViewCreated(view, savedInstanceState);
 
@@ -99,34 +96,17 @@ public class TripsFragment extends Fragment {
     // INITIALISE VIEW REFERENCES
     // ==========================================
 
-    private void initialiseViews(
-            @NonNull View rootView
-    ) {
+    private void initialiseViews(@NonNull View rootView) {
 
-        txtTotalTrips =
-                rootView.findViewById(
-                        R.id.txtTotalTrips
-                );
+        txtTotalTrips = rootView.findViewById(R.id.txtTotalTrips);
 
-        txtUpcomingTrips =
-                rootView.findViewById(
-                        R.id.txtUpcomingTrips
-                );
+        txtUpcomingTrips = rootView.findViewById(R.id.txtUpcomingTrips);
 
-        cardTripsEmptyState =
-                rootView.findViewById(
-                        R.id.cardTripsEmptyState
-                );
+        cardTripsEmptyState = rootView.findViewById(R.id.cardTripsEmptyState);
 
-        tripsListContainer =
-                rootView.findViewById(
-                        R.id.tripsListContainer
-                );
+        tripsListContainer = rootView.findViewById(R.id.tripsListContainer);
 
-        btnCreateTrip =
-                rootView.findViewById(
-                        R.id.btnCreateTrip
-                );
+        btnCreateTrip = rootView.findViewById(R.id.btnCreateTrip);
     }
 
 
@@ -134,40 +114,17 @@ public class TripsFragment extends Fragment {
     // ACCESSIBILITY CONFIGURATION
     // ==========================================
 
-    private void configureAccessibility(
-            @NonNull View rootView
-    ) {
+    private void configureAccessibility(@NonNull View rootView) {
 
-        ViewCompat.setAccessibilityHeading(
-                rootView.findViewById(
-                        R.id.txtTripsTitle
-                ),
-                true
-        );
+        ViewCompat.setAccessibilityHeading(rootView.findViewById(R.id.txtTripsTitle), true);
 
-        ViewCompat.setAccessibilityHeading(
-                rootView.findViewById(
-                        R.id.txtUpcomingTripsTitle
-                ),
-                true
-        );
+        ViewCompat.setAccessibilityHeading(rootView.findViewById(R.id.txtUpcomingTripsTitle), true);
 
-        ViewCompat.setAccessibilityHeading(
-                rootView.findViewById(
-                        R.id.txtTripsEmptyTitle
-                ),
-                true
-        );
+        ViewCompat.setAccessibilityHeading(rootView.findViewById(R.id.txtTripsEmptyTitle), true);
 
-        ViewCompat.setAccessibilityLiveRegion(
-                txtTotalTrips,
-                ViewCompat.ACCESSIBILITY_LIVE_REGION_POLITE
-        );
+        txtTotalTrips.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
 
-        ViewCompat.setAccessibilityLiveRegion(
-                txtUpcomingTrips,
-                ViewCompat.ACCESSIBILITY_LIVE_REGION_POLITE
-        );
+        txtUpcomingTrips.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
     }
 
 
@@ -177,10 +134,7 @@ public class TripsFragment extends Fragment {
 
     private void initialiseTripStatistics() {
 
-        updateTripStatistics(
-                INITIAL_TOTAL_TRIPS,
-                INITIAL_UPCOMING_TRIPS
-        );
+        updateTripStatistics(INITIAL_TOTAL_TRIPS, INITIAL_UPCOMING_TRIPS);
 
         updateUpcomingTripsState(false);
     }
@@ -190,46 +144,25 @@ public class TripsFragment extends Fragment {
     // UPDATE TRIP STATISTICS
     // ==========================================
 
-    private void updateTripStatistics(
-            int totalTrips,
-            int upcomingTrips
-    ) {
+    private void updateTripStatistics(int totalTrips, int upcomingTrips) {
 
-        if (txtTotalTrips == null
-                || txtUpcomingTrips == null) {
+        if (txtTotalTrips == null || txtUpcomingTrips == null) {
             return;
         }
 
         // Prevent invalid negative values.
 
-        int safeTotalTrips =
-                Math.max(0, totalTrips);
+        int safeTotalTrips = Math.max(0, totalTrips);
 
-        int safeUpcomingTrips =
-                Math.max(
-                        0,
-                        Math.min(
-                                upcomingTrips,
-                                safeTotalTrips
-                        )
-                );
+        int safeUpcomingTrips = Math.max(0, Math.min(upcomingTrips, safeTotalTrips));
 
         // Format numbers according to device locale.
 
-        NumberFormat numberFormat =
-                NumberFormat.getIntegerInstance();
+        NumberFormat numberFormat = NumberFormat.getIntegerInstance();
 
-        txtTotalTrips.setText(
-                numberFormat.format(
-                        safeTotalTrips
-                )
-        );
+        txtTotalTrips.setText(numberFormat.format(safeTotalTrips));
 
-        txtUpcomingTrips.setText(
-                numberFormat.format(
-                        safeUpcomingTrips
-                )
-        );
+        txtUpcomingTrips.setText(numberFormat.format(safeUpcomingTrips));
     }
 
 
@@ -237,12 +170,9 @@ public class TripsFragment extends Fragment {
     // UPCOMING TRIPS EMPTY STATE
     // ==========================================
 
-    private void updateUpcomingTripsState(
-            boolean hasUpcomingTrips
-    ) {
+    private void updateUpcomingTripsState(boolean hasUpcomingTrips) {
 
-        if (cardTripsEmptyState == null
-                || tripsListContainer == null) {
+        if (cardTripsEmptyState == null || tripsListContainer == null) {
             return;
         }
 
@@ -251,25 +181,17 @@ public class TripsFragment extends Fragment {
             // Display populated trip list.
             // Future Firebase integration.
 
-            cardTripsEmptyState.setVisibility(
-                    View.GONE
-            );
+            cardTripsEmptyState.setVisibility(View.GONE);
 
-            tripsListContainer.setVisibility(
-                    View.VISIBLE
-            );
+            tripsListContainer.setVisibility(View.VISIBLE);
 
         } else {
 
             // Display empty state.
 
-            cardTripsEmptyState.setVisibility(
-                    View.VISIBLE
-            );
+            cardTripsEmptyState.setVisibility(View.VISIBLE);
 
-            tripsListContainer.setVisibility(
-                    View.GONE
-            );
+            tripsListContainer.setVisibility(View.GONE);
         }
     }
 
@@ -280,9 +202,7 @@ public class TripsFragment extends Fragment {
 
     private void configureClickListeners() {
 
-        btnCreateTrip.setOnClickListener(
-                view -> showCreateTripDialog()
-        );
+        btnCreateTrip.setOnClickListener(view -> showCreateTripDialog());
     }
 
 
@@ -301,50 +221,24 @@ public class TripsFragment extends Fragment {
 
         // Prevent duplicate dialogs.
 
-        if (activeDialog != null
-                && activeDialog.isShowing()) {
+        if (activeDialog != null && activeDialog.isShowing()) {
             return;
         }
 
 
         // Reuse existing string resources.
 
-        String developmentMessage =
-                getString(
-                        R.string.message_feature_development,
-                        getString(R.string.trips_create)
-                );
+        String developmentMessage = getString(R.string.message_feature_development, getString(R.string.trips_create));
 
 
         // Create Material 3 information dialog.
 
-        activeDialog =
-                new MaterialAlertDialogBuilder(
-                        requireContext()
-                )
-                        .setTitle(
-                                R.string.message_coming_soon
-                        )
-                        .setIcon(
-                                R.drawable.ic_journey
-                        )
-                        .setMessage(
-                                developmentMessage
-                        )
-                        .setPositiveButton(
-                                R.string.button_ok,
-                                (dialog, which) ->
-                                        dialog.dismiss()
-                        )
-                        .setCancelable(true)
-                        .create();
+        activeDialog = new MaterialAlertDialogBuilder(requireContext()).setTitle(R.string.message_coming_soon).setIcon(R.drawable.ic_journey).setMessage(developmentMessage).setPositiveButton(R.string.button_ok, (dialog, which) -> dialog.dismiss()).setCancelable(true).create();
 
 
         // Clear dialog reference when dismissed.
 
-        activeDialog.setOnDismissListener(
-                dialog -> activeDialog = null
-        );
+        activeDialog.setOnDismissListener(dialog -> activeDialog = null);
 
 
         // Display dialog.
@@ -354,14 +248,7 @@ public class TripsFragment extends Fragment {
 
         // Apply TravelMate premium gold colour.
 
-        activeDialog.getButton(
-                AlertDialog.BUTTON_POSITIVE
-        ).setTextColor(
-                ContextCompat.getColor(
-                        requireContext(),
-                        R.color.dashboard_gold
-                )
-        );
+        activeDialog.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(ContextCompat.getColor(requireContext(), R.color.dashboard_gold));
     }
 
 

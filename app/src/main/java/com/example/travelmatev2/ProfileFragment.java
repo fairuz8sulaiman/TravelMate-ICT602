@@ -20,10 +20,10 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
  * TravelMate - Profile Fragment
  * ICT602 Group Project
  * JAVON GROUP
- *
+ * <p>
  * STEP 2G.12
  * User Profile Interaction Controller
- *
+ * <p>
  * Responsibilities:
  * 1. Display the user profile interface.
  * 2. Manage guest and authenticated UI states.
@@ -32,7 +32,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
  * 5. Support accessibility compatibility.
  * 6. Manage Fragment lifecycle safely.
  * 7. Prepare for Firebase Authentication.
- *
+ * <p>
  * Actual authentication and database operations
  * will be implemented in future development phases.
  */
@@ -202,9 +202,8 @@ public class ProfileFragment extends Fragment {
                 true
         );
 
-        ViewCompat.setAccessibilityLiveRegion(
-                txtProfileStatus,
-                ViewCompat.ACCESSIBILITY_LIVE_REGION_POLITE
+        txtProfileStatus.setAccessibilityLiveRegion(
+                View.ACCESSIBILITY_LIVE_REGION_POLITE
         );
     }
 
@@ -278,7 +277,7 @@ public class ProfileFragment extends Fragment {
         );
 
         txtProfileStatus.setText(
-                "Not signed in"
+                R.string.profile_status_signed_out
         );
 
         txtProfileStatus.setTextColor(
@@ -295,8 +294,7 @@ public class ProfileFragment extends Fragment {
         );
 
         txtProfileDescription.setText(
-                "Sign in to save your trips and "
-                        + "personalise your travel experience."
+                R.string.profile_guest_trips_description
         );
 
         txtProfileDescription.setVisibility(
@@ -344,7 +342,7 @@ public class ProfileFragment extends Fragment {
         );
 
         txtProfileStatus.setText(
-                "Signed in"
+                R.string.profile_status_signed_in
         );
 
         txtProfileStatus.setTextColor(

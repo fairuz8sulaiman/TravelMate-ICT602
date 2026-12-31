@@ -29,7 +29,7 @@
 
     <string name="premium_splash_tagline">Your journey starts here.</string>
 
-    <string name="premium_splash_loading">Getting things ready...</string>
+    <string name="premium_splash_loading">Getting things ready&#8230;</string>
 
     <string name="premium_splash_project">JAVON GROUP</string>
 
@@ -74,7 +74,7 @@
 
     <string name="dashboard_location_description">Enable location to discover nearby places.</string>
 
-    <string name="dashboard_location_loading">Getting your location...</string>
+    <string name="dashboard_location_loading">Getting your location&#8230;</string>
 
     <string name="dashboard_location_permission">Location permission is required.</string>
 
@@ -273,6 +273,12 @@
 
     <string name="profile_guest_description">Sign in to personalise your travel experience.</string>
 
+    <string name="profile_status_signed_out">Not signed in</string>
+
+    <string name="profile_status_signed_in">Signed in</string>
+
+    <string name="profile_guest_trips_description">Sign in to save your trips and personalise your travel experience.</string>
+
     <string name="profile_settings_description">Available after authentication</string>
 
     <string name="profile_personal_information">Personal Information</string>
@@ -322,7 +328,7 @@
 
     <string name="about_github_url" translatable="false">https://github.com/fairuz8sulaiman/TravelMate-ICT602</string>
 
-    <string name="about_copyright">Copyright © JAVON GROUP. All rights reserved.</string>
+    <string name="about_copyright">Copyright &#169; JAVON GROUP. All rights reserved.</string>
 
     <string name="about_subtitle">Learn more about TravelMate and its developers.</string>
 
@@ -410,7 +416,7 @@
     <!-- GENERAL MESSAGES                       -->
     <!-- ====================================== -->
 
-    <string name="message_loading">Please wait...</string>
+    <string name="message_loading">Please wait&#8230;</string>
 
     <string name="message_coming_soon">Coming Soon</string>
 
@@ -494,7 +500,7 @@
 
     <string name="desc_open_feature">Open feature</string>
 
-    <string name="desc_github_icon">Open TravelMate GitHub repository</string>
+    <string name="desc_github_icon">Open TravelMate GitHub repository to view public project source code</string>
 
     <string name="desc_bottom_navigation">Main application navigation</string>
 
@@ -521,5 +527,15 @@
     <string name="desc_collapse_guide">Collapse user guide</string>
 
     <string name="desc_external_link">Open external website</string>
+
+    <!-- ========================================== -->
+    <!-- ABOUT ACCESSIBILITY & USER FEEDBACK        -->
+    <!-- ========================================== -->
+
+    <string name="accessibility_state_expanded">Expanded</string>
+
+    <string name="accessibility_state_collapsed">Collapsed</string>
+
+    <string name="about_github_open_error">Unable to open the GitHub repository. Please check that a compatible browser is available and try again.</string>
 
 </resources>

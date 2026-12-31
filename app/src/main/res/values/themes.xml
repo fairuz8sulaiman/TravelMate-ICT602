@@ -1,50 +1,85 @@
 <?xml version="1.0" encoding="utf-8"?>
+
 <resources>
 
-    <!-- TravelMate Base Application Theme -->
-    <style name="Base.Theme.TravelMate"
+    <!--
+        TravelMate - Base Application Theme
+        ICT602 Group Project
+        JAVON GROUP
+
+        STEP 2H.4.1D.1A
+        Android API Compatibility Correction
+
+        Minimum SDK: API 24
+        Target SDK: API 35
+        Compile SDK: API 36
+
+        Premium Navy and Gold branding retained.
+    -->
+
+    <style
+        name="Base.Theme.TravelMate"
         parent="Theme.Material3.Dark.NoActionBar">
 
         <!-- Primary Brand Colours -->
+
         <item name="colorPrimary">@color/premium_gold</item>
         <item name="colorOnPrimary">@color/midnight_navy</item>
         <item name="colorPrimaryContainer">@color/deep_navy</item>
         <item name="colorOnPrimaryContainer">@color/light_gold</item>
 
         <!-- Secondary Colours -->
+
         <item name="colorSecondary">@color/light_gold</item>
         <item name="colorOnSecondary">@color/midnight_navy</item>
 
         <!-- Surface Colours -->
+
         <item name="colorSurface">@color/deep_navy</item>
         <item name="colorOnSurface">@color/white</item>
         <item name="colorSurfaceVariant">@color/navy_light</item>
         <item name="colorOnSurfaceVariant">@color/text_muted</item>
 
         <!-- Application Background -->
+
         <item name="android:colorBackground">@color/midnight_navy</item>
         <item name="android:windowBackground">@color/midnight_navy</item>
 
         <!-- Text Colours -->
+
         <item name="android:textColorPrimary">@color/text_white</item>
         <item name="android:textColorSecondary">@color/text_muted</item>
 
         <!-- Error Colour -->
+
         <item name="colorError">@color/error</item>
 
         <!-- System Bars -->
+
         <item name="android:statusBarColor">@color/midnight_navy</item>
         <item name="android:navigationBarColor">@color/midnight_navy</item>
         <item name="android:windowLightStatusBar">false</item>
-        <item name="android:windowLightNavigationBar">false</item>
+
+        <!--
+            Navigation bar icon appearance is handled
+            by WindowInsetsControllerCompat in the
+            application activities.
+
+            The API 27-only windowLightNavigationBar
+            attribute is intentionally omitted to
+            maintain minimum API 24 compatibility.
+        -->
 
         <!-- Font -->
+
         <item name="android:fontFamily">sans</item>
 
     </style>
 
     <!-- Main Application Theme -->
-    <style name="Theme.TravelMate"
+
+    <style
+        name="Theme.TravelMate"
         parent="Base.Theme.TravelMate" />
 
 </resources>

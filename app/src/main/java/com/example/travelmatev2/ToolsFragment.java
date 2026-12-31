@@ -1,3 +1,4 @@
+
 package com.example.travelmatev2;
 
 import android.os.Bundle;
@@ -20,10 +21,13 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
  * TravelMate - Tools Fragment
  * ICT602 Group Project
  * JAVON GROUP
- *
+ * <p>
  * STEP 2G.8
  * Travel Essentials Interaction Controller
- *
+ * <p>
+ * STEP 2H.4.1D.6C.3D
+ * Accessibility Compatibility Refinement
+ * <p>
  * Responsibilities:
  * 1. Display the Tools Fragment layout.
  * 2. Initialise four core feature cards.
@@ -31,7 +35,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
  * 4. Display Material information dialogs.
  * 5. Improve accessibility compatibility.
  * 6. Manage dialog lifecycle safely.
- *
+ * <p>
  * Actual hardware and API implementations
  * will be added in later development phases.
  */
@@ -75,6 +79,8 @@ public class ToolsFragment extends Fragment {
             @NonNull View rootView
     ) {
 
+        // Configure the main page heading.
+
         TextView pageTitle =
                 rootView.findViewById(R.id.txtToolsTitle);
 
@@ -82,6 +88,23 @@ public class ToolsFragment extends Fragment {
                 pageTitle,
                 true
         );
+
+
+        // Configure the Core Features section heading.
+
+        TextView coreFeaturesTitle =
+                rootView.findViewById(
+                        R.id.txtToolsCoreFeaturesTitle
+                );
+
+        ViewCompat.setAccessibilityHeading(
+                coreFeaturesTitle,
+                true
+        );
+
+
+        // Configure screen reader focus for all
+        // four core mobile feature cards.
 
         ViewCompat.setScreenReaderFocusable(
                 rootView.findViewById(R.id.cardToolsNavigation),
@@ -200,7 +223,7 @@ public class ToolsFragment extends Fragment {
             @DrawableRes int iconRes
     ) {
 
-        // Ensure Fragment is attached and visible.
+        // Ensure Fragment is attached and its view exists.
 
         if (!isAdded() || getView() == null) {
             return;

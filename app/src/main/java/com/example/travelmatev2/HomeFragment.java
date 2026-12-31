@@ -11,6 +11,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.appcompat.app.AlertDialog;
+import androidx.core.view.ViewCompat;
 import androidx.fragment.app.Fragment;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -19,9 +20,9 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
  * TravelMate - Home Fragment
  * ICT602 Group Project
  * JAVON GROUP
- *
+ * <p>
  * STEP 2F.9 / STEP 2G.17
- *
+ * <p>
  * Responsibilities:
  * 1. Inflate the premium dashboard layout.
  * 2. Initialise dashboard components.
@@ -103,6 +104,7 @@ public class HomeFragment extends Fragment {
         initialiseViews(view);
         setupDefaultDashboard();
         setupClickListeners();
+        setupAccessibility(view);
     }
 
     // ==========================================
@@ -167,6 +169,26 @@ public class HomeFragment extends Fragment {
         txtLocationDescription.setText(
                 R.string.dashboard_location_description
         );
+    }
+
+    // ==========================================
+    // DASHBOARD ACCESSIBILITY
+    // ==========================================
+
+    private void setupAccessibility(@NonNull View view) {
+        ViewCompat.setAccessibilityHeading(view.findViewById(R.id.txtDashboardTitle), true);
+        ViewCompat.setAccessibilityHeading(view.findViewById(R.id.txtLocationLabel), true);
+        ViewCompat.setAccessibilityHeading(view.findViewById(R.id.txtTravelEssentials), true);
+        ViewCompat.setAccessibilityHeading(view.findViewById(R.id.txtMyJourney), true);
+
+        ViewCompat.setScreenReaderFocusable(cardSmartNavigation, true);
+        ViewCompat.setScreenReaderFocusable(cardCameraTranslator, true);
+        ViewCompat.setScreenReaderFocusable(cardVoiceTranslator, true);
+        ViewCompat.setScreenReaderFocusable(cardQiblahFinder, true);
+        ViewCompat.setScreenReaderFocusable(cardMyJourney, true);
+
+        txtCurrentLocation.setAccessibilityLiveRegion(
+                View.ACCESSIBILITY_LIVE_REGION_POLITE);
     }
 
     // ==========================================
@@ -523,4 +545,3 @@ public class HomeFragment extends Fragment {
         super.onDestroyView();
     }
 }
-

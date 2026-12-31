@@ -13,15 +13,14 @@
     and vector icons are reused.
 -->
 
-<androidx.core.widget.NestedScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/toolsScrollView"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_dashboard_premium"
-    android:fillViewport="true"
     android:clipToPadding="false"
+    android:fillViewport="true"
     android:scrollbars="none"
     tools:context=".ToolsFragment">
 
@@ -43,32 +42,31 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-medium"
+            android:letterSpacing="0.12"
             android:text="@string/nav_tools_breadcrumb"
             android:textColor="@color/dashboard_text_gold"
-            android:textSize="11sp"
-            android:fontFamily="sans-serif-medium"
-            android:letterSpacing="0.12" />
+            android:textSize="11sp" />
 
         <TextView
             android:id="@+id/txtToolsTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
+            android:fontFamily="sans-serif-medium"
             android:text="@string/tools_title"
             android:textColor="@color/dashboard_text_primary"
-            android:textSize="28sp"
-            android:fontFamily="sans-serif-medium"
-            android:accessibilityHeading="true" />
+            android:textSize="28sp" />
 
         <TextView
             android:id="@+id/txtToolsSubtitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
+            android:lineSpacingExtra="3dp"
             android:text="@string/tools_subtitle"
             android:textColor="@color/dashboard_text_secondary"
-            android:textSize="14sp"
-            android:lineSpacingExtra="3dp" />
+            android:textSize="14sp" />
 
 
         <!-- ================================== -->
@@ -83,14 +81,14 @@
             android:orientation="horizontal">
 
             <TextView
+                android:id="@+id/txtToolsCoreFeaturesTitle"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
+                android:fontFamily="sans-serif-medium"
                 android:text="@string/tools_core_features"
                 android:textColor="@color/dashboard_text_primary"
-                android:textSize="18sp"
-                android:fontFamily="sans-serif-medium"
-                android:accessibilityHeading="true" />
+                android:textSize="18sp" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -115,7 +113,6 @@
             android:background="@drawable/bg_dashboard_card"
             android:clickable="true"
             android:focusable="true"
-            android:screenReaderFocusable="true"
             android:orientation="vertical"
             android:padding="16dp">
 
@@ -134,25 +131,25 @@
                         android:layout_width="26dp"
                         android:layout_height="26dp"
                         android:layout_gravity="center"
-                        android:src="@drawable/ic_navigation"
-                        android:importantForAccessibility="no" />
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_navigation" />
 
                 </FrameLayout>
 
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
                     android:layout_marginStart="14dp"
+                    android:layout_weight="1"
                     android:orientation="vertical">
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
                         android:text="@string/feature_navigation_title"
                         android:textColor="@color/dashboard_text_primary"
-                        android:textSize="16sp"
-                        android:fontFamily="sans-serif-medium" />
+                        android:textSize="16sp" />
 
                     <TextView
                         android:layout_width="match_parent"
@@ -168,8 +165,8 @@
                     android:layout_width="20dp"
                     android:layout_height="20dp"
                     android:layout_marginStart="8dp"
-                    android:src="@drawable/ic_chevron_right"
-                    android:importantForAccessibility="no" />
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_chevron_right" />
 
             </LinearLayout>
 
@@ -184,10 +181,10 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
                 android:text="@string/feature_navigation_hardware"
                 android:textColor="@color/feature_navigation_accent"
-                android:textSize="12sp"
-                android:fontFamily="sans-serif-medium" />
+                android:textSize="12sp" />
 
         </LinearLayout>
 
@@ -204,7 +201,6 @@
             android:background="@drawable/bg_dashboard_card"
             android:clickable="true"
             android:focusable="true"
-            android:screenReaderFocusable="true"
             android:orientation="vertical"
             android:padding="16dp">
 
@@ -223,25 +219,25 @@
                         android:layout_width="26dp"
                         android:layout_height="26dp"
                         android:layout_gravity="center"
-                        android:src="@drawable/ic_camera"
-                        android:importantForAccessibility="no" />
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_camera" />
 
                 </FrameLayout>
 
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
                     android:layout_marginStart="14dp"
+                    android:layout_weight="1"
                     android:orientation="vertical">
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
                         android:text="@string/feature_camera_title"
                         android:textColor="@color/dashboard_text_primary"
-                        android:textSize="16sp"
-                        android:fontFamily="sans-serif-medium" />
+                        android:textSize="16sp" />
 
                     <TextView
                         android:layout_width="match_parent"
@@ -257,8 +253,8 @@
                     android:layout_width="20dp"
                     android:layout_height="20dp"
                     android:layout_marginStart="8dp"
-                    android:src="@drawable/ic_chevron_right"
-                    android:importantForAccessibility="no" />
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_chevron_right" />
 
             </LinearLayout>
 
@@ -273,10 +269,10 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
                 android:text="@string/feature_camera_hardware"
                 android:textColor="@color/feature_camera_accent"
-                android:textSize="12sp"
-                android:fontFamily="sans-serif-medium" />
+                android:textSize="12sp" />
 
         </LinearLayout>
 
@@ -293,7 +289,6 @@
             android:background="@drawable/bg_dashboard_card"
             android:clickable="true"
             android:focusable="true"
-            android:screenReaderFocusable="true"
             android:orientation="vertical"
             android:padding="16dp">
 
@@ -312,25 +307,25 @@
                         android:layout_width="26dp"
                         android:layout_height="26dp"
                         android:layout_gravity="center"
-                        android:src="@drawable/ic_voice"
-                        android:importantForAccessibility="no" />
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_voice" />
 
                 </FrameLayout>
 
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
                     android:layout_marginStart="14dp"
+                    android:layout_weight="1"
                     android:orientation="vertical">
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
                         android:text="@string/feature_voice_title"
                         android:textColor="@color/dashboard_text_primary"
-                        android:textSize="16sp"
-                        android:fontFamily="sans-serif-medium" />
+                        android:textSize="16sp" />
 
                     <TextView
                         android:layout_width="match_parent"
@@ -346,8 +341,8 @@
                     android:layout_width="20dp"
                     android:layout_height="20dp"
                     android:layout_marginStart="8dp"
-                    android:src="@drawable/ic_chevron_right"
-                    android:importantForAccessibility="no" />
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_chevron_right" />
 
             </LinearLayout>
 
@@ -362,10 +357,10 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
                 android:text="@string/feature_voice_hardware"
                 android:textColor="@color/feature_voice_accent"
-                android:textSize="12sp"
-                android:fontFamily="sans-serif-medium" />
+                android:textSize="12sp" />
 
         </LinearLayout>
 
@@ -382,7 +377,6 @@
             android:background="@drawable/bg_dashboard_card"
             android:clickable="true"
             android:focusable="true"
-            android:screenReaderFocusable="true"
             android:orientation="vertical"
             android:padding="16dp">
 
@@ -401,25 +395,25 @@
                         android:layout_width="26dp"
                         android:layout_height="26dp"
                         android:layout_gravity="center"
-                        android:src="@drawable/ic_qiblah"
-                        android:importantForAccessibility="no" />
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_qiblah" />
 
                 </FrameLayout>
 
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
                     android:layout_marginStart="14dp"
+                    android:layout_weight="1"
                     android:orientation="vertical">
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
                         android:text="@string/feature_qiblah_title"
                         android:textColor="@color/dashboard_text_primary"
-                        android:textSize="16sp"
-                        android:fontFamily="sans-serif-medium" />
+                        android:textSize="16sp" />
 
                     <TextView
                         android:layout_width="match_parent"
@@ -435,8 +429,8 @@
                     android:layout_width="20dp"
                     android:layout_height="20dp"
                     android:layout_marginStart="8dp"
-                    android:src="@drawable/ic_chevron_right"
-                    android:importantForAccessibility="no" />
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_chevron_right" />
 
             </LinearLayout>
 
@@ -451,10 +445,10 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
                 android:text="@string/feature_qiblah_hardware"
                 android:textColor="@color/feature_qiblah_accent"
-                android:textSize="12sp"
-                android:fontFamily="sans-serif-medium" />
+                android:textSize="12sp" />
 
         </LinearLayout>
 
@@ -469,11 +463,11 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="28dp"
             android:layout_marginBottom="8dp"
+            android:fontFamily="sans-serif-light"
             android:gravity="center"
             android:text="@string/tools_footer"
             android:textColor="@color/dashboard_text_muted"
-            android:textSize="12sp"
-            android:fontFamily="sans-serif-light" />
+            android:textSize="12sp" />
 
     </LinearLayout>
 

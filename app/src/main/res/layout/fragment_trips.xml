@@ -18,15 +18,14 @@
     Existing resources retained and reused.
 -->
 
-<androidx.core.widget.NestedScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/tripsScrollView"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_dashboard_premium"
-    android:fillViewport="true"
     android:clipToPadding="false"
+    android:fillViewport="true"
     android:scrollbars="none"
     tools:context=".TripsFragment">
 
@@ -48,11 +47,11 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-medium"
+            android:letterSpacing="0.12"
             android:text="TRAVELMATE / TRIPS"
             android:textColor="@color/dashboard_text_gold"
             android:textSize="11sp"
-            android:fontFamily="sans-serif-medium"
-            android:letterSpacing="0.12"
             tools:ignore="HardcodedText" />
 
         <TextView
@@ -60,20 +59,20 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
+            android:fontFamily="sans-serif-medium"
             android:text="@string/trips_title"
             android:textColor="@color/dashboard_text_primary"
-            android:textSize="28sp"
-            android:fontFamily="sans-serif-medium" />
+            android:textSize="28sp" />
 
         <TextView
             android:id="@+id/txtTripsSubtitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
+            android:lineSpacingExtra="3dp"
             android:text="@string/dashboard_journey_description"
             android:textColor="@color/dashboard_text_secondary"
-            android:textSize="14sp"
-            android:lineSpacingExtra="3dp" />
+            android:textSize="14sp" />
 
 
         <!-- ================================== -->
@@ -95,6 +94,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:baselineAligned="false"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
@@ -107,25 +107,25 @@
                         android:layout_width="26dp"
                         android:layout_height="26dp"
                         android:layout_gravity="center"
-                        android:src="@drawable/ic_journey"
-                        android:importantForAccessibility="no" />
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_journey" />
 
                 </FrameLayout>
 
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
                     android:layout_marginStart="14dp"
+                    android:layout_weight="1"
                     android:orientation="vertical">
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
                         android:text="@string/dashboard_journey_title"
                         android:textColor="@color/dashboard_text_primary"
-                        android:textSize="17sp"
-                        android:fontFamily="sans-serif-medium" />
+                        android:textSize="17sp" />
 
                     <TextView
                         android:layout_width="match_parent"
@@ -156,6 +156,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:baselineAligned="false"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
@@ -173,10 +174,10 @@
                         android:id="@+id/txtTotalTrips"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
                         android:text="0"
                         android:textColor="@color/dashboard_text_gold"
                         android:textSize="30sp"
-                        android:fontFamily="sans-serif-medium"
                         tools:ignore="HardcodedText" />
 
                     <TextView
@@ -212,10 +213,10 @@
                         android:id="@+id/txtUpcomingTrips"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
                         android:text="0"
                         android:textColor="@color/dashboard_text_gold"
                         android:textSize="30sp"
-                        android:fontFamily="sans-serif-medium"
                         tools:ignore="HardcodedText" />
 
                     <TextView
@@ -243,10 +244,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="28dp"
+            android:fontFamily="sans-serif-medium"
             android:text="Upcoming Trips"
             android:textColor="@color/dashboard_text_primary"
             android:textSize="18sp"
-            android:fontFamily="sans-serif-medium"
             tools:ignore="HardcodedText" />
 
 
@@ -277,8 +278,8 @@
                     android:layout_width="44dp"
                     android:layout_height="44dp"
                     android:layout_gravity="center"
-                    android:src="@drawable/ic_journey"
-                    android:importantForAccessibility="no" />
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_journey" />
 
             </FrameLayout>
 
@@ -290,11 +291,11 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="22dp"
+                android:fontFamily="sans-serif-medium"
                 android:gravity="center"
                 android:text="@string/trips_empty_title"
                 android:textColor="@color/dashboard_text_primary"
-                android:textSize="20sp"
-                android:fontFamily="sans-serif-medium" />
+                android:textSize="20sp" />
 
 
             <!-- Empty state description -->
@@ -305,27 +306,26 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:gravity="center"
+                android:lineSpacingExtra="4dp"
                 android:text="@string/trips_empty_description"
                 android:textColor="@color/dashboard_text_secondary"
-                android:textSize="14sp"
-                android:lineSpacingExtra="4dp" />
+                android:textSize="14sp" />
 
 
             <!-- Create Trip button -->
 
-            <com.google.android.material.button.MaterialButton
-                xmlns:app="http://schemas.android.com/apk/res-auto"
+            <com.google.android.material.button.MaterialButton xmlns:app="http://schemas.android.com/apk/res-auto"
                 android:id="@+id/btnCreateTrip"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:minHeight="52dp"
                 android:layout_marginTop="24dp"
                 android:layout_marginBottom="4dp"
+                android:fontFamily="sans-serif-medium"
+                android:minHeight="52dp"
                 android:text="@string/trips_create"
+                android:textAllCaps="false"
                 android:textColor="@color/dashboard_button_primary_text"
                 android:textSize="14sp"
-                android:textAllCaps="false"
-                android:fontFamily="sans-serif-medium"
                 app:backgroundTint="@color/dashboard_button_primary"
                 app:cornerRadius="14dp"
                 app:rippleColor="@color/dashboard_overlay" />
@@ -356,11 +356,11 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="32dp"
             android:layout_marginBottom="8dp"
+            android:fontFamily="sans-serif-light"
             android:gravity="center"
             android:text="@string/dashboard_footer"
             android:textColor="@color/dashboard_text_muted"
-            android:textSize="12sp"
-            android:fontFamily="sans-serif-light" />
+            android:textSize="12sp" />
 
     </LinearLayout>
 

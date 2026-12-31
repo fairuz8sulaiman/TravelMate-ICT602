@@ -442,9 +442,9 @@ public class AboutFragment extends Fragment {
 
         ViewCompat.setStateDescription(
                 header,
-                expanded
-                        ? "Expanded"
-                        : "Collapsed"
+                getString(expanded
+                        ? R.string.accessibility_state_expanded
+                        : R.string.accessibility_state_collapsed)
         );
     }
 
@@ -535,12 +535,7 @@ public class AboutFragment extends Fragment {
                         .setIcon(
                                 R.drawable.ic_about
                         )
-                        .setMessage(
-                                "Unable to open the GitHub "
-                                        + "repository. Please check "
-                                        + "that a compatible browser "
-                                        + "is available and try again."
-                        )
+                        .setMessage(R.string.about_github_open_error)
                         .setPositiveButton(
                                 R.string.button_ok,
                                 (dialog, which) ->
