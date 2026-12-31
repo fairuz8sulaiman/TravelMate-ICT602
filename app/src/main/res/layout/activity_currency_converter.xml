@@ -1,0 +1,838 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/currencyConverterRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_dashboard_premium"
+    android:fillViewport="true"
+    android:clipToPadding="false"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/btnCurrencyBack"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Go back"
+                android:rotation="180"
+                android:padding="12dp"
+                android:src="@drawable/ic_chevron_right"
+                app:tint="@color/dashboard_gold" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/txtCurrencyTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Currency Converter"
+                    android:textColor="@color/dashboard_gold"
+                    android:textSize="23sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Convert smarter. Travel confidently."
+                    android:textColor="@color/dashboard_text_secondary"
+                    android:textSize="12sp" />
+
+            </LinearLayout>
+
+            <ImageView
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_icon_journey"
+                android:importantForAccessibility="no"
+                android:padding="10dp"
+                android:src="@drawable/ic_currency" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/cardCurrencyService"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/bg_dashboard_card"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <View
+                    android:id="@+id/viewCurrencyStatusIndicator"
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:background="@color/dashboard_warning"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:id="@+id/txtCurrencyApiStatus"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:accessibilityLiveRegion="polite"
+                    android:text="Connecting to rate service"
+                    android:textColor="@color/dashboard_warning"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <ImageButton
+                    android:id="@+id/btnRefreshCurrencyRates"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Refresh exchange rates"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_location_refresh"
+                    app:tint="@color/dashboard_gold" />
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/txtCurrencyLastUpdated"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Last updated: Not available"
+                android:textColor="@color/dashboard_text_secondary"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/txtCurrencyNextUpdate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:text="Next update: Not available"
+                android:textColor="@color/dashboard_text_muted"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/txtCurrencyAvailableCount"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Waiting for currency data"
+                android:textColor="@color/dashboard_text_secondary"
+                android:textSize="12sp" />
+
+            <LinearLayout
+                android:id="@+id/layoutCurrencyOffline"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_location_card"
+                android:orientation="vertical"
+                android:padding="12dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/txtCurrencyOfflineTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Saved exchange rates"
+                    android:textColor="@color/dashboard_gold"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txtCurrencyOfflineDescription"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:text="Previously downloaded rates are being used. Rates may not reflect the latest market changes."
+                    android:textColor="@color/dashboard_text_secondary"
+                    android:textSize="12sp" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/layoutCurrencyLoading"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_dashboard_card"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="16dp"
+            android:visibility="gone">
+
+            <ProgressBar
+                android:id="@+id/currencyLoadingProgress"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:indeterminate="true"
+                android:indeterminateTint="@color/dashboard_gold" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/txtCurrencyLoadingTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:accessibilityLiveRegion="polite"
+                    android:text="Downloading exchange rates"
+                    android:textColor="@color/dashboard_text_primary"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txtCurrencyLoadingDescription"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Please wait while we retrieve currency data."
+                    android:textColor="@color/dashboard_text_secondary"
+                    android:textSize="12sp" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/layoutCurrencyError"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_dashboard_card"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/txtCurrencyError"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:accessibilityLiveRegion="polite"
+                android:text="Unable to retrieve exchange rates."
+                android:textColor="@color/dashboard_error"
+                android:textSize="13sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnRetryCurrencyRates"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:minHeight="48dp"
+                android:text="Try Again"
+                android:textAllCaps="false"
+                android:textColor="@color/dashboard_gold"
+                app:cornerRadius="12dp"
+                app:strokeColor="@color/dashboard_gold" />
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/txtCurrencyConverterHeading"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="26dp"
+            android:layout_marginBottom="12dp"
+            android:text="Currency Exchange"
+            android:textColor="@color/dashboard_text_primary"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:id="@+id/cardCurrencySource"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_dashboard_card"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:letterSpacing="0.08"
+                android:text="YOU CONVERT"
+                android:textColor="@color/dashboard_gold"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/inputSourceCurrency"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:hint="Search source currency"
+                app:boxBackgroundColor="@color/dashboard_surface"
+                app:boxCornerRadiusBottomEnd="12dp"
+                app:boxCornerRadiusBottomStart="12dp"
+                app:boxCornerRadiusTopEnd="12dp"
+                app:boxCornerRadiusTopStart="12dp"
+                app:boxStrokeColor="@color/dashboard_gold"
+                app:endIconTint="@color/dashboard_gold"
+                app:hintTextColor="@color/dashboard_text_secondary">
+
+                <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                    android:id="@+id/dropdownSourceCurrency"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:completionThreshold="1"
+                    android:inputType="textNoSuggestions"
+                    android:maxLines="1"
+                    android:selectAllOnFocus="true"
+                    android:text="MYR — Malaysian Ringgit"
+                    android:textColor="@color/dashboard_text_primary"
+                    android:textSize="14sp" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/inputCurrencyAmount"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:hint="Enter amount"
+                app:boxBackgroundColor="@color/dashboard_surface"
+                app:boxCornerRadiusBottomEnd="12dp"
+                app:boxCornerRadiusBottomStart="12dp"
+                app:boxCornerRadiusTopEnd="12dp"
+                app:boxCornerRadiusTopStart="12dp"
+                app:boxStrokeColor="@color/dashboard_gold"
+                app:endIconMode="clear_text"
+                app:endIconTint="@color/dashboard_gold"
+                app:hintTextColor="@color/dashboard_text_secondary">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edtCurrencyAmount"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:imeOptions="actionDone"
+                    android:inputType="numberDecimal"
+                    android:maxLength="18"
+                    android:maxLines="1"
+                    android:text="100"
+                    android:textColor="@color/dashboard_text_primary"
+                    android:textSize="30sp"
+                    android:textStyle="bold" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView
+                android:id="@+id/txtSourceCurrencyName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Malaysian Ringgit (MYR)"
+                android:textColor="@color/dashboard_text_secondary"
+                android:textSize="12sp" />
+
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSwapCurrencies"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="12dp"
+            android:minHeight="48dp"
+            android:text="Swap Currencies"
+            android:textAllCaps="false"
+            android:textColor="@color/dashboard_gold"
+            app:cornerRadius="24dp"
+            app:icon="@drawable/ic_currency"
+            app:iconGravity="textStart"
+            app:iconSize="20dp"
+            app:iconTint="@color/dashboard_gold"
+            app:strokeColor="@color/dashboard_gold" />
+
+        <LinearLayout
+            android:id="@+id/cardCurrencyTarget"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_dashboard_card"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:letterSpacing="0.08"
+                android:text="YOU RECEIVE"
+                android:textColor="@color/dashboard_gold"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/inputTargetCurrency"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:hint="Search target currency"
+                app:boxBackgroundColor="@color/dashboard_surface"
+                app:boxCornerRadiusBottomEnd="12dp"
+                app:boxCornerRadiusBottomStart="12dp"
+                app:boxCornerRadiusTopEnd="12dp"
+                app:boxCornerRadiusTopStart="12dp"
+                app:boxStrokeColor="@color/dashboard_gold"
+                app:endIconTint="@color/dashboard_gold"
+                app:hintTextColor="@color/dashboard_text_secondary">
+
+                <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                    android:id="@+id/dropdownTargetCurrency"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:completionThreshold="1"
+                    android:inputType="textNoSuggestions"
+                    android:maxLines="1"
+                    android:selectAllOnFocus="true"
+                    android:text="JPY — Japanese Yen"
+                    android:textColor="@color/dashboard_text_primary"
+                    android:textSize="14sp" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView
+                android:id="@+id/txtConvertedAmount"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="—"
+                android:textColor="@color/dashboard_gold"
+                android:textIsSelectable="true"
+                android:textSize="36sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txtTargetCurrencyName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Japanese Yen (JPY)"
+                android:textColor="@color/dashboard_text_secondary"
+                android:textSize="13sp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="18dp"
+                android:layout_marginBottom="16dp"
+                android:background="@color/dashboard_divider" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Exchange Rate"
+                android:textColor="@color/dashboard_text_secondary"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/txtCurrencyExchangeRate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Rate not available"
+                android:textColor="@color/dashboard_text_primary"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txtCurrencyInverseRate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Inverse rate not available"
+                android:textColor="@color/dashboard_text_muted"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/txtCurrencyConversionStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:accessibilityLiveRegion="polite"
+                android:text="Waiting for exchange rates."
+                android:textColor="@color/dashboard_text_secondary"
+                android:textSize="12sp" />
+
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSaveCurrencyConversion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:enabled="false"
+            android:minHeight="54dp"
+            android:text="Save Conversion"
+            android:textAllCaps="false"
+            android:textColor="@color/midnight_navy"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            app:backgroundTint="@color/dashboard_gold"
+            app:cornerRadius="14dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCopyCurrencyResult"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="5dp"
+                android:layout_weight="1"
+                android:enabled="false"
+                android:minHeight="48dp"
+                android:text="Copy"
+                android:textAllCaps="false"
+                android:textColor="@color/dashboard_gold"
+                app:cornerRadius="12dp"
+                app:strokeColor="@color/dashboard_gold" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnShareCurrencyResult"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="5dp"
+                android:layout_weight="1"
+                android:enabled="false"
+                android:minHeight="48dp"
+                android:text="Share"
+                android:textAllCaps="false"
+                android:textColor="@color/dashboard_gold"
+                app:cornerRadius="12dp"
+                app:strokeColor="@color/dashboard_gold" />
+
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnToggleCurrencyFavourite"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:enabled="false"
+            android:minHeight="50dp"
+            android:text="Add to Favourites"
+            android:textAllCaps="false"
+            android:textColor="@color/dashboard_gold"
+            app:cornerRadius="12dp"
+            app:strokeColor="@color/dashboard_gold" />
+
+        <LinearLayout
+            android:id="@+id/cardCurrencyFavourites"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="26dp"
+            android:background="@drawable/bg_dashboard_card"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/txtCurrencyFavouritesHeading"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Favourite Currency Pairs"
+                android:textColor="@color/dashboard_text_primary"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txtCurrencyFavouritesCount"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:text="0 saved pairs"
+                android:textColor="@color/dashboard_gold"
+                android:textSize="12sp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="14dp"
+                android:layout_marginBottom="14dp"
+                android:background="@color/dashboard_divider" />
+
+            <LinearLayout
+                android:id="@+id/layoutCurrencyFavouritesEmpty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <ImageView
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
+                    android:background="@drawable/bg_icon_journey"
+                    android:importantForAccessibility="no"
+                    android:padding="13dp"
+                    android:src="@drawable/ic_currency" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center"
+                    android:text="No favourites yet"
+                    android:textColor="@color/dashboard_text_primary"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:gravity="center"
+                    android:text="Save your frequently used currency pairs for quick access."
+                    android:textColor="@color/dashboard_text_secondary"
+                    android:textSize="12sp" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/layoutCurrencyFavouriteItems"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnClearCurrencyFavourites"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:enabled="false"
+                android:minHeight="48dp"
+                android:text="Clear Favourites"
+                android:textAllCaps="false"
+                android:textColor="@color/dashboard_error"
+                app:cornerRadius="12dp"
+                app:strokeColor="@color/dashboard_error" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/cardCurrencyHistory"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/bg_dashboard_card"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/txtCurrencyHistoryHeading"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Conversion History"
+                android:textColor="@color/dashboard_text_primary"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txtCurrencyHistoryCount"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:text="0 saved conversions"
+                android:textColor="@color/dashboard_gold"
+                android:textSize="12sp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="14dp"
+                android:layout_marginBottom="14dp"
+                android:background="@color/dashboard_divider" />
+
+            <LinearLayout
+                android:id="@+id/layoutCurrencyHistoryEmpty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <ImageView
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
+                    android:background="@drawable/bg_icon_journey"
+                    android:importantForAccessibility="no"
+                    android:padding="13dp"
+                    android:src="@drawable/ic_journey"
+                    app:tint="@color/dashboard_gold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center"
+                    android:text="No conversion history"
+                    android:textColor="@color/dashboard_text_primary"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:gravity="center"
+                    android:text="Your saved conversions will appear here."
+                    android:textColor="@color/dashboard_text_secondary"
+                    android:textSize="12sp" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/layoutCurrencyHistoryItems"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnShareCurrencyHistory"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:enabled="false"
+                android:minHeight="48dp"
+                android:text="Share History"
+                android:textAllCaps="false"
+                android:textColor="@color/dashboard_gold"
+                app:cornerRadius="12dp"
+                app:strokeColor="@color/dashboard_gold" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnClearCurrencyHistory"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:enabled="false"
+                android:minHeight="48dp"
+                android:text="Clear History"
+                android:textAllCaps="false"
+                android:textColor="@color/dashboard_error"
+                app:cornerRadius="12dp"
+                app:strokeColor="@color/dashboard_error" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/cardCurrencyInformation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/bg_dashboard_card"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/txtCurrencyInformationHeading"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Travel Money Tips"
+                android:textColor="@color/dashboard_gold"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:lineSpacingExtra="4dp"
+                android:text="• Exchange rates are updated daily by the provider.\n\n• Download rates before travelling to use the converter offline.\n\n• Actual bank and money changer rates may include additional fees.\n\n• Always check the last updated timestamp before making a transaction."
+                android:textColor="@color/dashboard_text_secondary"
+                android:textSize="13sp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="14dp"
+                android:background="@color/dashboard_divider" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Exchange Rate Data Provider"
+                android:textColor="@color/dashboard_text_muted"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/txtCurrencyApiAttribution"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:background="?attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="48dp"
+                android:text="Rates By Exchange Rate API"
+                android:textColor="@color/dashboard_gold"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Conversions are estimates for travel planning and informational purposes."
+                android:textColor="@color/dashboard_text_muted"
+                android:textSize="11sp" />
+
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:layout_marginBottom="12dp"
+            android:gravity="center"
+            android:letterSpacing="0.12"
+            android:text="@string/dashboard_footer"
+            android:textColor="@color/dashboard_text_muted"
+            android:textSize="10sp" />
+
+    </LinearLayout>
+
+</ScrollView>

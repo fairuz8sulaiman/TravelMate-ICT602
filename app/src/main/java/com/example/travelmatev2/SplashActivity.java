@@ -8,32 +8,39 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.View;
-import android.view.Window;
-import android.view.animation.AccelerateDecelerateInterpolator;
 import android.view.animation.LinearInterpolator;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 
+import androidx.activity.EdgeToEdge;
+import androidx.activity.SystemBarStyle;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
-import androidx.core.view.WindowInsetsControllerCompat;
 
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+
+/**
+ * TravelMate Premium Splash Screen
+ * ICT602 Group Project
+ * JAVON GROUP
+ *
+ * FT-02C.5 - Firebase Session Management
+ */
 public class SplashActivity extends AppCompatActivity {
 
-    // ==========================================
-    // SPLASH SCREEN CONFIGURATION
-    // ==========================================
-
     private static final long SPLASH_DURATION = 2500L;
-    private static final long LOGO_DURATION = 1000L;
 
-    private View splashRoot;
+    private final Handler splashHandler =
+            new Handler(Looper.getMainLooper());
+
+    private FirebaseAuth firebaseAuth;
 
     private ImageView imgSplashLogo;
+
     private View goldDivider;
 
     private TextView txtSplashTagline;
@@ -45,13 +52,7 @@ public class SplashActivity extends AppCompatActivity {
 
     private ObjectAnimator progressAnimator;
 
-    private final Handler splashHandler =
-            new Handler(Looper.getMainLooper());
-
     private boolean hasNavigated = false;
-
-    private final Runnable navigationRunnable =
-            this::navigateToMainActivity;
 
     // ==========================================
     // ACTIVITY INITIALIZATION
@@ -66,108 +67,27 @@ public class SplashActivity extends AppCompatActivity {
 
         setContentView(R.layout.activity_splash);
 
-        initializeViews();
+        initialiseViews();
 
         applyWindowInsets();
 
-        prepareAnimation();
+        firebaseAuth = FirebaseAuth.getInstance();
 
-        startSplashAnimation();
+        startSplashAnimations();
 
-        startLoadingAnimation();
+        startProgressAnimation();
 
         splashHandler.postDelayed(
-                navigationRunnable,
+                this::navigateToNextActivity,
                 SPLASH_DURATION
         );
     }
 
     // ==========================================
-    // PREMIUM STATUS AND NAVIGATION BARS
+    // INITIALIZE VIEWS
     // ==========================================
 
-    private void configureSystemBars() {
-
-        Window window = getWindow();
-
-        // Enable edge-to-edge display.
-
-        WindowCompat.setDecorFitsSystemWindows(
-                window,
-                false
-        );
-
-        // Transparent system bar backgrounds.
-
-        window.setStatusBarColor(Color.TRANSPARENT);
-
-        window.setNavigationBarColor(Color.TRANSPARENT);
-
-        // Remove automatic contrast scrims
-        // for the dark navy splash background.
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-
-            window.setStatusBarContrastEnforced(false);
-
-            window.setNavigationBarContrastEnforced(false);
-        }
-
-        // Use light icons on the dark background.
-
-        WindowInsetsControllerCompat controller =
-                WindowCompat.getInsetsController(
-                        window,
-                        window.getDecorView()
-                );
-
-        controller.setAppearanceLightStatusBars(false);
-
-        controller.setAppearanceLightNavigationBars(false);
-    }
-
-    // ==========================================
-    // SAFE SCREEN INSETS
-    // ==========================================
-
-    private void applyWindowInsets() {
-
-        final int initialLeft = splashRoot.getPaddingLeft();
-        final int initialTop = splashRoot.getPaddingTop();
-        final int initialRight = splashRoot.getPaddingRight();
-        final int initialBottom = splashRoot.getPaddingBottom();
-
-        ViewCompat.setOnApplyWindowInsetsListener(
-                splashRoot,
-                (view, windowInsets) -> {
-
-                    Insets safeInsets = windowInsets.getInsets(
-                            WindowInsetsCompat.Type.systemBars()
-                                    | WindowInsetsCompat.Type.displayCutout()
-                    );
-
-                    view.setPadding(
-                            initialLeft + safeInsets.left,
-                            initialTop + safeInsets.top,
-                            initialRight + safeInsets.right,
-                            initialBottom + safeInsets.bottom
-                    );
-
-                    return windowInsets;
-                }
-        );
-
-        ViewCompat.requestApplyInsets(splashRoot);
-    }
-
-    // ==========================================
-    // INITIALIZE XML COMPONENTS
-    // ==========================================
-
-    private void initializeViews() {
-
-        splashRoot =
-                findViewById(R.id.splashRoot);
+    private void initialiseViews() {
 
         imgSplashLogo =
                 findViewById(R.id.imgSplashLogo);
@@ -192,47 +112,74 @@ public class SplashActivity extends AppCompatActivity {
     }
 
     // ==========================================
-    // PREPARE INITIAL ANIMATION STATE
+    // SYSTEM BAR CONFIGURATION
     // ==========================================
 
-    private void prepareAnimation() {
+    private void configureSystemBars() {
 
-        imgSplashLogo.setAlpha(0f);
-        imgSplashLogo.setScaleX(0.90f);
-        imgSplashLogo.setScaleY(0.90f);
+        EdgeToEdge.enable(
+                this,
+                SystemBarStyle.dark(Color.TRANSPARENT),
+                SystemBarStyle.dark(Color.TRANSPARENT)
+        );
+    }
 
-        goldDivider.setAlpha(0f);
+    private void applyWindowInsets() {
 
-        txtSplashTagline.setAlpha(0f);
-        txtSplashTagline.setTranslationY(12f);
+        View root = findViewById(R.id.splashRoot);
 
-        txtSplashLoading.setAlpha(0f);
+        final int initialLeft = root.getPaddingLeft();
+        final int initialTop = root.getPaddingTop();
+        final int initialRight = root.getPaddingRight();
+        final int initialBottom = root.getPaddingBottom();
 
-        txtSplashProject.setAlpha(0f);
-        txtSplashVersion.setAlpha(0f);
+        ViewCompat.setOnApplyWindowInsetsListener(
+                root,
+                (view, windowInsets) -> {
 
-        splashProgressBar.setProgress(0);
+                    Insets insets = windowInsets.getInsets(
+                            WindowInsetsCompat.Type.systemBars()
+                                    | WindowInsetsCompat.Type.displayCutout()
+                    );
+
+                    view.setPadding(
+                            initialLeft + insets.left,
+                            initialTop + insets.top,
+                            initialRight + insets.right,
+                            initialBottom + insets.bottom
+                    );
+
+                    return new WindowInsetsCompat.Builder(
+                            windowInsets
+                    ).setInsets(
+                            WindowInsetsCompat.Type.systemBars()
+                                    | WindowInsetsCompat.Type.displayCutout(),
+                            Insets.NONE
+                    ).build();
+                }
+        );
+
+        ViewCompat.requestApplyInsets(root);
     }
 
     // ==========================================
-    // PREMIUM SPLASH ANIMATION
+    // PREMIUM SPLASH ANIMATIONS
     // ==========================================
 
-    private void startSplashAnimation() {
+    private void startSplashAnimations() {
 
-        // Official logo fade and zoom.
+        imgSplashLogo.setAlpha(0f);
+        imgSplashLogo.setScaleX(0.9f);
+        imgSplashLogo.setScaleY(0.9f);
 
         imgSplashLogo.animate()
                 .alpha(1f)
                 .scaleX(1f)
                 .scaleY(1f)
-                .setDuration(LOGO_DURATION)
-                .setInterpolator(
-                        new AccelerateDecelerateInterpolator()
-                )
+                .setDuration(1000L)
                 .start();
 
-        // Gold divider.
+        goldDivider.setAlpha(0f);
 
         goldDivider.animate()
                 .alpha(0.7f)
@@ -240,19 +187,17 @@ public class SplashActivity extends AppCompatActivity {
                 .setDuration(600L)
                 .start();
 
-        // TravelMate tagline.
+        txtSplashTagline.setAlpha(0f);
+        txtSplashTagline.setTranslationY(12f);
 
         txtSplashTagline.animate()
                 .alpha(1f)
                 .translationY(0f)
                 .setStartDelay(400L)
                 .setDuration(700L)
-                .setInterpolator(
-                        new AccelerateDecelerateInterpolator()
-                )
                 .start();
 
-        // Loading message.
+        txtSplashLoading.setAlpha(0f);
 
         txtSplashLoading.animate()
                 .alpha(1f)
@@ -260,7 +205,7 @@ public class SplashActivity extends AppCompatActivity {
                 .setDuration(600L)
                 .start();
 
-        // JAVON GROUP.
+        txtSplashProject.setAlpha(0f);
 
         txtSplashProject.animate()
                 .alpha(1f)
@@ -268,7 +213,7 @@ public class SplashActivity extends AppCompatActivity {
                 .setDuration(700L)
                 .start();
 
-        // Application version.
+        txtSplashVersion.setAlpha(0f);
 
         txtSplashVersion.animate()
                 .alpha(1f)
@@ -278,10 +223,13 @@ public class SplashActivity extends AppCompatActivity {
     }
 
     // ==========================================
-    // ANIMATED GOLD LOADING BAR
+    // GOLD PROGRESS BAR
     // ==========================================
 
-    private void startLoadingAnimation() {
+    private void startProgressAnimation() {
+
+        splashProgressBar.setMax(100);
+        splashProgressBar.setProgress(0);
 
         progressAnimator = ObjectAnimator.ofInt(
                 splashProgressBar,
@@ -300,31 +248,83 @@ public class SplashActivity extends AppCompatActivity {
     }
 
     // ==========================================
-    // NAVIGATE TO MAIN ACTIVITY
+    // FIREBASE SESSION MANAGEMENT
     // ==========================================
 
-    private void navigateToMainActivity() {
+    private void navigateToNextActivity() {
 
-        if (hasNavigated || isFinishing() || isDestroyed()) {
+        if (hasNavigated
+                || isFinishing()
+                || isDestroyed()) {
+
             return;
         }
 
         hasNavigated = true;
 
         if (progressAnimator != null) {
+
             progressAnimator.cancel();
         }
 
         splashProgressBar.setProgress(100);
 
-        Intent intent = new Intent(
-                SplashActivity.this,
-                MainActivity.class
+        FirebaseUser currentUser =
+                firebaseAuth.getCurrentUser();
+
+        Intent intent;
+
+        if (currentUser != null) {
+
+            // Existing Firebase session:
+            // Open TravelMate Main Dashboard.
+
+            intent = new Intent(
+                    SplashActivity.this,
+                    MainActivity.class
+            );
+
+        } else {
+
+            // No Firebase session:
+            // Open Login / Register screen.
+
+            intent = new Intent(
+                    SplashActivity.this,
+                    AuthActivity.class
+            );
+        }
+
+        intent.setFlags(
+                Intent.FLAG_ACTIVITY_NEW_TASK
+                        | Intent.FLAG_ACTIVITY_CLEAR_TASK
         );
+
+        if (Build.VERSION.SDK_INT >= 34) {
+
+            overrideActivityTransition(
+                    OVERRIDE_TRANSITION_CLOSE,
+                    android.R.anim.fade_in,
+                    android.R.anim.fade_out
+            );
+        }
 
         startActivity(intent);
 
         finish();
+
+        if (Build.VERSION.SDK_INT < 34) {
+
+            applyLegacyFadeTransition();
+        }
+    }
+
+    // ==========================================
+    // LEGACY ANDROID TRANSITION
+    // ==========================================
+
+    @SuppressWarnings("deprecation")
+    private void applyLegacyFadeTransition() {
 
         overridePendingTransition(
                 android.R.anim.fade_in,
@@ -342,33 +342,27 @@ public class SplashActivity extends AppCompatActivity {
         splashHandler.removeCallbacksAndMessages(null);
 
         if (progressAnimator != null) {
+
             progressAnimator.cancel();
+
+            progressAnimator = null;
         }
 
-        if (imgSplashLogo != null) {
-            imgSplashLogo.animate().cancel();
-        }
-
-        if (goldDivider != null) {
-            goldDivider.animate().cancel();
-        }
-
-        if (txtSplashTagline != null) {
-            txtSplashTagline.animate().cancel();
-        }
-
-        if (txtSplashLoading != null) {
-            txtSplashLoading.animate().cancel();
-        }
-
-        if (txtSplashProject != null) {
-            txtSplashProject.animate().cancel();
-        }
-
-        if (txtSplashVersion != null) {
-            txtSplashVersion.animate().cancel();
-        }
+        cancelViewAnimation(imgSplashLogo);
+        cancelViewAnimation(goldDivider);
+        cancelViewAnimation(txtSplashTagline);
+        cancelViewAnimation(txtSplashLoading);
+        cancelViewAnimation(txtSplashProject);
+        cancelViewAnimation(txtSplashVersion);
 
         super.onDestroy();
+    }
+
+    private void cancelViewAnimation(View view) {
+
+        if (view != null) {
+
+            view.animate().cancel();
+        }
     }
 }

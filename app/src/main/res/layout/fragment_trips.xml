@@ -1,34 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-<!--
-    TravelMate - Trips Fragment Layout
-    ICT602 Group Project
-    JAVON GROUP
-
-    STEP 2G.9
-    Premium My Trips Interface
-
-    Responsibilities:
-    1. Display trip management interface.
-    2. Display trip summary statistics.
-    3. Display upcoming trips empty state.
-    4. Provide Create Trip button.
-    5. Prepare for future Firebase integration.
-
-    Existing resources retained and reused.
--->
-
 <androidx.core.widget.NestedScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/tripsScrollView"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_dashboard_premium"
-    android:fillViewport="true"
     android:clipToPadding="false"
-    android:scrollbars="none"
-    tools:context=".TripsFragment">
+    android:fillViewport="true">
 
     <LinearLayout
         android:id="@+id/tripsContent"
@@ -40,327 +19,602 @@
         android:paddingEnd="20dp"
         android:paddingBottom="24dp">
 
-
-        <!-- ================================== -->
-        <!-- PAGE HEADER                        -->
-        <!-- ================================== -->
-
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="TRAVELMATE / TRIPS"
-            android:textColor="@color/dashboard_text_gold"
-            android:textSize="11sp"
-            android:fontFamily="sans-serif-medium"
-            android:letterSpacing="0.12"
-            tools:ignore="HardcodedText" />
+            android:letterSpacing="0.14"
+            android:text="TRAVELMATE / MY JOURNEY"
+            android:textColor="@color/dashboard_gold"
+            android:textSize="10sp"
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/txtTripsTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="@string/trips_title"
+            android:layout_marginTop="10dp"
+            android:text="My Journey"
             android:textColor="@color/dashboard_text_primary"
-            android:textSize="28sp"
-            android:fontFamily="sans-serif-medium" />
+            android:textSize="30sp"
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/txtTripsSubtitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="@string/dashboard_journey_description"
+            android:layout_marginTop="6dp"
+            android:lineSpacingExtra="3dp"
+            android:text="Plan your trips. Create new memories."
             android:textColor="@color/dashboard_text_secondary"
-            android:textSize="14sp"
-            android:lineSpacingExtra="3dp" />
-
-
-        <!-- ================================== -->
-        <!-- TRIP SUMMARY CARD                  -->
-        <!-- ================================== -->
+            android:textSize="14sp" />
 
         <LinearLayout
-            android:id="@+id/cardTripsSummary"
+            android:id="@+id/cardTripsSyncStatus"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:background="@drawable/bg_dashboard_card"
-            android:orientation="vertical"
-            android:padding="18dp">
+            android:layout_marginTop="22dp"
+            android:background="@drawable/bg_location_card"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="14dp">
 
-
-            <!-- Summary header -->
+            <ImageView
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:background="@drawable/bg_icon_journey"
+                android:importantForAccessibility="no"
+                android:padding="10dp"
+                android:src="@drawable/ic_journey"
+                app:tint="@color/dashboard_gold" />
 
             <LinearLayout
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
 
-                <FrameLayout
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
-                    android:background="@drawable/bg_icon_journey">
-
-                    <ImageView
-                        android:layout_width="26dp"
-                        android:layout_height="26dp"
-                        android:layout_gravity="center"
-                        android:src="@drawable/ic_journey"
-                        android:importantForAccessibility="no" />
-
-                </FrameLayout>
-
-                <LinearLayout
-                    android:layout_width="0dp"
+                <TextView
+                    android:id="@+id/txtTripsSyncStatus"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:layout_marginStart="14dp"
-                    android:orientation="vertical">
+                    android:accessibilityLiveRegion="polite"
+                    android:text="Your personal travel space"
+                    android:textColor="@color/dashboard_gold_light"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
 
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/dashboard_journey_title"
-                        android:textColor="@color/dashboard_text_primary"
-                        android:textSize="17sp"
-                        android:fontFamily="sans-serif-medium" />
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="5dp"
-                        android:text="@string/dashboard_journey_card_title"
-                        android:textColor="@color/dashboard_text_secondary"
-                        android:textSize="12sp" />
-
-                </LinearLayout>
+                <TextView
+                    android:id="@+id/txtTripsSyncDescription"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Connecting to your travel records..."
+                    android:textColor="@color/dashboard_text_secondary"
+                    android:textSize="11sp" />
 
             </LinearLayout>
 
-
-            <!-- Summary divider -->
-
             <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginTop="18dp"
-                android:layout_marginBottom="18dp"
-                android:background="@color/dashboard_divider"
+                android:id="@+id/viewTripsSyncIndicator"
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:layout_marginStart="8dp"
+                android:background="@color/dashboard_warning"
                 android:importantForAccessibility="no" />
 
+        </LinearLayout>
 
-            <!-- Trip statistics -->
+        <TextView
+            android:id="@+id/txtTripsOverviewHeading"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="26dp"
+            android:layout_marginBottom="12dp"
+            android:text="Journey Overview"
+            android:textColor="@color/dashboard_text_primary"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
 
             <LinearLayout
-                android:layout_width="match_parent"
+                android:id="@+id/cardTotalTrips"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_dashboard_card"
+                android:minHeight="136dp"
+                android:orientation="vertical"
+                android:padding="16dp">
 
+                <ImageView
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:background="@drawable/bg_icon_journey"
+                    android:importantForAccessibility="no"
+                    android:padding="9dp"
+                    android:src="@drawable/ic_journey"
+                    app:tint="@color/dashboard_gold" />
 
-                <!-- Total trips -->
-
-                <LinearLayout
-                    android:layout_width="0dp"
+                <TextView
+                    android:id="@+id/txtTotalTrips"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical">
+                    android:layout_marginTop="12dp"
+                    android:accessibilityLiveRegion="polite"
+                    android:text="0"
+                    android:textColor="@color/dashboard_gold"
+                    android:textSize="28sp"
+                    android:textStyle="bold" />
 
-                    <TextView
-                        android:id="@+id/txtTotalTrips"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="0"
-                        android:textColor="@color/dashboard_text_gold"
-                        android:textSize="30sp"
-                        android:fontFamily="sans-serif-medium"
-                        tools:ignore="HardcodedText" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="@string/nav_trips"
-                        android:textColor="@color/dashboard_text_secondary"
-                        android:textSize="12sp" />
-
-                </LinearLayout>
-
-
-                <!-- Vertical divider -->
-
-                <View
-                    android:layout_width="1dp"
-                    android:layout_height="48dp"
-                    android:background="@color/dashboard_divider"
-                    android:importantForAccessibility="no" />
-
-
-                <!-- Upcoming trips -->
-
-                <LinearLayout
-                    android:layout_width="0dp"
+                <TextView
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical">
+                    android:layout_marginTop="3dp"
+                    android:text="Total Trips"
+                    android:textColor="@color/dashboard_text_secondary"
+                    android:textSize="12sp" />
 
-                    <TextView
-                        android:id="@+id/txtUpcomingTrips"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="0"
-                        android:textColor="@color/dashboard_text_gold"
-                        android:textSize="30sp"
-                        android:fontFamily="sans-serif-medium"
-                        tools:ignore="HardcodedText" />
+            </LinearLayout>
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="Upcoming"
-                        android:textColor="@color/dashboard_text_secondary"
-                        android:textSize="12sp"
-                        tools:ignore="HardcodedText" />
+            <LinearLayout
+                android:id="@+id/cardUpcomingTrips"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_dashboard_card"
+                android:minHeight="136dp"
+                android:orientation="vertical"
+                android:padding="16dp">
 
-                </LinearLayout>
+                <ImageView
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:background="@drawable/bg_icon_navigation"
+                    android:importantForAccessibility="no"
+                    android:padding="9dp"
+                    android:src="@drawable/ic_location"
+                    app:tint="@color/dashboard_info" />
+
+                <TextView
+                    android:id="@+id/txtUpcomingTrips"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:accessibilityLiveRegion="polite"
+                    android:text="0"
+                    android:textColor="@color/dashboard_info"
+                    android:textSize="28sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:text="Upcoming"
+                    android:textColor="@color/dashboard_text_secondary"
+                    android:textSize="12sp" />
 
             </LinearLayout>
 
         </LinearLayout>
 
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
 
-        <!-- ================================== -->
-        <!-- UPCOMING TRIPS SECTION             -->
-        <!-- ================================== -->
+            <LinearLayout
+                android:id="@+id/cardOngoingTrips"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_dashboard_card"
+                android:minHeight="136dp"
+                android:orientation="vertical"
+                android:padding="16dp">
 
-        <TextView
-            android:id="@+id/txtUpcomingTripsTitle"
+                <ImageView
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:background="@drawable/bg_icon_journey"
+                    android:importantForAccessibility="no"
+                    android:padding="9dp"
+                    android:src="@drawable/ic_navigation"
+                    app:tint="@color/dashboard_warning" />
+
+                <TextView
+                    android:id="@+id/txtOngoingTrips"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:accessibilityLiveRegion="polite"
+                    android:text="0"
+                    android:textColor="@color/dashboard_warning"
+                    android:textSize="28sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:text="Ongoing"
+                    android:textColor="@color/dashboard_text_secondary"
+                    android:textSize="12sp" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/cardCompletedTrips"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_dashboard_card"
+                android:minHeight="136dp"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <ImageView
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:background="@drawable/bg_icon_voice"
+                    android:importantForAccessibility="no"
+                    android:padding="9dp"
+                    android:src="@drawable/ic_journey"
+                    app:tint="@color/dashboard_success" />
+
+                <TextView
+                    android:id="@+id/txtCompletedTrips"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:accessibilityLiveRegion="polite"
+                    android:text="0"
+                    android:textColor="@color/dashboard_success"
+                    android:textSize="28sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:text="Completed"
+                    android:textColor="@color/dashboard_text_secondary"
+                    android:textSize="12sp" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAddTrip"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:enabled="false"
+            android:minHeight="56dp"
+            android:text="Add New Trip"
+            android:textAllCaps="false"
+            android:textColor="@color/midnight_navy"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            app:backgroundTint="@color/dashboard_gold"
+            app:cornerRadius="16dp"
+            app:icon="@android:drawable/ic_input_add"
+            app:iconGravity="textStart"
+            app:iconPadding="8dp"
+            app:iconSize="22dp"
+            app:iconTint="@color/midnight_navy" />
+
+        <LinearLayout
+            android:id="@+id/layoutTripsOffline"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_location_card"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/txtTripsOfflineTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:accessibilityLiveRegion="polite"
+                android:text="Offline Mode"
+                android:textColor="@color/dashboard_warning"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txtTripsOfflineDescription"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:lineSpacingExtra="3dp"
+                android:text="Showing locally available trips. Changes will sync when your connection is restored."
+                android:textColor="@color/dashboard_text_secondary"
+                android:textSize="12sp" />
+
+        </LinearLayout>
+
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="28dp"
-            android:text="Upcoming Trips"
-            android:textColor="@color/dashboard_text_primary"
-            android:textSize="18sp"
-            android:fontFamily="sans-serif-medium"
-            tools:ignore="HardcodedText" />
+            android:layout_marginBottom="14dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
+            <TextView
+                android:id="@+id/txtTripsListHeading"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Your Trips"
+                android:textColor="@color/dashboard_text_primary"
+                android:textSize="20sp"
+                android:textStyle="bold" />
 
-        <!-- ================================== -->
-        <!-- EMPTY STATE CARD                   -->
-        <!-- ================================== -->
+            <TextView
+                android:id="@+id/txtTripsCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:accessibilityLiveRegion="polite"
+                android:text="0 trips"
+                android:textColor="@color/dashboard_text_muted"
+                android:textSize="12sp" />
+
+            <ImageButton
+                android:id="@+id/btnRefreshTrips"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="6dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Refresh travel records"
+                android:enabled="false"
+                android:padding="13dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_location_refresh"
+                app:tint="@color/dashboard_gold" />
+
+        </LinearLayout>
 
         <LinearLayout
-            android:id="@+id/cardTripsEmptyState"
+            android:id="@+id/layoutTripsLoading"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
             android:background="@drawable/bg_dashboard_card"
             android:gravity="center"
             android:orientation="vertical"
-            android:padding="24dp">
+            android:padding="28dp"
+            android:visibility="visible">
 
+            <ProgressBar
+                android:id="@+id/tripsLoadingProgress"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:contentDescription="Loading travel records"
+                android:indeterminate="true"
+                android:indeterminateTint="@color/dashboard_gold" />
 
-            <!-- Empty state icon -->
+            <TextView
+                android:id="@+id/txtTripsLoadingTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:accessibilityLiveRegion="polite"
+                android:gravity="center"
+                android:text="Loading your journeys"
+                android:textColor="@color/dashboard_text_primary"
+                android:textSize="15sp"
+                android:textStyle="bold" />
 
-            <FrameLayout
-                android:layout_width="88dp"
-                android:layout_height="88dp"
+            <TextView
+                android:id="@+id/txtTripsLoadingDescription"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="center"
+                android:text="Retrieving your saved travel records..."
+                android:textColor="@color/dashboard_text_secondary"
+                android:textSize="12sp" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/layoutTripsError"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_dashboard_card"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="24dp"
+            android:visibility="gone">
+
+            <ImageView
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:importantForAccessibility="no"
+                android:src="@android:drawable/ic_dialog_alert"
+                app:tint="@color/dashboard_error" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:gravity="center"
+                android:text="Unable to load trips"
+                android:textColor="@color/dashboard_text_primary"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txtTripsError"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:background="@drawable/bg_icon_journey">
+                android:accessibilityLiveRegion="polite"
+                android:gravity="center"
+                android:lineSpacingExtra="3dp"
+                android:text="Please check your connection and try again."
+                android:textColor="@color/dashboard_error"
+                android:textSize="13sp" />
 
-                <ImageView
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
-                    android:layout_gravity="center"
-                    android:src="@drawable/ic_journey"
-                    android:importantForAccessibility="no" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnRetryTrips"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:minHeight="48dp"
+                android:text="Try Again"
+                android:textAllCaps="false"
+                android:textColor="@color/dashboard_gold"
+                app:cornerRadius="12dp"
+                app:icon="@drawable/ic_location_refresh"
+                app:iconGravity="textStart"
+                app:iconTint="@color/dashboard_gold"
+                app:strokeColor="@color/dashboard_gold" />
 
-            </FrameLayout>
+        </LinearLayout>
 
+        <LinearLayout
+            android:id="@+id/layoutTripsEmpty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_dashboard_card"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="28dp"
+            android:visibility="gone">
 
-            <!-- Empty state title -->
+            <ImageView
+                android:layout_width="76dp"
+                android:layout_height="76dp"
+                android:background="@drawable/bg_icon_journey"
+                android:importantForAccessibility="no"
+                android:padding="20dp"
+                android:src="@drawable/ic_journey"
+                app:tint="@color/dashboard_gold" />
 
             <TextView
                 android:id="@+id/txtTripsEmptyTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="22dp"
+                android:layout_marginTop="18dp"
                 android:gravity="center"
-                android:text="@string/trips_empty_title"
+                android:text="Your adventure awaits"
                 android:textColor="@color/dashboard_text_primary"
-                android:textSize="20sp"
-                android:fontFamily="sans-serif-medium" />
-
-
-            <!-- Empty state description -->
+                android:textSize="18sp"
+                android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/txtTripsEmptyDescription"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="8dp"
                 android:gravity="center"
-                android:text="@string/trips_empty_description"
+                android:lineSpacingExtra="4dp"
+                android:text="Create your first trip and start planning your next adventure."
                 android:textColor="@color/dashboard_text_secondary"
-                android:textSize="14sp"
-                android:lineSpacingExtra="4dp" />
-
-
-            <!-- Create Trip button -->
+                android:textSize="13sp" />
 
             <com.google.android.material.button.MaterialButton
-                xmlns:app="http://schemas.android.com/apk/res-auto"
-                android:id="@+id/btnCreateTrip"
+                android:id="@+id/btnCreateFirstTrip"
+                style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:minHeight="52dp"
-                android:layout_marginTop="24dp"
-                android:layout_marginBottom="4dp"
-                android:text="@string/trips_create"
-                android:textColor="@color/dashboard_button_primary_text"
-                android:textSize="14sp"
+                android:layout_marginTop="18dp"
+                android:minHeight="48dp"
+                android:text="Plan My First Trip"
                 android:textAllCaps="false"
-                android:fontFamily="sans-serif-medium"
-                app:backgroundTint="@color/dashboard_button_primary"
-                app:cornerRadius="14dp"
-                app:rippleColor="@color/dashboard_overlay" />
+                android:textColor="@color/dashboard_gold"
+                app:cornerRadius="12dp"
+                app:icon="@android:drawable/ic_input_add"
+                app:iconGravity="textStart"
+                app:iconTint="@color/dashboard_gold"
+                app:strokeColor="@color/dashboard_gold" />
 
         </LinearLayout>
 
-
-        <!-- ================================== -->
-        <!-- FUTURE TRIP LIST CONTAINER         -->
-        <!-- ================================== -->
-
-        <LinearLayout
-            android:id="@+id/tripsListContainer"
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerViewTrips"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:orientation="vertical"
+            android:clipToPadding="false"
+            android:nestedScrollingEnabled="false"
+            android:overScrollMode="never"
+            android:paddingBottom="8dp"
             android:visibility="gone" />
 
+        <LinearLayout
+            android:id="@+id/cardTripsInformation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/bg_location_card"
+            android:orientation="vertical"
+            android:padding="16dp">
 
-        <!-- ================================== -->
-        <!-- PAGE FOOTER                        -->
-        <!-- ================================== -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_about"
+                    app:tint="@color/dashboard_gold" />
+
+                <TextView
+                    android:id="@+id/txtTripsInformationHeading"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:text="Your Journeys, Your Space"
+                    android:textColor="@color/dashboard_gold_light"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:lineSpacingExtra="4dp"
+                android:text="Your trips are linked to your TravelMate account. Sign in to access and synchronize your travel plans across supported devices."
+                android:textColor="@color/dashboard_text_secondary"
+                android:textSize="12sp" />
+
+        </LinearLayout>
 
         <TextView
             android:id="@+id/txtTripsFooter"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
-            android:layout_marginBottom="8dp"
+            android:layout_marginTop="28dp"
             android:gravity="center"
             android:text="@string/dashboard_footer"
             android:textColor="@color/dashboard_text_muted"
-            android:textSize="12sp"
-            android:fontFamily="sans-serif-light" />
+            android:textSize="11sp" />
 
     </LinearLayout>
 

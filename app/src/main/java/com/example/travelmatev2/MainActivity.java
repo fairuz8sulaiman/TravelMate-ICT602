@@ -1,36 +1,39 @@
 package com.example.travelmatev2;
 
+import android.content.Intent;
+import android.util.Log;
 import android.graphics.Color;
-import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
-import android.view.Window;
 
+import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
+import androidx.activity.SystemBarStyle;
 import androidx.annotation.IdRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
-import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 import androidx.lifecycle.Lifecycle;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 
 /**
  * TravelMate - Main Activity
  * ICT602 Group Project
  * JAVON GROUP
- *
- * STEP 2G.16
+ * <p>
+ * STEP 2H.4.1D.2C
  * Main Activity Navigation Controller
- *
+ * and AndroidX Edge-to-Edge Refinement
+ * <p>
  * Responsibilities:
  * 1. Host five application fragments.
  * 2. Manage Material BottomNavigationView.
@@ -39,7 +42,12 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
  * 5. Restore selected navigation tab.
  * 6. Handle Android Back navigation.
  * 7. Maintain system window inset compatibility.
- * 8. Prepare Home dashboard shortcut integration.
+ * 8. Support Home dashboard shortcut integration.
+ * 9. Configure modern edge-to-edge display.
+ * <p>
+ * Minimum SDK: API 24
+ * Target SDK: API 35
+ * Compile SDK: API 36
  */
 public class MainActivity extends AppCompatActivity {
 
@@ -79,6 +87,13 @@ public class MainActivity extends AppCompatActivity {
 
     private int selectedTabId = R.id.nav_home;
 
+    // FT-03D - Firebase session and Firestore synchronization
+    private static final String LOG_TAG = "TravelMateFirestore";
+    private boolean redirectingToAuth = false;
+    private boolean profileSyncInProgress = false;
+    private String syncedUserId;
+    private String dashboardUserId;
+
 
     // ==========================================
     // ACTIVITY INITIALISATION
@@ -90,6 +105,13 @@ public class MainActivity extends AppCompatActivity {
     ) {
 
         super.onCreate(savedInstanceState);
+
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        if (user == null) {
+            redirectToAuthentication();
+            return;
+        }
+        dashboardUserId = user.getUid();
 
         configureSystemBars();
 
@@ -111,6 +133,73 @@ public class MainActivity extends AppCompatActivity {
     // INITIALISE VIEW REFERENCES
     // ==========================================
 
+    // FT-03D - Check session and synchronize on foreground entry.
+    @Override
+    protected void onStart() {
+        super.onStart();
+
+        if (redirectingToAuth || isFinishing()) {
+            return;
+        }
+
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        if (user == null || !user.getUid().equals(dashboardUserId)) {
+            redirectToAuthentication();
+            return;
+        }
+
+        synchronizeUserProfile(user.getUid());
+    }
+
+    private void synchronizeUserProfile(@NonNull String uid) {
+        if (profileSyncInProgress || uid.equals(syncedUserId)) {
+            return;
+        }
+
+        profileSyncInProgress = true;
+
+        FirestoreRepository.getInstance()
+                .syncCurrentUserProfile()
+                .addOnCompleteListener(task -> {
+                    profileSyncInProgress = false;
+
+                    if (isFinishing() || isDestroyed()) {
+                        return;
+                    }
+
+                    FirebaseUser currentUser =
+                            FirebaseAuth.getInstance().getCurrentUser();
+                    if (currentUser == null || !uid.equals(currentUser.getUid())) {
+                        return;
+                    }
+
+                    if (task.isSuccessful()) {
+                        syncedUserId = uid;
+                        Log.i(LOG_TAG, "User profile synchronized successfully.");
+                    } else {
+                        Log.w(LOG_TAG, "Profile synchronization failed.",
+                                task.getException());
+                        android.widget.Toast.makeText(
+                                MainActivity.this,
+                                "Profile sync failed. Reopen the app to retry.",
+                                android.widget.Toast.LENGTH_LONG
+                        ).show();
+                    }
+                });
+    }
+
+    private void redirectToAuthentication() {
+        if (redirectingToAuth || isFinishing()) {
+            return;
+        }
+        redirectingToAuth = true;
+        Intent intent = new Intent(this, AuthActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK
+                | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+        finish();
+    }
+
     private void initialiseViews() {
 
         bottomNavigationView =
@@ -124,47 +213,21 @@ public class MainActivity extends AppCompatActivity {
     // SYSTEM BAR CONFIGURATION
     // ==========================================
 
+    /**
+     * Configures edge-to-edge display using AndroidX.
+     * <p>
+     * Maintains the TravelMate Premium Navy and Gold
+     * appearance with light system bar icons.
+     * <p>
+     * AndroidX manages system bar compatibility
+     * according to the Android platform version.
+     */
     private void configureSystemBars() {
 
-        Window window = getWindow();
-
-        WindowCompat.setDecorFitsSystemWindows(
-                window,
-                false
-        );
-
-        window.setStatusBarColor(
-                Color.TRANSPARENT
-        );
-
-        window.setNavigationBarColor(
-                Color.TRANSPARENT
-        );
-
-        if (Build.VERSION.SDK_INT
-                >= Build.VERSION_CODES.Q) {
-
-            window.setStatusBarContrastEnforced(
-                    false
-            );
-
-            window.setNavigationBarContrastEnforced(
-                    false
-            );
-        }
-
-        WindowInsetsControllerCompat controller =
-                WindowCompat.getInsetsController(
-                        window,
-                        window.getDecorView()
-                );
-
-        controller.setAppearanceLightStatusBars(
-                false
-        );
-
-        controller.setAppearanceLightNavigationBars(
-                false
+        EdgeToEdge.enable(
+                this,
+                SystemBarStyle.dark(Color.TRANSPARENT),
+                SystemBarStyle.dark(Color.TRANSPARENT)
         );
     }
 
@@ -173,6 +236,13 @@ public class MainActivity extends AppCompatActivity {
     // SYSTEM WINDOW INSETS
     // ==========================================
 
+    /**
+     * Applies system bar and display cutout insets
+     * to the main activity root layout.
+     * <p>
+     * Preserves the original layout padding and
+     * prevents duplicate bottom navigation padding.
+     */
     private void applyWindowInsets() {
 
         View rootLayout =
@@ -543,8 +613,9 @@ public class MainActivity extends AppCompatActivity {
     /**
      * Allows HomeFragment and other application
      * components to navigate to a bottom tab.
-     *
-     * This method will be used in STEP 2G.17.
+     * <p>
+     * Supports the Home dashboard Profile button
+     * and My Journey card integration.
      */
     public void navigateToTab(
             @IdRes int navigationItemId

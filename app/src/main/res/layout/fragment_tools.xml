@@ -1,27 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 
-<!--
-    TravelMate - Tools Fragment Layout
-    ICT602 Group Project
-    JAVON GROUP
-
-    STEP 2G.7
-    Premium Travel Essentials Page
-
-    Four core mobile features.
-    Existing colours, strings, backgrounds
-    and vector icons are reused.
--->
-
-<androidx.core.widget.NestedScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/toolsScrollView"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_dashboard_premium"
-    android:fillViewport="true"
     android:clipToPadding="false"
+    android:fillViewport="true"
     android:scrollbars="none"
     tools:context=".ToolsFragment">
 
@@ -35,45 +21,34 @@
         android:paddingEnd="20dp"
         android:paddingBottom="24dp">
 
-
-        <!-- ================================== -->
-        <!-- PAGE HEADER                        -->
-        <!-- ================================== -->
-
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-medium"
+            android:letterSpacing="0.12"
             android:text="@string/nav_tools_breadcrumb"
             android:textColor="@color/dashboard_text_gold"
-            android:textSize="11sp"
-            android:fontFamily="sans-serif-medium"
-            android:letterSpacing="0.12" />
+            android:textSize="11sp" />
 
         <TextView
             android:id="@+id/txtToolsTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
+            android:fontFamily="sans-serif-medium"
             android:text="@string/tools_title"
             android:textColor="@color/dashboard_text_primary"
-            android:textSize="28sp"
-            android:fontFamily="sans-serif-medium"
-            android:accessibilityHeading="true" />
+            android:textSize="28sp" />
 
         <TextView
             android:id="@+id/txtToolsSubtitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
+            android:lineSpacingExtra="3dp"
             android:text="@string/tools_subtitle"
             android:textColor="@color/dashboard_text_secondary"
-            android:textSize="14sp"
-            android:lineSpacingExtra="3dp" />
-
-
-        <!-- ================================== -->
-        <!-- SECTION HEADING                    -->
-        <!-- ================================== -->
+            android:textSize="14sp" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -83,14 +58,14 @@
             android:orientation="horizontal">
 
             <TextView
+                android:id="@+id/txtToolsCoreFeaturesTitle"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
+                android:fontFamily="sans-serif-medium"
                 android:text="@string/tools_core_features"
                 android:textColor="@color/dashboard_text_primary"
-                android:textSize="18sp"
-                android:fontFamily="sans-serif-medium"
-                android:accessibilityHeading="true" />
+                android:textSize="18sp" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -102,11 +77,6 @@
 
         </LinearLayout>
 
-
-        <!-- ================================== -->
-        <!-- FEATURE 1 - SMART NAVIGATION       -->
-        <!-- ================================== -->
-
         <LinearLayout
             android:id="@+id/cardToolsNavigation"
             android:layout_width="match_parent"
@@ -115,7 +85,6 @@
             android:background="@drawable/bg_dashboard_card"
             android:clickable="true"
             android:focusable="true"
-            android:screenReaderFocusable="true"
             android:orientation="vertical"
             android:padding="16dp">
 
@@ -134,25 +103,25 @@
                         android:layout_width="26dp"
                         android:layout_height="26dp"
                         android:layout_gravity="center"
-                        android:src="@drawable/ic_navigation"
-                        android:importantForAccessibility="no" />
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_navigation" />
 
                 </FrameLayout>
 
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
                     android:layout_marginStart="14dp"
+                    android:layout_weight="1"
                     android:orientation="vertical">
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
                         android:text="@string/feature_navigation_title"
                         android:textColor="@color/dashboard_text_primary"
-                        android:textSize="16sp"
-                        android:fontFamily="sans-serif-medium" />
+                        android:textSize="16sp" />
 
                     <TextView
                         android:layout_width="match_parent"
@@ -168,8 +137,8 @@
                     android:layout_width="20dp"
                     android:layout_height="20dp"
                     android:layout_marginStart="8dp"
-                    android:src="@drawable/ic_chevron_right"
-                    android:importantForAccessibility="no" />
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_chevron_right" />
 
             </LinearLayout>
 
@@ -184,17 +153,12 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
                 android:text="@string/feature_navigation_hardware"
                 android:textColor="@color/feature_navigation_accent"
-                android:textSize="12sp"
-                android:fontFamily="sans-serif-medium" />
+                android:textSize="12sp" />
 
         </LinearLayout>
-
-
-        <!-- ================================== -->
-        <!-- FEATURE 2 - CAMERA TRANSLATOR       -->
-        <!-- ================================== -->
 
         <LinearLayout
             android:id="@+id/cardToolsCamera"
@@ -204,7 +168,6 @@
             android:background="@drawable/bg_dashboard_card"
             android:clickable="true"
             android:focusable="true"
-            android:screenReaderFocusable="true"
             android:orientation="vertical"
             android:padding="16dp">
 
@@ -223,25 +186,25 @@
                         android:layout_width="26dp"
                         android:layout_height="26dp"
                         android:layout_gravity="center"
-                        android:src="@drawable/ic_camera"
-                        android:importantForAccessibility="no" />
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_camera" />
 
                 </FrameLayout>
 
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
                     android:layout_marginStart="14dp"
+                    android:layout_weight="1"
                     android:orientation="vertical">
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
                         android:text="@string/feature_camera_title"
                         android:textColor="@color/dashboard_text_primary"
-                        android:textSize="16sp"
-                        android:fontFamily="sans-serif-medium" />
+                        android:textSize="16sp" />
 
                     <TextView
                         android:layout_width="match_parent"
@@ -257,8 +220,8 @@
                     android:layout_width="20dp"
                     android:layout_height="20dp"
                     android:layout_marginStart="8dp"
-                    android:src="@drawable/ic_chevron_right"
-                    android:importantForAccessibility="no" />
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_chevron_right" />
 
             </LinearLayout>
 
@@ -273,17 +236,12 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
                 android:text="@string/feature_camera_hardware"
                 android:textColor="@color/feature_camera_accent"
-                android:textSize="12sp"
-                android:fontFamily="sans-serif-medium" />
+                android:textSize="12sp" />
 
         </LinearLayout>
-
-
-        <!-- ================================== -->
-        <!-- FEATURE 3 - VOICE TRANSLATOR        -->
-        <!-- ================================== -->
 
         <LinearLayout
             android:id="@+id/cardToolsVoice"
@@ -293,7 +251,6 @@
             android:background="@drawable/bg_dashboard_card"
             android:clickable="true"
             android:focusable="true"
-            android:screenReaderFocusable="true"
             android:orientation="vertical"
             android:padding="16dp">
 
@@ -312,25 +269,25 @@
                         android:layout_width="26dp"
                         android:layout_height="26dp"
                         android:layout_gravity="center"
-                        android:src="@drawable/ic_voice"
-                        android:importantForAccessibility="no" />
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_voice" />
 
                 </FrameLayout>
 
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
                     android:layout_marginStart="14dp"
+                    android:layout_weight="1"
                     android:orientation="vertical">
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
                         android:text="@string/feature_voice_title"
                         android:textColor="@color/dashboard_text_primary"
-                        android:textSize="16sp"
-                        android:fontFamily="sans-serif-medium" />
+                        android:textSize="16sp" />
 
                     <TextView
                         android:layout_width="match_parent"
@@ -346,8 +303,8 @@
                     android:layout_width="20dp"
                     android:layout_height="20dp"
                     android:layout_marginStart="8dp"
-                    android:src="@drawable/ic_chevron_right"
-                    android:importantForAccessibility="no" />
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_chevron_right" />
 
             </LinearLayout>
 
@@ -362,17 +319,12 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
                 android:text="@string/feature_voice_hardware"
                 android:textColor="@color/feature_voice_accent"
-                android:textSize="12sp"
-                android:fontFamily="sans-serif-medium" />
+                android:textSize="12sp" />
 
         </LinearLayout>
-
-
-        <!-- ================================== -->
-        <!-- FEATURE 4 - QIBLAH FINDER           -->
-        <!-- ================================== -->
 
         <LinearLayout
             android:id="@+id/cardToolsQiblah"
@@ -382,7 +334,6 @@
             android:background="@drawable/bg_dashboard_card"
             android:clickable="true"
             android:focusable="true"
-            android:screenReaderFocusable="true"
             android:orientation="vertical"
             android:padding="16dp">
 
@@ -401,25 +352,25 @@
                         android:layout_width="26dp"
                         android:layout_height="26dp"
                         android:layout_gravity="center"
-                        android:src="@drawable/ic_qiblah"
-                        android:importantForAccessibility="no" />
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_qiblah" />
 
                 </FrameLayout>
 
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
                     android:layout_marginStart="14dp"
+                    android:layout_weight="1"
                     android:orientation="vertical">
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
                         android:text="@string/feature_qiblah_title"
                         android:textColor="@color/dashboard_text_primary"
-                        android:textSize="16sp"
-                        android:fontFamily="sans-serif-medium" />
+                        android:textSize="16sp" />
 
                     <TextView
                         android:layout_width="match_parent"
@@ -435,8 +386,8 @@
                     android:layout_width="20dp"
                     android:layout_height="20dp"
                     android:layout_marginStart="8dp"
-                    android:src="@drawable/ic_chevron_right"
-                    android:importantForAccessibility="no" />
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_chevron_right" />
 
             </LinearLayout>
 
@@ -451,17 +402,105 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
                 android:text="@string/feature_qiblah_hardware"
                 android:textColor="@color/feature_qiblah_accent"
-                android:textSize="12sp"
-                android:fontFamily="sans-serif-medium" />
+                android:textSize="12sp" />
 
         </LinearLayout>
 
+        <TextView
+            android:id="@+id/txtToolsTravelUtilities"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:fontFamily="sans-serif-medium"
+            android:text="Travel Utilities"
+            android:textColor="@color/dashboard_text_primary"
+            android:textSize="18sp" />
 
-        <!-- ================================== -->
-        <!-- PAGE FOOTER                        -->
-        <!-- ================================== -->
+        <LinearLayout
+            android:id="@+id/cardToolsCurrencyConverter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_dashboard_card"
+            android:clickable="true"
+            android:focusable="true"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <FrameLayout
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="@drawable/bg_icon_journey">
+
+                    <ImageView
+                        android:layout_width="26dp"
+                        android:layout_height="26dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_currency" />
+
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="Currency Converter"
+                        android:textColor="@color/dashboard_text_primary"
+                        android:textSize="16sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:text="Exchange rates • Offline support"
+                        android:textColor="@color/dashboard_text_secondary"
+                        android:textSize="12sp" />
+
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_marginStart="8dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_chevron_right" />
+
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="14dp"
+                android:layout_marginBottom="12dp"
+                android:background="@color/dashboard_divider"
+                android:importantForAccessibility="no" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:text="Favourites &amp; conversion history"
+                android:textColor="@color/dashboard_gold"
+                android:textSize="12sp" />
+
+        </LinearLayout>
 
         <TextView
             android:id="@+id/txtToolsFooter"
@@ -469,11 +508,11 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="28dp"
             android:layout_marginBottom="8dp"
+            android:fontFamily="sans-serif-light"
             android:gravity="center"
             android:text="@string/tools_footer"
             android:textColor="@color/dashboard_text_muted"
-            android:textSize="12sp"
-            android:fontFamily="sans-serif-light" />
+            android:textSize="12sp" />
 
     </LinearLayout>
 

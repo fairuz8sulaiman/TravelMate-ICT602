@@ -1,5 +1,6 @@
 package com.example.travelmatev2;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -11,77 +12,43 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.appcompat.app.AlertDialog;
+import androidx.core.view.ViewCompat;
 import androidx.fragment.app.Fragment;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 
-/**
- * TravelMate - Home Fragment
- * ICT602 Group Project
- * JAVON GROUP
- *
- * STEP 2F.9 / STEP 2G.17
- *
- * Responsibilities:
- * 1. Inflate the premium dashboard layout.
- * 2. Initialise dashboard components.
- * 3. Display default dashboard information.
- * 4. Handle dashboard click interactions.
- * 5. Provide temporary user feedback.
- * 6. Manage Fragment view lifecycle safely.
- */
 public class HomeFragment extends Fragment {
 
-    // ==========================================
-    // DASHBOARD TEXT COMPONENTS
-    // ==========================================
+    private FirebaseAuth firebaseAuth;
 
     private TextView txtDashboardWelcome;
     private TextView txtCurrentLocation;
     private TextView txtLocationDescription;
 
-    // ==========================================
-    // DASHBOARD BUTTONS
-    // ==========================================
-
     private ImageButton btnDashboardProfile;
     private ImageButton btnRefreshLocation;
-
-    // ==========================================
-    // DASHBOARD FEATURE CARDS
-    // ==========================================
 
     private View cardSmartNavigation;
     private View cardCameraTranslator;
     private View cardVoiceTranslator;
     private View cardQiblahFinder;
+    private View cardCurrencyConverter;
     private View cardMyJourney;
-
-    // ==========================================
-    // ACTIVE DIALOG
-    // ==========================================
 
     private AlertDialog activeDialog;
 
-    // ==========================================
-    // DEFAULT CONSTRUCTOR
-    // ==========================================
-
     public HomeFragment() {
-        // Required empty public constructor.
     }
-
-    // ==========================================
-    // CREATE FRAGMENT VIEW
-    // ==========================================
 
     @Nullable
     @Override
     public View onCreateView(
             @NonNull LayoutInflater inflater,
             @Nullable ViewGroup container,
-            @Nullable Bundle savedInstanceState) {
-
+            @Nullable Bundle savedInstanceState
+    ) {
         return inflater.inflate(
                 R.layout.fragment_home,
                 container,
@@ -89,30 +56,23 @@ public class HomeFragment extends Fragment {
         );
     }
 
-    // ==========================================
-    // INITIALISE FRAGMENT
-    // ==========================================
-
     @Override
     public void onViewCreated(
             @NonNull View view,
-            @Nullable Bundle savedInstanceState) {
-
+            @Nullable Bundle savedInstanceState
+    ) {
         super.onViewCreated(view, savedInstanceState);
+
+        firebaseAuth = FirebaseAuth.getInstance();
 
         initialiseViews(view);
         setupDefaultDashboard();
         setupClickListeners();
+        setupAccessibility(view);
+        updatePersonalizedGreeting();
     }
 
-    // ==========================================
-    // INITIALISE DASHBOARD COMPONENTS
-    // ==========================================
-
     private void initialiseViews(@NonNull View view) {
-
-        // Text components
-
         txtDashboardWelcome =
                 view.findViewById(R.id.txtDashboardWelcome);
 
@@ -122,15 +82,11 @@ public class HomeFragment extends Fragment {
         txtLocationDescription =
                 view.findViewById(R.id.txtLocationDescription);
 
-        // Buttons
-
         btnDashboardProfile =
                 view.findViewById(R.id.btnDashboardProfile);
 
         btnRefreshLocation =
                 view.findViewById(R.id.btnRefreshLocation);
-
-        // Core feature cards
 
         cardSmartNavigation =
                 view.findViewById(R.id.cardSmartNavigation);
@@ -144,18 +100,14 @@ public class HomeFragment extends Fragment {
         cardQiblahFinder =
                 view.findViewById(R.id.cardQiblahFinder);
 
-        // Journey card
+        cardCurrencyConverter =
+                view.findViewById(R.id.cardCurrencyConverter);
 
         cardMyJourney =
                 view.findViewById(R.id.cardMyJourney);
     }
 
-    // ==========================================
-    // DEFAULT DASHBOARD INFORMATION
-    // ==========================================
-
     private void setupDefaultDashboard() {
-
         txtDashboardWelcome.setText(
                 R.string.dashboard_welcome
         );
@@ -169,246 +121,223 @@ public class HomeFragment extends Fragment {
         );
     }
 
-    // ==========================================
-    // DASHBOARD CLICK LISTENERS
-    // ==========================================
-
     private void setupClickListeners() {
-
-        // Profile button
-
         btnDashboardProfile.setOnClickListener(
                 view -> openProfile()
         );
-
-        // Refresh location button
 
         btnRefreshLocation.setOnClickListener(
                 view -> refreshCurrentLocation()
         );
 
-        // Smart Navigation
-
         cardSmartNavigation.setOnClickListener(
                 view -> openSmartNavigation()
         );
-
-        // Camera Translator
 
         cardCameraTranslator.setOnClickListener(
                 view -> openCameraTranslator()
         );
 
-        // Voice Translator
-
         cardVoiceTranslator.setOnClickListener(
                 view -> openVoiceTranslator()
         );
-
-        // Qiblah Finder
 
         cardQiblahFinder.setOnClickListener(
                 view -> openQiblahFinder()
         );
 
-        // My Journey
+        cardCurrencyConverter.setOnClickListener(
+                view -> openCurrencyConverter()
+        );
 
         cardMyJourney.setOnClickListener(
                 view -> openMyJourney()
         );
     }
 
-    // ==========================================
-    // PROFILE BUTTON
-    // ==========================================
+    private void setupAccessibility(@NonNull View view) {
+        int[] headingIds = {
+                R.id.txtDashboardTitle,
+                R.id.txtLocationLabel,
+                R.id.txtTravelEssentials,
+                R.id.txtTravelUtilities,
+                R.id.txtMyJourney
+        };
+
+        for (int id : headingIds) {
+            View heading = view.findViewById(id);
+
+            if (heading != null) {
+                ViewCompat.setAccessibilityHeading(
+                        heading,
+                        true
+                );
+            }
+        }
+
+        View[] dashboardCards = {
+                cardSmartNavigation,
+                cardCameraTranslator,
+                cardVoiceTranslator,
+                cardQiblahFinder,
+                cardCurrencyConverter,
+                cardMyJourney
+        };
+
+        for (View card : dashboardCards) {
+            if (card != null) {
+                ViewCompat.setScreenReaderFocusable(
+                        card,
+                        true
+                );
+            }
+        }
+
+        txtCurrentLocation.setAccessibilityLiveRegion(
+                View.ACCESSIBILITY_LIVE_REGION_POLITE
+        );
+    }
+
+    private void updatePersonalizedGreeting() {
+        if (txtDashboardWelcome == null || !isAdded()) {
+            return;
+        }
+
+        if (firebaseAuth == null) {
+            firebaseAuth = FirebaseAuth.getInstance();
+        }
+
+        FirebaseUser currentUser =
+                firebaseAuth.getCurrentUser();
+
+        if (currentUser == null) {
+            txtDashboardWelcome.setText(
+                    R.string.dashboard_welcome
+            );
+            return;
+        }
+
+        String displayName = currentUser.getDisplayName();
+
+        if (displayName == null
+                || displayName.trim().isEmpty()) {
+
+            txtDashboardWelcome.setText(
+                    R.string.dashboard_welcome
+            );
+            return;
+        }
+
+        String greeting =
+                "Welcome, " + displayName.trim() + "!";
+
+        txtDashboardWelcome.setText(greeting);
+    }
 
     private void openProfile() {
+        if (!canInteract()) {
+            return;
+        }
 
         if (getActivity() instanceof MainActivity) {
-            ((MainActivity) getActivity())
-                    .navigateToTab(R.id.nav_profile);
+            MainActivity mainActivity =
+                    (MainActivity) getActivity();
+
+            mainActivity.navigateToTab(R.id.nav_profile);
         }
     }
 
-    // ==========================================
-    // CURRENT LOCATION REFRESH
-    // ==========================================
-
     private void refreshCurrentLocation() {
-
-        // Future implementation:
-        // Request location permission.
-        // Check GPS and location services.
-        // Retrieve current coordinates.
-        // Convert coordinates to readable address.
-
         showComingSoonDialog(
                 R.string.dashboard_location_refresh
         );
     }
 
-    // ==========================================
-    // CORE FEATURE 1 - SMART NAVIGATION
-    // ==========================================
-
     private void openSmartNavigation() {
-
-        // Future implementation:
-        // Open NavigationActivity.
-        // GPS and location services.
-        // Maps and nearby places.
-
-        showFeatureDialog(
-                R.string.feature_navigation_title,
-                R.string.feature_navigation_detail
+        openFeatureActivity(
+                SmartNavigationActivity.class
         );
     }
-
-    // ==========================================
-    // CORE FEATURE 2 - CAMERA TRANSLATOR
-    // ==========================================
 
     private void openCameraTranslator() {
-
-        // Future implementation:
-        // Open CameraTranslatorActivity.
-        // Camera permission.
-        // Optical Character Recognition.
-        // Text translation.
-
-        showFeatureDialog(
-                R.string.feature_camera_title,
-                R.string.feature_camera_detail
+        openFeatureActivity(
+                CameraTranslatorActivity.class
         );
     }
-
-    // ==========================================
-    // CORE FEATURE 3 - VOICE TRANSLATOR
-    // ==========================================
 
     private void openVoiceTranslator() {
-
-        // Future implementation:
-        // Open VoiceTranslatorActivity.
-        // Microphone permission.
-        // Speech recognition.
-        // Language translation.
-        // Text-to-speech output.
-
-        showFeatureDialog(
-                R.string.feature_voice_title,
-                R.string.feature_voice_detail
+        openFeatureActivity(
+                VoiceTranslatorActivity.class
         );
     }
-
-    // ==========================================
-    // CORE FEATURE 4 - QIBLAH FINDER
-    // ==========================================
 
     private void openQiblahFinder() {
-
-        // Future implementation:
-        // Open QiblahFinderActivity.
-        // GPS coordinates.
-        // Magnetometer and accelerometer.
-        // Qiblah bearing calculation.
-
-        showFeatureDialog(
-                R.string.feature_qiblah_title,
-                R.string.feature_qiblah_detail
+        openFeatureActivity(
+                QiblahFinderActivity.class
         );
     }
 
-    // ==========================================
-    // MY JOURNEY
-    // ==========================================
+    private void openCurrencyConverter() {
+        openFeatureActivity(
+                CurrencyConverterActivity.class
+        );
+    }
 
     private void openMyJourney() {
+        if (!canInteract()) {
+            return;
+        }
 
         if (getActivity() instanceof MainActivity) {
-            ((MainActivity) getActivity())
-                    .navigateToTab(R.id.nav_trips);
+            MainActivity mainActivity =
+                    (MainActivity) getActivity();
+
+            mainActivity.navigateToTab(R.id.nav_trips);
         }
     }
 
-    // ==========================================
-    // FEATURE INFORMATION DIALOG
-    // ==========================================
-
-    private void showFeatureDialog(
-            @StringRes int titleResId,
-            @StringRes int detailResId) {
-
-        if (!canShowDialog()) {
+    private void openFeatureActivity(
+            @NonNull Class<?> activityClass
+    ) {
+        if (!canInteract()) {
             return;
         }
 
-        String featureTitle =
-                getString(titleResId);
-
-        String featureDetail =
-                getString(detailResId);
-
-        String developmentMessage =
-                getString(
-                        R.string.message_feature_development,
-                        featureTitle
-                );
-
-        String message =
-                featureDetail
-                        + "\n\n"
-                        + developmentMessage;
-
-        showInformationDialog(
-                featureTitle,
-                message
+        Intent intent = new Intent(
+                requireContext(),
+                activityClass
         );
-    }
 
-    // ==========================================
-    // COMING SOON DIALOG
-    // ==========================================
+        startActivity(intent);
+    }
 
     private void showComingSoonDialog(
-            @StringRes int titleResId) {
-
-        if (!canShowDialog()) {
+            @StringRes int titleResId
+    ) {
+        if (!canInteract()) {
             return;
         }
 
-        String featureTitle =
-                getString(titleResId);
+        String title = getString(titleResId);
 
-        String message =
-                getString(
-                        R.string.message_feature_development,
-                        featureTitle
-                );
-
-        showInformationDialog(
-                featureTitle,
-                message
+        String message = getString(
+                R.string.message_feature_development,
+                title
         );
-    }
 
-    // ==========================================
-    // REUSABLE INFORMATION DIALOG
-    // ==========================================
+        showInformationDialog(title, message);
+    }
 
     private void showInformationDialog(
             @NonNull String title,
-            @NonNull String message) {
-
-        if (!canShowDialog()) {
+            @NonNull String message
+    ) {
+        if (!canInteract()) {
             return;
         }
 
-        // Prevent duplicate dialogs.
-
         if (activeDialog != null
                 && activeDialog.isShowing()) {
-
             return;
         }
 
@@ -420,8 +349,7 @@ public class HomeFragment extends Fragment {
                         .setMessage(message)
                         .setPositiveButton(
                                 R.string.button_ok,
-                                (dialog, which) ->
-                                        dialog.dismiss()
+                                (dialog, which) -> dialog.dismiss()
                         )
                         .setCancelable(true)
                         .create();
@@ -433,12 +361,7 @@ public class HomeFragment extends Fragment {
         activeDialog.show();
     }
 
-    // ==========================================
-    // CHECK FRAGMENT AND ACTIVITY STATE
-    // ==========================================
-
-    private boolean canShowDialog() {
-
+    private boolean canInteract() {
         return isAdded()
                 && getView() != null
                 && getActivity() != null
@@ -446,81 +369,66 @@ public class HomeFragment extends Fragment {
                 && !getActivity().isDestroyed();
     }
 
-    // ==========================================
-    // REMOVE CLICK LISTENERS
-    // ==========================================
+    @Override
+    public void onResume() {
+        super.onResume();
+        updatePersonalizedGreeting();
+    }
 
-    private void clearClickListeners() {
+    @Override
+    public void onHiddenChanged(boolean hidden) {
+        super.onHiddenChanged(hidden);
 
-        if (btnDashboardProfile != null) {
-            btnDashboardProfile.setOnClickListener(null);
-        }
-
-        if (btnRefreshLocation != null) {
-            btnRefreshLocation.setOnClickListener(null);
-        }
-
-        if (cardSmartNavigation != null) {
-            cardSmartNavigation.setOnClickListener(null);
-        }
-
-        if (cardCameraTranslator != null) {
-            cardCameraTranslator.setOnClickListener(null);
-        }
-
-        if (cardVoiceTranslator != null) {
-            cardVoiceTranslator.setOnClickListener(null);
-        }
-
-        if (cardQiblahFinder != null) {
-            cardQiblahFinder.setOnClickListener(null);
-        }
-
-        if (cardMyJourney != null) {
-            cardMyJourney.setOnClickListener(null);
+        if (!hidden) {
+            updatePersonalizedGreeting();
         }
     }
 
-    // ==========================================
-    // FRAGMENT VIEW LIFECYCLE CLEANUP
-    // ==========================================
+    private void clearClickListeners() {
+        View[] clickableViews = {
+                btnDashboardProfile,
+                btnRefreshLocation,
+                cardSmartNavigation,
+                cardCameraTranslator,
+                cardVoiceTranslator,
+                cardQiblahFinder,
+                cardCurrencyConverter,
+                cardMyJourney
+        };
+
+        for (View view : clickableViews) {
+            if (view != null) {
+                view.setOnClickListener(null);
+            }
+        }
+    }
 
     @Override
     public void onDestroyView() {
-
-        // Close any active dialog.
-
         if (activeDialog != null) {
-
             activeDialog.setOnDismissListener(null);
             activeDialog.dismiss();
             activeDialog = null;
         }
 
-        // Remove click listeners.
-
         clearClickListeners();
-
-        // Clear text component references.
 
         txtDashboardWelcome = null;
         txtCurrentLocation = null;
         txtLocationDescription = null;
 
-        // Clear button references.
-
         btnDashboardProfile = null;
         btnRefreshLocation = null;
-
-        // Clear feature card references.
 
         cardSmartNavigation = null;
         cardCameraTranslator = null;
         cardVoiceTranslator = null;
         cardQiblahFinder = null;
+        cardCurrencyConverter = null;
         cardMyJourney = null;
+
+        firebaseAuth = null;
 
         super.onDestroyView();
     }
 }
-

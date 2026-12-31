@@ -1,7 +1,24 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.TravelMate" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
-    </style>
+<?xml version="1.0" encoding="utf-8"?>
+
+<resources>
+
+    <!--
+        TravelMate - Night Theme Configuration
+        ICT602 Group Project
+        JAVON GROUP
+
+        TravelMate uses a consistent Premium Navy
+        and Gold dark theme regardless of the
+        Android system appearance setting.
+
+        The main application theme is defined in:
+        res/values/themes.xml
+
+        No separate night theme override is required.
+
+        Minimum SDK: API 24
+        Target SDK: API 35
+        Compile SDK: API 36
+    -->
+
 </resources>

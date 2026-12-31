@@ -1,24 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 
-<!--
-    TravelMate - About Fragment Layout
-    ICT602 Group Project
-    JAVON GROUP
-
-    STEP 2G.13
-    Premium About Interface
-
-    Responsibilities:
-    1. Display official application branding.
-    2. Display developer information.
-    3. Provide application user guide.
-    4. Explain four core mobile features.
-    5. Provide public GitHub repository access.
-    6. Display application copyright.
-
-    Existing resources retained and reused.
--->
-
 <androidx.core.widget.NestedScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -42,19 +23,14 @@
         android:paddingEnd="20dp"
         android:paddingBottom="24dp">
 
-        <!-- ================================== -->
-        <!-- PAGE HEADER                        -->
-        <!-- ================================== -->
-
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="TRAVELMATE / ABOUT"
+            android:text="@string/nav_about_breadcrumb"
             android:textColor="@color/dashboard_text_gold"
             android:textSize="11sp"
             android:fontFamily="sans-serif-medium"
-            android:letterSpacing="0.12"
-            tools:ignore="HardcodedText" />
+            android:letterSpacing="0.12" />
 
         <TextView
             android:id="@+id/txtAboutTitle"
@@ -65,11 +41,6 @@
             android:textColor="@color/dashboard_text_primary"
             android:textSize="28sp"
             android:fontFamily="sans-serif-medium" />
-
-
-        <!-- ================================== -->
-        <!-- APPLICATION BRANDING CARD          -->
-        <!-- ================================== -->
 
         <LinearLayout
             android:id="@+id/cardAboutBranding"
@@ -88,7 +59,8 @@
                 android:adjustViewBounds="true"
                 android:scaleType="fitCenter"
                 android:src="@drawable/travelmate_logo_transparent"
-                android:contentDescription="@string/desc_dashboard_logo" />
+                android:contentDescription="@string/desc_dashboard_logo"
+                android:maxHeight="156dp" />
 
             <TextView
                 android:id="@+id/txtAboutVersion"
@@ -113,10 +85,11 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
-                android:text="@string/about_description"
+                android:text="A multi-sensor mobile application for smart and Muslim-friendly travel assistance. Navigate, communicate, plan trips and explore with confidence."
                 android:textColor="@color/dashboard_text_secondary"
                 android:textSize="14sp"
-                android:lineSpacingExtra="5dp" />
+                android:lineSpacingExtra="5dp"
+                tools:ignore="HardcodedText" />
 
             <TextView
                 android:id="@+id/txtAboutGroup"
@@ -136,16 +109,12 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:gravity="center"
-                android:text="@string/about_course"
+                android:text="ICT602 | Universiti Teknologi MARA"
                 android:textColor="@color/dashboard_text_secondary"
-                android:textSize="12sp" />
+                android:textSize="12sp"
+                tools:ignore="HardcodedText" />
 
         </LinearLayout>
-
-
-        <!-- ================================== -->
-        <!-- DEVELOPER INFORMATION CARD         -->
-        <!-- ================================== -->
 
         <LinearLayout
             android:id="@+id/cardAboutDevelopers"
@@ -155,8 +124,6 @@
             android:background="@drawable/bg_dashboard_card"
             android:orientation="vertical"
             android:padding="16dp">
-
-            <!-- Expandable header -->
 
             <LinearLayout
                 android:id="@+id/rowAboutDevelopers"
@@ -206,8 +173,6 @@
 
             </LinearLayout>
 
-            <!-- Developer details -->
-
             <LinearLayout
                 android:id="@+id/aboutDevelopersContent"
                 android:layout_width="match_parent"
@@ -219,110 +184,266 @@
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:layout_marginTop="12dp"
-                    android:layout_marginBottom="16dp"
+                    android:layout_marginBottom="12dp"
                     android:background="@color/dashboard_divider"
                     android:importantForAccessibility="no" />
 
-                <!-- Developer 1 -->
-
                 <TextView
-                    android:id="@+id/txtDeveloper1Name"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Fairuz"
-                    android:textColor="@color/dashboard_text_primary"
+                    android:text="@string/about_team_members"
+                    android:textColor="@color/dashboard_text_gold"
                     android:textSize="15sp"
-                    android:fontFamily="sans-serif-medium"
-                    tools:ignore="HardcodedText" />
+                    android:fontFamily="sans-serif-medium" />
 
-                <TextView
-                    android:id="@+id/txtDeveloper1Details"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="5dp"
-                    android:text="Group Member"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_location_card"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:padding="12dp"
+                    android:minHeight="66dp">
+
+                    <FrameLayout
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:background="@drawable/bg_icon_journey"
+                        android:importantForAccessibility="noHideDescendants">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_profile"
+                            android:importantForAccessibility="no"
+                            app:tint="@color/dashboard_gold" />
+
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="12dp"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Muhammad Faiz bin Abd Razak"
+                            android:textColor="@color/dashboard_text_primary"
+                            android:textSize="15sp"
+                            android:fontFamily="sans-serif-medium"
+                            android:id="@+id/txtDeveloper1Name"
+                            tools:ignore="HardcodedText" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Application Developer"
+                            android:textColor="@color/dashboard_text_secondary"
+                            android:textSize="12sp"
+                            android:layout_marginTop="4dp"
+                            android:id="@+id/txtDeveloper1Details"
+                            tools:ignore="HardcodedText" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_location_card"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:padding="12dp"
+                    android:minHeight="66dp">
+
+                    <FrameLayout
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:background="@drawable/bg_icon_journey"
+                        android:importantForAccessibility="noHideDescendants">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_profile"
+                            android:importantForAccessibility="no"
+                            app:tint="@color/dashboard_gold" />
+
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="12dp"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Muhammad Nasrullah bin Ismail"
+                            android:textColor="@color/dashboard_text_primary"
+                            android:textSize="15sp"
+                            android:fontFamily="sans-serif-medium"
+                            android:id="@+id/txtDeveloper2Name"
+                            tools:ignore="HardcodedText" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Application Developer"
+                            android:textColor="@color/dashboard_text_secondary"
+                            android:textSize="12sp"
+                            android:layout_marginTop="4dp"
+                            android:id="@+id/txtDeveloper2Details"
+                            tools:ignore="HardcodedText" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_location_card"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:padding="12dp"
+                    android:minHeight="66dp">
+
+                    <FrameLayout
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:background="@drawable/bg_icon_journey"
+                        android:importantForAccessibility="noHideDescendants">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_profile"
+                            android:importantForAccessibility="no"
+                            app:tint="@color/dashboard_gold" />
+
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="12dp"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Muhammad Syakir bin Muhammad Farid"
+                            android:textColor="@color/dashboard_text_primary"
+                            android:textSize="15sp"
+                            android:fontFamily="sans-serif-medium"
+                            android:id="@+id/txtDeveloper3Name"
+                            tools:ignore="HardcodedText" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Application Developer"
+                            android:textColor="@color/dashboard_text_secondary"
+                            android:textSize="12sp"
+                            android:layout_marginTop="4dp"
+                            android:id="@+id/txtDeveloper3Details"
+                            tools:ignore="HardcodedText" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_location_card"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:padding="12dp"
+                    android:minHeight="66dp">
+
+                    <FrameLayout
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:background="@drawable/bg_icon_journey"
+                        android:importantForAccessibility="noHideDescendants">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_profile"
+                            android:importantForAccessibility="no"
+                            app:tint="@color/dashboard_gold" />
+
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="12dp"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Mohd Fairuz bin Sulaiman"
+                            android:textColor="@color/dashboard_text_primary"
+                            android:textSize="15sp"
+                            android:fontFamily="sans-serif-medium"
+                            android:id="@+id/txtDeveloper4Name"
+                            tools:ignore="HardcodedText" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Application Developer"
+                            android:textColor="@color/dashboard_text_secondary"
+                            android:textSize="12sp"
+                            android:layout_marginTop="4dp"
+                            android:id="@+id/txtDeveloper4Details"
+                            tools:ignore="HardcodedText" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="12dp"
+                    android:background="@color/dashboard_divider"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Bachelor of Information Technology (Hons.)"
                     android:textColor="@color/dashboard_text_secondary"
-                    android:textSize="12sp"
-                    tools:ignore="HardcodedText" />
-
-                <!-- Developer 2 -->
-
-                <TextView
-                    android:id="@+id/txtDeveloper2Name"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="18dp"
-                    android:text="Syakir"
-                    android:textColor="@color/dashboard_text_primary"
-                    android:textSize="15sp"
-                    android:fontFamily="sans-serif-medium"
-                    tools:ignore="HardcodedText" />
-
-                <TextView
-                    android:id="@+id/txtDeveloper2Details"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="5dp"
-                    android:text="Group Member"
-                    android:textColor="@color/dashboard_text_secondary"
-                    android:textSize="12sp"
-                    tools:ignore="HardcodedText" />
-
-                <!-- Developer 3 -->
-
-                <TextView
-                    android:id="@+id/txtDeveloper3Name"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="18dp"
-                    android:text="Faiz"
-                    android:textColor="@color/dashboard_text_primary"
-                    android:textSize="15sp"
-                    android:fontFamily="sans-serif-medium"
-                    tools:ignore="HardcodedText" />
-
-                <TextView
-                    android:id="@+id/txtDeveloper3Details"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="5dp"
-                    android:text="Group Member"
-                    android:textColor="@color/dashboard_text_secondary"
-                    android:textSize="12sp"
-                    tools:ignore="HardcodedText" />
-
-                <!-- Developer 4 -->
-
-                <TextView
-                    android:id="@+id/txtDeveloper4Name"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="18dp"
-                    android:text="Nasrullah"
-                    android:textColor="@color/dashboard_text_primary"
-                    android:textSize="15sp"
-                    android:fontFamily="sans-serif-medium"
-                    tools:ignore="HardcodedText" />
-
-                <TextView
-                    android:id="@+id/txtDeveloper4Details"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="5dp"
-                    android:layout_marginBottom="8dp"
-                    android:text="Group Member"
-                    android:textColor="@color/dashboard_text_secondary"
-                    android:textSize="12sp"
-                    tools:ignore="HardcodedText" />
+                    android:textSize="13sp"
+                    tools:ignore="HardcodedText"
+                    android:gravity="center" />
 
             </LinearLayout>
 
         </LinearLayout>
-
-
-        <!-- ================================== -->
-        <!-- USER GUIDE CARD                    -->
-        <!-- ================================== -->
 
         <LinearLayout
             android:id="@+id/cardAboutUserGuide"
@@ -400,20 +521,185 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="1. Home\nAccess your travel dashboard.\n\n2. Tools\nChoose one of four smart travel tools.\n\n3. Trips\nManage your travel itinerary when trip management becomes available.\n\n4. Profile\nManage your account when authentication becomes available.\n\n5. About\nView application information and access the project source code."
+                    android:text="Getting started"
+                    android:textColor="@color/dashboard_text_gold"
+                    android:textSize="15sp"
+                    android:fontFamily="sans-serif-medium"
+                    tools:ignore="HardcodedText" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Create an account or sign in with your email and password. Use the Home dashboard or Tools tab to open a travel tool."
                     android:textColor="@color/dashboard_text_secondary"
                     android:textSize="14sp"
-                    android:lineSpacingExtra="4dp"
+                    android:layout_marginTop="5dp"
+                    tools:ignore="HardcodedText"
+                    android:lineSpacingExtra="3dp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Smart Navigation"
+                    android:textColor="@color/dashboard_text_gold"
+                    android:textSize="15sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:layout_marginTop="16dp"
                     tools:ignore="HardcodedText" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Allow location access and enable location services. View your current position, choose a nearby service or search for a destination, then open navigation in a compatible maps app."
+                    android:textColor="@color/dashboard_text_secondary"
+                    android:textSize="14sp"
+                    android:layout_marginTop="5dp"
+                    tools:ignore="HardcodedText"
+                    android:lineSpacingExtra="3dp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Camera Translator"
+                    android:textColor="@color/dashboard_text_gold"
+                    android:textSize="15sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:layout_marginTop="16dp"
+                    tools:ignore="HardcodedText" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Choose source and target languages. Capture an image or select a photo, recognise the text, then translate. Copy, listen to or share the result."
+                    android:textColor="@color/dashboard_text_secondary"
+                    android:textSize="14sp"
+                    android:layout_marginTop="5dp"
+                    tools:ignore="HardcodedText"
+                    android:lineSpacingExtra="3dp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Voice Translator"
+                    android:textColor="@color/dashboard_text_gold"
+                    android:textSize="15sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:layout_marginTop="16dp"
+                    tools:ignore="HardcodedText" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Select the Traveller and Local languages. Tap the relevant microphone and speak, or type text and translate manually. Listen to translations and review the conversation history."
+                    android:textColor="@color/dashboard_text_secondary"
+                    android:textSize="14sp"
+                    android:layout_marginTop="5dp"
+                    tools:ignore="HardcodedText"
+                    android:lineSpacingExtra="3dp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Qiblah Finder"
+                    android:textColor="@color/dashboard_text_gold"
+                    android:textSize="15sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:layout_marginTop="16dp"
+                    tools:ignore="HardcodedText" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Allow precise location where available. Hold your phone flat, away from metal or magnetic objects, and rotate to align the compass with the Qiblah direction. Sensor and location accuracy may vary."
+                    android:textColor="@color/dashboard_text_secondary"
+                    android:textSize="14sp"
+                    android:layout_marginTop="5dp"
+                    tools:ignore="HardcodedText"
+                    android:lineSpacingExtra="3dp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Currency Converter"
+                    android:textColor="@color/dashboard_text_gold"
+                    android:textSize="15sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:layout_marginTop="16dp"
+                    tools:ignore="HardcodedText" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Select the source and target currencies, then enter the amount. Swap currencies, refresh rates, save conversions or favourites, and review history. Check the update time when using cached rates. Rates are indicative."
+                    android:textColor="@color/dashboard_text_secondary"
+                    android:textSize="14sp"
+                    android:layout_marginTop="5dp"
+                    tools:ignore="HardcodedText"
+                    android:lineSpacingExtra="3dp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="My Journey"
+                    android:textColor="@color/dashboard_text_gold"
+                    android:textSize="15sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:layout_marginTop="16dp"
+                    tools:ignore="HardcodedText" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Open Trips and add a destination, departure date, return date and optional notes. Edit or delete saved trips. Check the synchronization status before relying on changes across devices."
+                    android:textColor="@color/dashboard_text_secondary"
+                    android:textSize="14sp"
+                    android:layout_marginTop="5dp"
+                    tools:ignore="HardcodedText"
+                    android:lineSpacingExtra="3dp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Profile"
+                    android:textColor="@color/dashboard_text_gold"
+                    android:textSize="15sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:layout_marginTop="16dp"
+                    tools:ignore="HardcodedText" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Edit your display name, request a password reset, view your travel statistics or log out. Your trip records are linked to your signed-in account."
+                    android:textColor="@color/dashboard_text_secondary"
+                    android:textSize="14sp"
+                    android:layout_marginTop="5dp"
+                    tools:ignore="HardcodedText"
+                    android:lineSpacingExtra="3dp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Help and connectivity"
+                    android:textColor="@color/dashboard_text_gold"
+                    android:textSize="15sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:layout_marginTop="16dp"
+                    tools:ignore="HardcodedText" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Some features need device permissions, an available speech or maps service, or internet access. Translation models may need to download before first use. If a request fails, check connectivity and retry."
+                    android:textColor="@color/dashboard_text_secondary"
+                    android:textSize="14sp"
+                    android:layout_marginTop="5dp"
+                    tools:ignore="HardcodedText"
+                    android:lineSpacingExtra="3dp" />
 
             </LinearLayout>
 
         </LinearLayout>
-
-
-        <!-- ================================== -->
-        <!-- APPLICATION FEATURES CARD          -->
-        <!-- ================================== -->
 
         <LinearLayout
             android:id="@+id/cardAboutFeatures"
@@ -491,13 +777,12 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Planned core mobile features"
-                    android:textColor="@color/dashboard_text_muted"
+                    android:text="Four core mobile features"
+                    android:textColor="@color/dashboard_text_gold"
                     android:textSize="12sp"
                     android:layout_marginBottom="16dp"
-                    tools:ignore="HardcodedText" />
-
-                <!-- Feature 1: Smart Navigation -->
+                    tools:ignore="HardcodedText"
+                    android:fontFamily="sans-serif-medium" />
 
                 <TextView
                     android:layout_width="match_parent"
@@ -523,8 +808,6 @@
                     android:textColor="@color/dashboard_text_secondary"
                     android:textSize="13sp"
                     android:lineSpacingExtra="3dp" />
-
-                <!-- Feature 2: Camera Translator -->
 
                 <TextView
                     android:layout_width="match_parent"
@@ -552,8 +835,6 @@
                     android:textSize="13sp"
                     android:lineSpacingExtra="3dp" />
 
-                <!-- Feature 3: Voice Translator -->
-
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -579,8 +860,6 @@
                     android:textColor="@color/dashboard_text_secondary"
                     android:textSize="13sp"
                     android:lineSpacingExtra="3dp" />
-
-                <!-- Feature 4: Qiblah Finder -->
 
                 <TextView
                     android:layout_width="match_parent"
@@ -609,14 +888,240 @@
                     android:textSize="13sp"
                     android:lineSpacingExtra="3dp" />
 
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="16dp"
+                    android:background="@color/dashboard_divider"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Travel utilities"
+                    android:textColor="@color/dashboard_text_gold"
+                    android:textSize="16sp"
+                    android:fontFamily="sans-serif-medium"
+                    tools:ignore="HardcodedText" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Currency Converter"
+                    android:textColor="@color/dashboard_text_primary"
+                    android:textSize="15sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:layout_marginTop="14dp"
+                    tools:ignore="HardcodedText" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Exchange-rate API, automatic amount conversion, cached rates, favourites and conversion history."
+                    android:textColor="@color/dashboard_text_secondary"
+                    android:textSize="13sp"
+                    android:layout_marginTop="5dp"
+                    tools:ignore="HardcodedText" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="My Journey"
+                    android:textColor="@color/dashboard_text_primary"
+                    android:textSize="15sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:layout_marginTop="14dp"
+                    tools:ignore="HardcodedText" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Cloud Firestore trip management with add, edit and delete, trip status and real-time synchronization."
+                    android:textColor="@color/dashboard_text_secondary"
+                    android:textSize="13sp"
+                    android:layout_marginTop="5dp"
+                    tools:ignore="HardcodedText" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Account &amp; Profile"
+                    android:textColor="@color/dashboard_text_primary"
+                    android:textSize="15sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:layout_marginTop="14dp"
+                    tools:ignore="HardcodedText" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Firebase email/password authentication, profile editing, password reset and personal travel statistics."
+                    android:textColor="@color/dashboard_text_secondary"
+                    android:textSize="13sp"
+                    android:layout_marginTop="5dp"
+                    tools:ignore="HardcodedText" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="16dp"
+                    android:background="@color/dashboard_divider"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/about_technology"
+                    android:textColor="@color/dashboard_text_gold"
+                    android:textSize="16sp"
+                    android:fontFamily="sans-serif-medium" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Android development"
+                    android:textColor="@color/dashboard_text_primary"
+                    android:textSize="14sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:layout_marginTop="12dp"
+                    tools:ignore="HardcodedText" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Java, XML, Android SDK, Material Components and AndroidX."
+                    android:textColor="@color/dashboard_text_secondary"
+                    android:textSize="13sp"
+                    android:layout_marginTop="4dp"
+                    tools:ignore="HardcodedText" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Cloud services"
+                    android:textColor="@color/dashboard_text_primary"
+                    android:textSize="14sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:layout_marginTop="12dp"
+                    tools:ignore="HardcodedText" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Firebase Authentication and Cloud Firestore."
+                    android:textColor="@color/dashboard_text_secondary"
+                    android:textSize="13sp"
+                    android:layout_marginTop="4dp"
+                    tools:ignore="HardcodedText" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Location and sensors"
+                    android:textColor="@color/dashboard_text_primary"
+                    android:textSize="14sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:layout_marginTop="12dp"
+                    tools:ignore="HardcodedText" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Android location services, magnetometer and accelerometer; compatible map/navigation apps."
+                    android:textColor="@color/dashboard_text_secondary"
+                    android:textSize="13sp"
+                    android:layout_marginTop="4dp"
+                    tools:ignore="HardcodedText" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Language processing"
+                    android:textColor="@color/dashboard_text_primary"
+                    android:textSize="14sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:layout_marginTop="12dp"
+                    tools:ignore="HardcodedText" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Google ML Kit text recognition and translation, Android speech recognition and Text-to-Speech."
+                    android:textColor="@color/dashboard_text_secondary"
+                    android:textSize="13sp"
+                    android:layout_marginTop="4dp"
+                    tools:ignore="HardcodedText" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Exchange rates"
+                    android:textColor="@color/dashboard_text_primary"
+                    android:textSize="14sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:layout_marginTop="12dp"
+                    tools:ignore="HardcodedText" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="ExchangeRate-API provides currency-rate data. Cached values may be outdated."
+                    android:textColor="@color/dashboard_text_secondary"
+                    android:textSize="13sp"
+                    android:layout_marginTop="4dp"
+                    tools:ignore="HardcodedText" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="16dp"
+                    android:background="@color/dashboard_divider"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Acknowledgements"
+                    android:textColor="@color/dashboard_text_gold"
+                    android:textSize="16sp"
+                    android:fontFamily="sans-serif-medium"
+                    tools:ignore="HardcodedText" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Exchange rate data provided by ExchangeRate-API."
+                    android:textColor="@color/dashboard_text_secondary"
+                    android:textSize="13sp"
+                    android:layout_marginTop="8dp"
+                    tools:ignore="HardcodedText" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="https://www.exchangerate-api.com"
+                    android:textColor="@color/dashboard_text_gold"
+                    android:textSize="13sp"
+                    android:layout_marginTop="3dp"
+                    tools:ignore="HardcodedText"
+                    android:autoLink="web"
+                    android:textColorLink="@color/dashboard_gold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Built with AndroidX, Material Components, Firebase and Google ML Kit."
+                    android:textColor="@color/dashboard_text_secondary"
+                    android:textSize="13sp"
+                    android:layout_marginTop="10dp"
+                    tools:ignore="HardcodedText" />
+
             </LinearLayout>
 
         </LinearLayout>
-
-
-        <!-- ================================== -->
-        <!-- GITHUB REPOSITORY CARD             -->
-        <!-- ================================== -->
 
         <LinearLayout
             android:id="@+id/cardAboutGithub"
@@ -665,10 +1170,9 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
-                    android:text="View public project source code"
+                    android:text="@string/about_github_description"
                     android:textColor="@color/dashboard_text_secondary"
-                    android:textSize="12sp"
-                    tools:ignore="HardcodedText" />
+                    android:textSize="12sp" />
 
             </LinearLayout>
 
@@ -681,11 +1185,6 @@
                 android:importantForAccessibility="no" />
 
         </LinearLayout>
-
-
-        <!-- ================================== -->
-        <!-- COPYRIGHT AND FOOTER               -->
-        <!-- ================================== -->
 
         <TextView
             android:id="@+id/txtAboutCopyright"
