@@ -1,13 +1,15 @@
 package com.example.travelmatev2;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.View;
 import android.widget.TextView;
+import android.widget.Toast;
+import android.widget.LinearLayout;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.annotation.StringRes;
 import androidx.appcompat.app.AlertDialog;
 import androidx.core.content.ContextCompat;
 import androidx.core.view.ViewCompat;
@@ -15,76 +17,57 @@ import androidx.fragment.app.Fragment;
 
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.textfield.TextInputEditText;
+import com.google.android.material.textfield.TextInputLayout;
+
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.auth.UserProfileChangeRequest;
 
 /**
- * TravelMate - Profile Fragment
+ * TravelMate - Firebase User Profile
  * ICT602 Group Project
  * JAVON GROUP
- * <p>
- * STEP 2G.12
- * User Profile Interaction Controller
- * <p>
- * Responsibilities:
- * 1. Display the user profile interface.
- * 2. Manage guest and authenticated UI states.
- * 3. Handle account-related click events.
- * 4. Display Material information dialogs.
- * 5. Support accessibility compatibility.
- * 6. Manage Fragment lifecycle safely.
- * 7. Prepare for Firebase Authentication.
- * <p>
- * Actual authentication and database operations
- * will be implemented in future development phases.
+ *
+ * FT-02C.6
+ *
+ * Features:
+ * - Firebase user profile
+ * - Authentication status
+ * - Edit display name
+ * - Password reset
+ * - Secure logout navigation
  */
 public class ProfileFragment extends Fragment {
 
-    // ==========================================
-    // AUTHENTICATION UI STATE
-    // ==========================================
-
-    private boolean isAuthenticated = false;
-
-
-    // ==========================================
-    // VIEW REFERENCES
-    // ==========================================
+    private FirebaseAuth firebaseAuth;
 
     private TextView txtProfileName;
-
     private TextView txtProfileStatus;
-
     private TextView txtProfileEmail;
-
     private TextView txtProfileDescription;
 
     private View profileGuestActions;
-
     private View profileAuthenticatedActions;
 
     private MaterialButton btnProfileLogin;
-
     private MaterialButton btnProfileRegister;
-
     private MaterialButton btnProfileLogout;
 
     private View rowEditProfile;
-
     private View rowAccountSettings;
 
     private AlertDialog activeDialog;
 
-
-    // ==========================================
-    // FRAGMENT CONSTRUCTOR
-    // ==========================================
+    private boolean isUpdatingProfile = false;
 
     public ProfileFragment() {
+
         super(R.layout.fragment_profile);
     }
 
-
     // ==========================================
-    // FRAGMENT VIEW INITIALISATION
+    // FRAGMENT INITIALIZATION
     // ==========================================
 
     @Override
@@ -95,100 +78,83 @@ public class ProfileFragment extends Fragment {
 
         super.onViewCreated(view, savedInstanceState);
 
+        firebaseAuth = FirebaseAuth.getInstance();
+
         initialiseViews(view);
 
         configureAccessibility(view);
 
-        initialiseAuthenticationState();
-
         configureClickListeners();
+
+        refreshUserProfile();
     }
 
+    @Override
+    public void onResume() {
+
+        super.onResume();
+
+        if (firebaseAuth != null && getView() != null) {
+
+            refreshUserProfile();
+        }
+    }
 
     // ==========================================
-    // INITIALISE VIEW REFERENCES
+    // INITIALIZE VIEWS
     // ==========================================
 
-    private void initialiseViews(
-            @NonNull View rootView
-    ) {
+    private void initialiseViews(@NonNull View view) {
 
         txtProfileName =
-                rootView.findViewById(
-                        R.id.txtProfileName
-                );
+                view.findViewById(R.id.txtProfileName);
 
         txtProfileStatus =
-                rootView.findViewById(
-                        R.id.txtProfileStatus
-                );
+                view.findViewById(R.id.txtProfileStatus);
 
         txtProfileEmail =
-                rootView.findViewById(
-                        R.id.txtProfileEmail
-                );
+                view.findViewById(R.id.txtProfileEmail);
 
         txtProfileDescription =
-                rootView.findViewById(
-                        R.id.txtProfileDescription
-                );
+                view.findViewById(R.id.txtProfileDescription);
 
         profileGuestActions =
-                rootView.findViewById(
-                        R.id.profileGuestActions
-                );
+                view.findViewById(R.id.profileGuestActions);
 
         profileAuthenticatedActions =
-                rootView.findViewById(
-                        R.id.profileAuthenticatedActions
-                );
+                view.findViewById(R.id.profileAuthenticatedActions);
 
         btnProfileLogin =
-                rootView.findViewById(
-                        R.id.btnProfileLogin
-                );
+                view.findViewById(R.id.btnProfileLogin);
 
         btnProfileRegister =
-                rootView.findViewById(
-                        R.id.btnProfileRegister
-                );
+                view.findViewById(R.id.btnProfileRegister);
 
         btnProfileLogout =
-                rootView.findViewById(
-                        R.id.btnProfileLogout
-                );
+                view.findViewById(R.id.btnProfileLogout);
 
         rowEditProfile =
-                rootView.findViewById(
-                        R.id.rowEditProfile
-                );
+                view.findViewById(R.id.rowEditProfile);
 
         rowAccountSettings =
-                rootView.findViewById(
-                        R.id.rowAccountSettings
-                );
+                view.findViewById(R.id.rowAccountSettings);
     }
 
-
     // ==========================================
-    // ACCESSIBILITY CONFIGURATION
+    // ACCESSIBILITY
     // ==========================================
 
     private void configureAccessibility(
-            @NonNull View rootView
+            @NonNull View view
     ) {
 
         ViewCompat.setAccessibilityHeading(
-                rootView.findViewById(
-                        R.id.txtProfileTitle
-                ),
+                view.findViewById(R.id.txtProfileTitle),
                 true
         );
 
         ViewCompat.setAccessibilityHeading(
-                rootView.findViewById(
-                        R.id.txtAccountSettingsTitle
-                ),
+                view.findViewById(R.id.txtAccountSettingsTitle),
                 true
         );
 
@@ -207,68 +173,28 @@ public class ProfileFragment extends Fragment {
         );
     }
 
-
     // ==========================================
-    // INITIAL AUTHENTICATION STATE
-    // ==========================================
-
-    private void initialiseAuthenticationState() {
-
-        /*
-         * Firebase Authentication is not yet connected.
-         *
-         * The default state must remain Guest User.
-         *
-         * In a future phase, this method will obtain
-         * the verified current user from Firebase.
-         */
-
-        updateAuthenticationState(
-                false,
-                null,
-                null
-        );
-    }
-
-
-    // ==========================================
-    // UPDATE AUTHENTICATION UI STATE
+    // FIREBASE USER PROFILE
     // ==========================================
 
-    private void updateAuthenticationState(
-            boolean authenticated,
-            @Nullable String displayName,
-            @Nullable String email
-    ) {
+    private void refreshUserProfile() {
 
-        if (txtProfileName == null
-                || txtProfileStatus == null
-                || txtProfileEmail == null
-                || txtProfileDescription == null
-                || profileGuestActions == null
-                || profileAuthenticatedActions == null) {
+        if (!isViewAvailable()) {
             return;
         }
 
-        isAuthenticated = authenticated;
+        FirebaseUser currentUser =
+                firebaseAuth.getCurrentUser();
 
-        if (authenticated) {
+        if (currentUser == null) {
 
-            displayAuthenticatedProfile(
-                    displayName,
-                    email
-            );
+            displayGuestProfile();
 
         } else {
 
-            displayGuestProfile();
+            displayAuthenticatedProfile(currentUser);
         }
     }
-
-
-    // ==========================================
-    // DISPLAY GUEST PROFILE
-    // ==========================================
 
     private void displayGuestProfile() {
 
@@ -289,9 +215,7 @@ public class ProfileFragment extends Fragment {
 
         txtProfileEmail.setText("");
 
-        txtProfileEmail.setVisibility(
-                View.GONE
-        );
+        txtProfileEmail.setVisibility(View.GONE);
 
         txtProfileDescription.setText(
                 R.string.profile_guest_trips_description
@@ -310,36 +234,23 @@ public class ProfileFragment extends Fragment {
         );
     }
 
-
-    // ==========================================
-    // DISPLAY AUTHENTICATED PROFILE
-    // ==========================================
-
     private void displayAuthenticatedProfile(
-            @Nullable String displayName,
-            @Nullable String email
+            @NonNull FirebaseUser user
     ) {
 
-        // Use a default name if display name is unavailable.
+        String name = user.getDisplayName();
 
-        String safeDisplayName =
-                TextUtils.isEmpty(displayName)
-                        ? getString(
-                        R.string.profile_default_name
-                )
-                        : displayName.trim();
+        String email = user.getEmail();
 
-        if (TextUtils.isEmpty(safeDisplayName)) {
+        if (TextUtils.isEmpty(name)
+                || name.trim().isEmpty()) {
 
-            safeDisplayName =
-                    getString(
-                            R.string.profile_default_name
-                    );
+            name = getString(
+                    R.string.profile_default_name
+            );
         }
 
-        txtProfileName.setText(
-                safeDisplayName
-        );
+        txtProfileName.setText(name);
 
         txtProfileStatus.setText(
                 R.string.profile_status_signed_in
@@ -352,31 +263,18 @@ public class ProfileFragment extends Fragment {
                 )
         );
 
-
-        // Display email only when available.
-
-        if (TextUtils.isEmpty(email)
-                || email.trim().isEmpty()) {
+        if (TextUtils.isEmpty(email)) {
 
             txtProfileEmail.setText("");
 
-            txtProfileEmail.setVisibility(
-                    View.GONE
-            );
+            txtProfileEmail.setVisibility(View.GONE);
 
         } else {
 
-            txtProfileEmail.setText(
-                    email.trim()
-            );
+            txtProfileEmail.setText(email);
 
-            txtProfileEmail.setVisibility(
-                    View.VISIBLE
-            );
+            txtProfileEmail.setVisibility(View.VISIBLE);
         }
-
-
-        // Hide guest description and guest actions.
 
         txtProfileDescription.setVisibility(
                 View.GONE
@@ -386,193 +284,507 @@ public class ProfileFragment extends Fragment {
                 View.GONE
         );
 
-
-        // Display authenticated user actions.
-
         profileAuthenticatedActions.setVisibility(
                 View.VISIBLE
         );
     }
 
-
     // ==========================================
-    // CONFIGURE CLICK LISTENERS
+    // CLICK LISTENERS
     // ==========================================
 
     private void configureClickListeners() {
 
-        // LOGIN
-
         btnProfileLogin.setOnClickListener(
-                view -> showDevelopmentDialog(
-                        R.string.profile_login
-                )
+                view -> openAuthentication(false)
         );
-
-
-        // CREATE ACCOUNT
 
         btnProfileRegister.setOnClickListener(
-                view -> showDevelopmentDialog(
-                        R.string.profile_register
-                )
+                view -> openAuthentication(true)
         );
-
-
-        // EDIT PROFILE
-
-        rowEditProfile.setOnClickListener(
-                view -> handleProtectedAction(
-                        R.string.profile_edit
-                )
-        );
-
-
-        // ACCOUNT SETTINGS
-
-        rowAccountSettings.setOnClickListener(
-                view -> handleProtectedAction(
-                        R.string.profile_account_settings
-                )
-        );
-
-
-        // LOGOUT - FUTURE FIREBASE INTEGRATION
 
         btnProfileLogout.setOnClickListener(
-                view -> showDevelopmentDialog(
-                        R.string.profile_logout
+                view -> showLogoutConfirmation()
+        );
+
+        rowEditProfile.setOnClickListener(
+                view -> showEditProfileDialog()
+        );
+
+        rowAccountSettings.setOnClickListener(
+                view -> showAccountSettingsDialog()
+        );
+    }
+
+    // ==========================================
+    // EDIT PROFILE
+    // ==========================================
+
+    private void showEditProfileDialog() {
+
+        if (!isViewAvailable()
+                || isDialogShowing()
+                || isUpdatingProfile) {
+
+            return;
+        }
+
+        FirebaseUser user =
+                firebaseAuth.getCurrentUser();
+
+        if (user == null) {
+
+            openAuthentication(false);
+
+            return;
+        }
+
+        LinearLayout container =
+                new LinearLayout(requireContext());
+
+        container.setOrientation(
+                LinearLayout.VERTICAL
+        );
+
+        int padding = dpToPx(24);
+
+        container.setPadding(
+                padding,
+                dpToPx(12),
+                padding,
+                dpToPx(8)
+        );
+
+        TextInputLayout inputLayout =
+                new TextInputLayout(requireContext());
+
+        inputLayout.setHint("Full name");
+
+        inputLayout.setBoxBackgroundMode(
+                TextInputLayout.BOX_BACKGROUND_OUTLINE
+        );
+
+        TextInputEditText editName =
+                new TextInputEditText(inputLayout.getContext());
+
+        editName.setSingleLine(true);
+
+        editName.setInputType(
+                android.text.InputType.TYPE_CLASS_TEXT
+                        | android.text.InputType.TYPE_TEXT_FLAG_CAP_WORDS
+        );
+
+        editName.setText(user.getDisplayName());
+
+        inputLayout.addView(
+                editName,
+                new LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT,
+                        LinearLayout.LayoutParams.WRAP_CONTENT
                 )
         );
-    }
 
+        container.addView(inputLayout);
 
-    // ==========================================
-    // HANDLE PROTECTED ACCOUNT ACTIONS
-    // ==========================================
-
-    private void handleProtectedAction(
-            @StringRes int titleRes
-    ) {
-
-        if (!isAuthenticated) {
-
-            showInformationDialog(
-                    titleRes,
-                    "Please sign in to access this feature. "
-                            + "Authentication is currently "
-                            + "under development."
-            );
-
-            return;
-        }
-
-        // Actual account management will be added later.
-
-        showDevelopmentDialog(titleRes);
-    }
-
-
-    // ==========================================
-    // FEATURE DEVELOPMENT DIALOG
-    // ==========================================
-
-    private void showDevelopmentDialog(
-            @StringRes int titleRes
-    ) {
-
-        if (!isAdded() || getView() == null) {
-            return;
-        }
-
-        String developmentMessage =
-                getString(
-                        R.string.message_feature_development,
-                        getString(titleRes)
-                );
-
-        showInformationDialog(
-                titleRes,
-                developmentMessage
-        );
-    }
-
-
-    // ==========================================
-    // REUSABLE MATERIAL INFORMATION DIALOG
-    // ==========================================
-
-    private void showInformationDialog(
-            @StringRes int titleRes,
-            @NonNull String message
-    ) {
-
-        // Ensure Fragment is attached.
-
-        if (!isAdded() || getView() == null) {
-            return;
-        }
-
-
-        // Prevent duplicate dialogs.
-
-        if (activeDialog != null
-                && activeDialog.isShowing()) {
-            return;
-        }
-
-
-        // Create Material 3 dialog.
-
-        activeDialog =
+        AlertDialog dialog =
                 new MaterialAlertDialogBuilder(
                         requireContext()
                 )
-                        .setTitle(titleRes)
+                        .setTitle("Edit Profile")
                         .setIcon(R.drawable.ic_profile)
-                        .setMessage(message)
-                        .setPositiveButton(
-                                R.string.button_ok,
-                                (dialog, which) ->
-                                        dialog.dismiss()
-                        )
-                        .setCancelable(true)
+                        .setView(container)
+                        .setNegativeButton("Cancel", null)
+                        .setPositiveButton("Save", null)
                         .create();
 
+        displayDialog(dialog);
 
-        // Release dialog reference when dismissed.
+        dialog.getButton(
+                AlertDialog.BUTTON_POSITIVE
+        ).setOnClickListener(view -> {
 
-        activeDialog.setOnDismissListener(
-                dialog -> activeDialog = null
-        );
+            if (isUpdatingProfile) {
+                return;
+            }
 
+            String name =
+                    editName.getText() == null
+                            ? ""
+                            : editName.getText()
+                            .toString().trim();
 
-        // Display dialog.
+            if (name.isEmpty()) {
 
-        activeDialog.show();
+                inputLayout.setError(
+                        "Please enter your full name."
+                );
 
+                return;
+            }
 
-        // Apply TravelMate premium gold button colour.
+            if (name.length() > 100) {
 
-        activeDialog.getButton(
+                inputLayout.setError(
+                        "Name must not exceed 100 characters."
+                );
+
+                return;
+            }
+
+            inputLayout.setError(null);
+
+            updateDisplayName(
+                    user,
+                    name,
+                    dialog,
+                    editName
+            );
+        });
+    }
+
+    private void updateDisplayName(
+            FirebaseUser user,
+            String name,
+            AlertDialog dialog,
+            TextInputEditText editName
+    ) {
+
+        isUpdatingProfile = true;
+
+        dialog.setCancelable(false);
+
+        editName.setEnabled(false);
+
+        dialog.getButton(
+                AlertDialog.BUTTON_POSITIVE
+        ).setEnabled(false);
+
+        dialog.getButton(
+                AlertDialog.BUTTON_NEGATIVE
+        ).setEnabled(false);
+
+        dialog.getButton(
+                AlertDialog.BUTTON_POSITIVE
+        ).setText("Saving...");
+
+        UserProfileChangeRequest request =
+                new UserProfileChangeRequest.Builder()
+                        .setDisplayName(name)
+                        .build();
+
+        user.updateProfile(request)
+                .addOnCompleteListener(task -> {
+
+                    isUpdatingProfile = false;
+
+                    if (!isViewAvailable()) {
+                        return;
+                    }
+
+                    if (task.isSuccessful()) {
+
+                        dialog.dismiss();
+
+                        refreshUserProfile();
+
+                        showToast(
+                                "Profile updated successfully."
+                        );
+
+                    } else {
+
+                        if (dialog.isShowing()) {
+
+                            dialog.setCancelable(true);
+
+                            editName.setEnabled(true);
+
+                            dialog.getButton(
+                                    AlertDialog.BUTTON_POSITIVE
+                            ).setEnabled(true);
+
+                            dialog.getButton(
+                                    AlertDialog.BUTTON_NEGATIVE
+                            ).setEnabled(true);
+
+                            dialog.getButton(
+                                    AlertDialog.BUTTON_POSITIVE
+                            ).setText("Save");
+                        }
+
+                        showToast(
+                                "Unable to update profile. Please try again."
+                        );
+                    }
+                });
+    }
+
+    // ==========================================
+    // ACCOUNT SETTINGS
+    // ==========================================
+
+    private void showAccountSettingsDialog() {
+
+        if (!isViewAvailable()
+                || isDialogShowing()) {
+
+            return;
+        }
+
+        FirebaseUser user =
+                firebaseAuth.getCurrentUser();
+
+        if (user == null) {
+
+            openAuthentication(false);
+
+            return;
+        }
+
+        String email = user.getEmail();
+
+        AlertDialog dialog =
+                new MaterialAlertDialogBuilder(
+                        requireContext()
+                )
+                        .setTitle("Account Settings")
+                        .setIcon(R.drawable.ic_tools)
+                        .setMessage(
+                                "Email address:\n"
+                                        + (email == null
+                                        ? "Unavailable"
+                                        : email)
+                                        + "\n\n"
+                                        + "Account provider: Firebase Authentication"
+                                        + "\n\n"
+                                        + "Email verified: "
+                                        + (user.isEmailVerified()
+                                        ? "Yes"
+                                        : "No")
+                                        + "\n\n"
+                                        + "You can request a password reset link "
+                                        + "to change your password."
+                        )
+                        .setNegativeButton("Close", null)
+                        .setPositiveButton(
+                                "Reset Password",
+                                (d, which) ->
+                                        sendPasswordReset(email)
+                        )
+                        .create();
+
+        displayDialog(dialog);
+    }
+
+    private void sendPasswordReset(
+            @Nullable String email
+    ) {
+
+        if (!isViewAvailable()) {
+            return;
+        }
+
+        if (TextUtils.isEmpty(email)) {
+
+            showToast("Email address is unavailable.");
+
+            return;
+        }
+
+        rowAccountSettings.setEnabled(false);
+
+        showToast("Sending password reset email...");
+
+        firebaseAuth.sendPasswordResetEmail(email)
+                .addOnCompleteListener(task -> {
+
+                    if (!isViewAvailable()) {
+                        return;
+                    }
+
+                    rowAccountSettings.setEnabled(true);
+
+                    if (task.isSuccessful()) {
+
+                        showToast(
+                                "Password reset email sent. "
+                                        + "Check your inbox and spam folder."
+                        );
+
+                    } else {
+
+                        showToast(
+                                "Unable to send reset email. "
+                                        + "Please check your connection."
+                        );
+                    }
+                });
+    }
+
+    // ==========================================
+    // LOGOUT CONFIRMATION
+    // ==========================================
+
+    private void showLogoutConfirmation() {
+
+        if (!isViewAvailable()
+                || isDialogShowing()) {
+
+            return;
+        }
+
+        AlertDialog dialog =
+                new MaterialAlertDialogBuilder(
+                        requireContext()
+                )
+                        .setTitle("Log Out")
+                        .setIcon(R.drawable.ic_profile)
+                        .setMessage(
+                                "Are you sure you want to log out "
+                                        + "of your TravelMate account?"
+                        )
+                        .setNegativeButton("Cancel", null)
+                        .setPositiveButton(
+                                "Log Out",
+                                (d, which) -> logoutUser()
+                        )
+                        .create();
+
+        displayDialog(dialog);
+
+        dialog.getButton(
                 AlertDialog.BUTTON_POSITIVE
         ).setTextColor(
                 ContextCompat.getColor(
                         requireContext(),
-                        R.color.dashboard_gold
+                        R.color.dashboard_error
                 )
         );
     }
 
+    private void logoutUser() {
+
+        if (!isViewAvailable()) {
+            return;
+        }
+
+        firebaseAuth.signOut();
+
+        showToast("Logged out successfully.");
+
+        openAuthentication(false);
+    }
 
     // ==========================================
-    // FRAGMENT VIEW LIFECYCLE CLEANUP
+    // AUTHENTICATION NAVIGATION
+    // ==========================================
+
+    private void openAuthentication(
+            boolean registerMode
+    ) {
+
+        if (!isViewAvailable()) {
+            return;
+        }
+
+        Intent intent = new Intent(
+                requireContext(),
+                AuthActivity.class
+        );
+
+        intent.putExtra(
+                AuthActivity.EXTRA_REGISTER_MODE,
+                registerMode
+        );
+
+        intent.setFlags(
+                Intent.FLAG_ACTIVITY_NEW_TASK
+                        | Intent.FLAG_ACTIVITY_CLEAR_TASK
+        );
+
+        startActivity(intent);
+
+        requireActivity().finish();
+    }
+
+    // ==========================================
+    // DIALOG MANAGEMENT
+    // ==========================================
+
+    private void displayDialog(
+            @NonNull AlertDialog dialog
+    ) {
+
+        activeDialog = dialog;
+
+        dialog.setOnDismissListener(d -> {
+
+            if (activeDialog == dialog) {
+
+                activeDialog = null;
+            }
+        });
+
+        dialog.show();
+
+        if (dialog.getButton(
+                AlertDialog.BUTTON_POSITIVE
+        ) != null) {
+
+            dialog.getButton(
+                    AlertDialog.BUTTON_POSITIVE
+            ).setTextColor(
+                    ContextCompat.getColor(
+                            requireContext(),
+                            R.color.dashboard_gold
+                    )
+            );
+        }
+    }
+
+    private boolean isDialogShowing() {
+
+        return activeDialog != null
+                && activeDialog.isShowing();
+    }
+
+    // ==========================================
+    // UTILITY METHODS
+    // ==========================================
+
+    private boolean isViewAvailable() {
+
+        return isAdded()
+                && getView() != null
+                && txtProfileName != null;
+    }
+
+    private int dpToPx(int dp) {
+
+        return Math.round(
+                dp * getResources()
+                        .getDisplayMetrics().density
+        );
+    }
+
+    private void showToast(String message) {
+
+        if (isAdded()) {
+
+            Toast.makeText(
+                    requireContext(),
+                    message,
+                    Toast.LENGTH_LONG
+            ).show();
+        }
+    }
+
+    // ==========================================
+    // FRAGMENT CLEANUP
     // ==========================================
 
     @Override
     public void onDestroyView() {
-
-        // Safely dismiss active dialog.
 
         if (activeDialog != null) {
 
@@ -583,29 +795,19 @@ public class ProfileFragment extends Fragment {
             activeDialog = null;
         }
 
-
-        // Release view references.
-
         txtProfileName = null;
-
         txtProfileStatus = null;
-
         txtProfileEmail = null;
-
         txtProfileDescription = null;
 
         profileGuestActions = null;
-
         profileAuthenticatedActions = null;
 
         btnProfileLogin = null;
-
         btnProfileRegister = null;
-
         btnProfileLogout = null;
 
         rowEditProfile = null;
-
         rowAccountSettings = null;
 
         super.onDestroyView();

@@ -49,3 +49,6 @@ desktop.ini
 *.log
 *.tmp
 *.bak
+
+# Firebase project configuration
+/app/google-services.json

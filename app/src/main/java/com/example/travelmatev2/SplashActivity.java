@@ -8,7 +8,6 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.View;
-import android.view.animation.AccelerateDecelerateInterpolator;
 import android.view.animation.LinearInterpolator;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
@@ -21,74 +20,39 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+
 /**
- * TravelMate - Premium Splash Screen
+ * TravelMate Premium Splash Screen
  * ICT602 Group Project
  * JAVON GROUP
- * <p>
- * STEP 2H.4.1D.3B
- * AndroidX Edge-to-Edge and Activity Transition Refinement
- * <p>
- * Responsibilities:
- * 1. Display official TravelMate branding.
- * 2. Animate the premium splash screen.
- * 3. Display animated gold loading progress.
- * 4. Configure modern edge-to-edge display.
- * 5. Handle safe system window insets.
- * 6. Navigate safely to MainActivity.
- * 7. Maintain backward-compatible fade transitions.
- * 8. Clean up animations and callbacks.
- * <p>
- * Minimum SDK: API 24
- * Target SDK: API 35
- * Compile SDK: API 36
+ *
+ * FT-02C.5 - Firebase Session Management
  */
 public class SplashActivity extends AppCompatActivity {
 
-    // ==========================================
-    // SPLASH SCREEN CONFIGURATION
-    // ==========================================
-
     private static final long SPLASH_DURATION = 2500L;
 
-    private static final long LOGO_DURATION = 1000L;
+    private final Handler splashHandler =
+            new Handler(Looper.getMainLooper());
 
-
-    // ==========================================
-    // VIEW REFERENCES
-    // ==========================================
-
-    private View splashRoot;
+    private FirebaseAuth firebaseAuth;
 
     private ImageView imgSplashLogo;
 
     private View goldDivider;
 
     private TextView txtSplashTagline;
-
     private TextView txtSplashLoading;
-
     private TextView txtSplashProject;
-
     private TextView txtSplashVersion;
 
     private ProgressBar splashProgressBar;
 
-
-    // ==========================================
-    // ANIMATION AND NAVIGATION STATE
-    // ==========================================
-
     private ObjectAnimator progressAnimator;
 
-    private final Handler splashHandler =
-            new Handler(Looper.getMainLooper());
-
     private boolean hasNavigated = false;
-
-    private final Runnable navigationRunnable =
-            this::navigateToMainActivity;
-
 
     // ==========================================
     // ACTIVITY INITIALIZATION
@@ -103,115 +67,27 @@ public class SplashActivity extends AppCompatActivity {
 
         setContentView(R.layout.activity_splash);
 
-        initializeViews();
+        initialiseViews();
 
         applyWindowInsets();
 
-        prepareAnimation();
+        firebaseAuth = FirebaseAuth.getInstance();
 
-        startSplashAnimation();
+        startSplashAnimations();
 
-        startLoadingAnimation();
+        startProgressAnimation();
 
         splashHandler.postDelayed(
-                navigationRunnable,
+                this::navigateToNextActivity,
                 SPLASH_DURATION
         );
     }
 
-
     // ==========================================
-    // PREMIUM STATUS AND NAVIGATION BARS
-    // ==========================================
-
-    /**
-     * Configures modern edge-to-edge display.
-     * <p>
-     * Uses light system bar icons to complement
-     * the dark Premium Navy and Gold theme.
-     * <p>
-     * AndroidX manages platform compatibility.
-     */
-    private void configureSystemBars() {
-
-        EdgeToEdge.enable(
-                this,
-                SystemBarStyle.dark(Color.TRANSPARENT),
-                SystemBarStyle.dark(Color.TRANSPARENT)
-        );
-    }
-
-
-    // ==========================================
-    // SAFE SCREEN INSETS
+    // INITIALIZE VIEWS
     // ==========================================
 
-    /**
-     * Protects splash screen content from
-     * system bars and display cutouts.
-     * <p>
-     * Preserves the original XML layout padding.
-     */
-    private void applyWindowInsets() {
-
-        final int initialLeft =
-                splashRoot.getPaddingLeft();
-
-        final int initialTop =
-                splashRoot.getPaddingTop();
-
-        final int initialRight =
-                splashRoot.getPaddingRight();
-
-        final int initialBottom =
-                splashRoot.getPaddingBottom();
-
-
-        ViewCompat.setOnApplyWindowInsetsListener(
-                splashRoot,
-                (view, windowInsets) -> {
-
-                    Insets safeInsets =
-                            windowInsets.getInsets(
-
-                                    WindowInsetsCompat
-                                            .Type.systemBars()
-
-                                            | WindowInsetsCompat
-                                            .Type.displayCutout()
-                            );
-
-                    view.setPadding(
-
-                            initialLeft
-                                    + safeInsets.left,
-
-                            initialTop
-                                    + safeInsets.top,
-
-                            initialRight
-                                    + safeInsets.right,
-
-                            initialBottom
-                                    + safeInsets.bottom
-                    );
-
-                    return windowInsets;
-                }
-        );
-
-        ViewCompat.requestApplyInsets(splashRoot);
-    }
-
-
-    // ==========================================
-    // INITIALIZE XML COMPONENTS
-    // ==========================================
-
-    private void initializeViews() {
-
-        splashRoot =
-                findViewById(R.id.splashRoot);
+    private void initialiseViews() {
 
         imgSplashLogo =
                 findViewById(R.id.imgSplashLogo);
@@ -235,169 +111,134 @@ public class SplashActivity extends AppCompatActivity {
                 findViewById(R.id.splashProgressBar);
     }
 
+    // ==========================================
+    // SYSTEM BAR CONFIGURATION
+    // ==========================================
+
+    private void configureSystemBars() {
+
+        EdgeToEdge.enable(
+                this,
+                SystemBarStyle.dark(Color.TRANSPARENT),
+                SystemBarStyle.dark(Color.TRANSPARENT)
+        );
+    }
+
+    private void applyWindowInsets() {
+
+        View root = findViewById(R.id.splashRoot);
+
+        final int initialLeft = root.getPaddingLeft();
+        final int initialTop = root.getPaddingTop();
+        final int initialRight = root.getPaddingRight();
+        final int initialBottom = root.getPaddingBottom();
+
+        ViewCompat.setOnApplyWindowInsetsListener(
+                root,
+                (view, windowInsets) -> {
+
+                    Insets insets = windowInsets.getInsets(
+                            WindowInsetsCompat.Type.systemBars()
+                                    | WindowInsetsCompat.Type.displayCutout()
+                    );
+
+                    view.setPadding(
+                            initialLeft + insets.left,
+                            initialTop + insets.top,
+                            initialRight + insets.right,
+                            initialBottom + insets.bottom
+                    );
+
+                    return new WindowInsetsCompat.Builder(
+                            windowInsets
+                    ).setInsets(
+                            WindowInsetsCompat.Type.systemBars()
+                                    | WindowInsetsCompat.Type.displayCutout(),
+                            Insets.NONE
+                    ).build();
+                }
+        );
+
+        ViewCompat.requestApplyInsets(root);
+    }
 
     // ==========================================
-    // PREPARE INITIAL ANIMATION STATE
+    // PREMIUM SPLASH ANIMATIONS
     // ==========================================
 
-    private void prepareAnimation() {
-
-        // Official logo.
+    private void startSplashAnimations() {
 
         imgSplashLogo.setAlpha(0f);
+        imgSplashLogo.setScaleX(0.9f);
+        imgSplashLogo.setScaleY(0.9f);
 
-        imgSplashLogo.setScaleX(0.90f);
-
-        imgSplashLogo.setScaleY(0.90f);
-
-
-        // Decorative gold divider.
+        imgSplashLogo.animate()
+                .alpha(1f)
+                .scaleX(1f)
+                .scaleY(1f)
+                .setDuration(1000L)
+                .start();
 
         goldDivider.setAlpha(0f);
 
-
-        // Application tagline.
+        goldDivider.animate()
+                .alpha(0.7f)
+                .setStartDelay(300L)
+                .setDuration(600L)
+                .start();
 
         txtSplashTagline.setAlpha(0f);
-
         txtSplashTagline.setTranslationY(12f);
 
-
-        // Loading message.
+        txtSplashTagline.animate()
+                .alpha(1f)
+                .translationY(0f)
+                .setStartDelay(400L)
+                .setDuration(700L)
+                .start();
 
         txtSplashLoading.setAlpha(0f);
 
-
-        // Project branding and application version.
+        txtSplashLoading.animate()
+                .alpha(1f)
+                .setStartDelay(500L)
+                .setDuration(600L)
+                .start();
 
         txtSplashProject.setAlpha(0f);
 
+        txtSplashProject.animate()
+                .alpha(1f)
+                .setStartDelay(600L)
+                .setDuration(700L)
+                .start();
+
         txtSplashVersion.setAlpha(0f);
 
-
-        // Initial loading progress.
-
-        splashProgressBar.setProgress(0);
-    }
-
-
-    // ==========================================
-    // PREMIUM SPLASH ANIMATION
-    // ==========================================
-
-    private void startSplashAnimation() {
-
-        // Official logo fade and zoom.
-
-        imgSplashLogo.animate()
-
-                .alpha(1f)
-
-                .scaleX(1f)
-
-                .scaleY(1f)
-
-                .setDuration(LOGO_DURATION)
-
-                .setInterpolator(
-                        new AccelerateDecelerateInterpolator()
-                )
-
-                .start();
-
-
-        // Decorative gold divider.
-
-        goldDivider.animate()
-
-                .alpha(0.7f)
-
-                .setStartDelay(300L)
-
-                .setDuration(600L)
-
-                .start();
-
-
-        // TravelMate tagline.
-
-        txtSplashTagline.animate()
-
-                .alpha(1f)
-
-                .translationY(0f)
-
-                .setStartDelay(400L)
-
-                .setDuration(700L)
-
-                .setInterpolator(
-                        new AccelerateDecelerateInterpolator()
-                )
-
-                .start();
-
-
-        // Loading message.
-
-        txtSplashLoading.animate()
-
-                .alpha(1f)
-
-                .setStartDelay(500L)
-
-                .setDuration(600L)
-
-                .start();
-
-
-        // JAVON GROUP branding.
-
-        txtSplashProject.animate()
-
-                .alpha(1f)
-
-                .setStartDelay(600L)
-
-                .setDuration(700L)
-
-                .start();
-
-
-        // Application version.
-
         txtSplashVersion.animate()
-
                 .alpha(1f)
-
                 .setStartDelay(600L)
-
                 .setDuration(700L)
-
                 .start();
     }
 
-
     // ==========================================
-    // ANIMATED GOLD LOADING BAR
+    // GOLD PROGRESS BAR
     // ==========================================
 
-    private void startLoadingAnimation() {
+    private void startProgressAnimation() {
+
+        splashProgressBar.setMax(100);
+        splashProgressBar.setProgress(0);
 
         progressAnimator = ObjectAnimator.ofInt(
-
                 splashProgressBar,
-
                 "progress",
-
                 0,
-
                 100
         );
 
-        progressAnimator.setDuration(
-                SPLASH_DURATION
-        );
+        progressAnimator.setDuration(SPLASH_DURATION);
 
         progressAnimator.setInterpolator(
                 new LinearInterpolator()
@@ -406,19 +247,11 @@ public class SplashActivity extends AppCompatActivity {
         progressAnimator.start();
     }
 
-
     // ==========================================
-    // NAVIGATE TO MAIN ACTIVITY
+    // FIREBASE SESSION MANAGEMENT
     // ==========================================
 
-    /**
-     * Navigates to the Main Dashboard after
-     * the splash animation has completed.
-     * <p>
-     * Prevents duplicate navigation and
-     * transactions after activity destruction.
-     */
-    private void navigateToMainActivity() {
+    private void navigateToNextActivity() {
 
         if (hasNavigated
                 || isFinishing()
@@ -429,9 +262,6 @@ public class SplashActivity extends AppCompatActivity {
 
         hasNavigated = true;
 
-
-        // Complete the loading progress.
-
         if (progressAnimator != null) {
 
             progressAnimator.cancel();
@@ -439,83 +269,68 @@ public class SplashActivity extends AppCompatActivity {
 
         splashProgressBar.setProgress(100);
 
+        FirebaseUser currentUser =
+                firebaseAuth.getCurrentUser();
 
-        // Prepare MainActivity navigation.
+        Intent intent;
 
-        Intent intent = new Intent(
+        if (currentUser != null) {
 
-                SplashActivity.this,
+            // Existing Firebase session:
+            // Open TravelMate Main Dashboard.
 
-                MainActivity.class
+            intent = new Intent(
+                    SplashActivity.this,
+                    MainActivity.class
+            );
+
+        } else {
+
+            // No Firebase session:
+            // Open Login / Register screen.
+
+            intent = new Intent(
+                    SplashActivity.this,
+                    AuthActivity.class
+            );
+        }
+
+        intent.setFlags(
+                Intent.FLAG_ACTIVITY_NEW_TASK
+                        | Intent.FLAG_ACTIVITY_CLEAR_TASK
         );
 
-
-        /*
-         * Android 14 and above:
-         * Configure the closing activity transition
-         * before finishing SplashActivity.
-         */
-
-        if (Build.VERSION.SDK_INT
-                >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+        if (Build.VERSION.SDK_INT >= 34) {
 
             overrideActivityTransition(
-
                     OVERRIDE_TRANSITION_CLOSE,
-
                     android.R.anim.fade_in,
-
                     android.R.anim.fade_out
             );
         }
 
-
-        // Open the Main Dashboard.
-
         startActivity(intent);
-
-
-        // Remove SplashActivity from the back stack.
 
         finish();
 
-
-        /*
-         * Android 7 through Android 13:
-         * Retain the compatible legacy fade transition.
-         */
-
-        if (Build.VERSION.SDK_INT
-                < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+        if (Build.VERSION.SDK_INT < 34) {
 
             applyLegacyFadeTransition();
         }
     }
 
-
     // ==========================================
-    // LEGACY ACTIVITY TRANSITION COMPATIBILITY
+    // LEGACY ANDROID TRANSITION
     // ==========================================
 
-    /**
-     * Maintains fade transitions on API 24-33.
-     * <p>
-     * This deprecated method is intentionally
-     * retained only for older Android versions.
-     * <p>
-     * Suppression is limited to this method.
-     */
     @SuppressWarnings("deprecation")
     private void applyLegacyFadeTransition() {
 
         overridePendingTransition(
-
                 android.R.anim.fade_in,
-
                 android.R.anim.fade_out
         );
     }
-
 
     // ==========================================
     // ACTIVITY CLEANUP
@@ -524,12 +339,7 @@ public class SplashActivity extends AppCompatActivity {
     @Override
     protected void onDestroy() {
 
-        // Remove pending navigation callbacks.
-
         splashHandler.removeCallbacksAndMessages(null);
-
-
-        // Cancel loading progress animation.
 
         if (progressAnimator != null) {
 
@@ -538,54 +348,21 @@ public class SplashActivity extends AppCompatActivity {
             progressAnimator = null;
         }
 
-
-        // Cancel logo animation.
-
-        if (imgSplashLogo != null) {
-
-            imgSplashLogo.animate().cancel();
-        }
-
-
-        // Cancel gold divider animation.
-
-        if (goldDivider != null) {
-
-            goldDivider.animate().cancel();
-        }
-
-
-        // Cancel tagline animation.
-
-        if (txtSplashTagline != null) {
-
-            txtSplashTagline.animate().cancel();
-        }
-
-
-        // Cancel loading text animation.
-
-        if (txtSplashLoading != null) {
-
-            txtSplashLoading.animate().cancel();
-        }
-
-
-        // Cancel project branding animation.
-
-        if (txtSplashProject != null) {
-
-            txtSplashProject.animate().cancel();
-        }
-
-
-        // Cancel application version animation.
-
-        if (txtSplashVersion != null) {
-
-            txtSplashVersion.animate().cancel();
-        }
+        cancelViewAnimation(imgSplashLogo);
+        cancelViewAnimation(goldDivider);
+        cancelViewAnimation(txtSplashTagline);
+        cancelViewAnimation(txtSplashLoading);
+        cancelViewAnimation(txtSplashProject);
+        cancelViewAnimation(txtSplashVersion);
 
         super.onDestroy();
+    }
+
+    private void cancelViewAnimation(View view) {
+
+        if (view != null) {
+
+            view.animate().cancel();
+        }
     }
 }
