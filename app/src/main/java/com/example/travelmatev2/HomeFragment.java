@@ -175,9 +175,14 @@ public class HomeFragment extends Fragment {
     }
 
     private void openSmartNavigation() {
-        showFeatureDialog(
-                R.string.feature_navigation_title,
-                R.string.feature_navigation_detail);
+        if (!canShowDialog()) {
+            return;
+        }
+
+        Intent intent = new Intent(
+                requireContext(), SmartNavigationActivity.class);
+
+        startActivity(intent);
     }
 
     private void openCameraTranslator() {

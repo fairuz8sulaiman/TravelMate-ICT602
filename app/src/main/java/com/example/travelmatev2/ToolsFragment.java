@@ -56,13 +56,11 @@ public class ToolsFragment extends Fragment {
     }
 
     private void initialiseFeatureCards(@NonNull View rootView) {
-        configureFeatureCard(
-                rootView,
-                R.id.cardToolsNavigation,
-                R.string.feature_navigation_title,
-                R.string.feature_navigation_detail,
-                R.string.feature_navigation_hardware,
-                R.drawable.ic_navigation);
+        View navigationCard =
+                rootView.findViewById(R.id.cardToolsNavigation);
+
+        navigationCard.setOnClickListener(
+                view -> openSmartNavigation());
 
         configureFeatureCard(
                 rootView,
@@ -80,11 +78,22 @@ public class ToolsFragment extends Fragment {
                 R.string.feature_voice_hardware,
                 R.drawable.ic_voice);
 
-        View qiblahCard = rootView.findViewById(R.id.cardToolsQiblah);
-        qiblahCard.setOnClickListener(view -> openQiblahFinder());
+        View qiblahCard =
+                rootView.findViewById(R.id.cardToolsQiblah);
+
+        qiblahCard.setOnClickListener(
+                view -> openQiblahFinder());
+    }
+
+    private void openSmartNavigation() {
+        openFeatureActivity(SmartNavigationActivity.class);
     }
 
     private void openQiblahFinder() {
+        openFeatureActivity(QiblahFinderActivity.class);
+    }
+
+    private void openFeatureActivity(@NonNull Class<?> activityClass) {
         if (!isAdded() || getView() == null
                 || getActivity() == null
                 || getActivity().isFinishing()
@@ -93,7 +102,7 @@ public class ToolsFragment extends Fragment {
         }
 
         Intent intent = new Intent(
-                requireContext(), QiblahFinderActivity.class);
+                requireContext(), activityClass);
 
         startActivity(intent);
     }
@@ -122,7 +131,10 @@ public class ToolsFragment extends Fragment {
             @StringRes int hardwareRes,
             @DrawableRes int iconRes) {
 
-        if (!isAdded() || getView() == null) {
+        if (!isAdded() || getView() == null
+                || getActivity() == null
+                || getActivity().isFinishing()
+                || getActivity().isDestroyed()) {
             return;
         }
 
