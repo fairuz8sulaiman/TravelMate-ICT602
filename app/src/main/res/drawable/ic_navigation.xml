@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+    TravelMate - Smart Navigation Vector Icon
+    ICT602 Group Project
+    JAVON GROUP
+
+    STEP 2F.6.1
+    Premium GPS Location Pin Icon
+-->
+
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Outer Location Pin -->
+
+    <path
+        android:fillColor="@color/transparent"
+        android:strokeColor="@color/feature_navigation_accent"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M20,10
+            C20,16 12,22 12,22
+            S4,16 4,10
+            A8,8 0,1 1,20 10
+            Z" />
+
+    <!-- Inner Location Circle -->
+
+    <path
+        android:fillColor="@color/transparent"
+        android:strokeColor="@color/feature_navigation_accent"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M12,7
+            A3,3 0,1 1,12 13
+            A3,3 0,1 1,12 7
+            Z" />
+
+</vector>

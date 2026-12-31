@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+    TravelMate - Location Refresh Vector Icon
+    ICT602 Group Project
+    JAVON GROUP
+
+    STEP 2F.6.8
+    Premium GPS Crosshair Outline Icon
+
+    Used for:
+    - Dashboard Current Location Card
+    - Refresh Current Location Button
+-->
+
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Outer GPS Target Circle -->
+
+    <path
+        android:fillColor="@color/transparent"
+        android:strokeColor="@color/dashboard_location_icon"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M12,4
+            A8,8 0,1 1,12 20
+            A8,8 0,1 1,12 4
+            Z" />
+
+    <!-- Inner GPS Position Circle -->
+
+    <path
+        android:fillColor="@color/transparent"
+        android:strokeColor="@color/dashboard_location_icon"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M12,9
+            A3,3 0,1 1,12 15
+            A3,3 0,1 1,12 9
+            Z" />
+
+    <!-- GPS Crosshair Direction Lines -->
+
+    <path
+        android:fillColor="@color/transparent"
+        android:strokeColor="@color/dashboard_location_icon"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M12,2
+            V4
+            M12,20
+            V22
+            M2,12
+            H4
+            M20,12
+            H22" />
+
+</vector>

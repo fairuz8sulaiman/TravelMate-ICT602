@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+    TravelMate - Journey Icon Background
+    ICT602 Group Project
+    JAVON GROUP
+
+    STEP 2F.5.7
+    My Journey Premium Icon Container
+-->
+
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <!-- Premium Gold Background -->
+
+    <solid
+        android:color="@color/journey_icon_background" />
+
+    <!-- Rounded Icon Container -->
+
+    <corners
+        android:radius="12dp" />
+
+</shape>

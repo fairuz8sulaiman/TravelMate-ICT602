@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+    TravelMate - Premium Dashboard Background
+    ICT602 Group Project
+    JAVON GROUP
+
+    STEP 2F.4
+    Premium Midnight Navy Gradient
+-->
+
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <!-- Premium vertical gradient -->
+
+    <gradient
+        android:type="linear"
+        android:angle="270"
+        android:startColor="@color/dashboard_background_start"
+        android:centerColor="@color/dashboard_background_center"
+        android:endColor="@color/dashboard_background_end"
+        android:centerY="0.5" />
+
+</shape>

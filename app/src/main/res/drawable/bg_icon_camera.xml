@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+    TravelMate - Camera Icon Background
+    ICT602 Group Project
+    JAVON GROUP
+
+    STEP 2F.5.4
+    Camera Translator Premium Icon Container
+-->
+
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <!-- Premium Lavender Background -->
+
+    <solid
+        android:color="@color/feature_camera_background" />
+
+    <!-- Rounded Icon Container -->
+
+    <corners
+        android:radius="12dp" />
+
+</shape>

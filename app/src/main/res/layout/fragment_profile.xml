@@ -1,0 +1,453 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+    TravelMate - Profile Fragment Layout
+    ICT602 Group Project
+    JAVON GROUP
+
+    STEP 2G.11
+    Premium User Profile Interface
+
+    Prepared for future Firebase Authentication.
+    All existing resources retained and reused.
+-->
+
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/profileScrollView"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_dashboard_premium"
+    android:fillViewport="true"
+    android:clipToPadding="false"
+    android:scrollbars="none"
+    tools:context=".ProfileFragment">
+
+    <LinearLayout
+        android:id="@+id/profileContent"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingTop="24dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="24dp">
+
+
+        <!-- ================================== -->
+        <!-- PAGE HEADER                        -->
+        <!-- ================================== -->
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="TRAVELMATE / PROFILE"
+            android:textColor="@color/dashboard_text_gold"
+            android:textSize="11sp"
+            android:fontFamily="sans-serif-medium"
+            android:letterSpacing="0.12"
+            tools:ignore="HardcodedText" />
+
+        <TextView
+            android:id="@+id/txtProfileTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/profile_title"
+            android:textColor="@color/dashboard_text_primary"
+            android:textSize="28sp"
+            android:fontFamily="sans-serif-medium" />
+
+        <TextView
+            android:id="@+id/txtProfileSubtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Manage your account and travel experience."
+            android:textColor="@color/dashboard_text_secondary"
+            android:textSize="14sp"
+            android:lineSpacingExtra="3dp"
+            tools:ignore="HardcodedText" />
+
+
+        <!-- ================================== -->
+        <!-- USER PROFILE CARD                  -->
+        <!-- ================================== -->
+
+        <LinearLayout
+            android:id="@+id/cardUserProfile"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/bg_dashboard_card"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+
+            <!-- Profile avatar -->
+
+            <FrameLayout
+                android:id="@+id/profileAvatarContainer"
+                android:layout_width="88dp"
+                android:layout_height="88dp"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/bg_icon_profile">
+
+                <ImageView
+                    android:id="@+id/imgProfileAvatar"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_profile"
+                    android:importantForAccessibility="no" />
+
+            </FrameLayout>
+
+
+            <!-- User name -->
+
+            <TextView
+                android:id="@+id/txtProfileName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:gravity="center"
+                android:text="@string/profile_guest"
+                android:textColor="@color/dashboard_text_primary"
+                android:textSize="23sp"
+                android:fontFamily="sans-serif-medium" />
+
+
+            <!-- Authentication status -->
+
+            <TextView
+                android:id="@+id/txtProfileStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="center"
+                android:text="Not signed in"
+                android:textColor="@color/dashboard_text_gold"
+                android:textSize="13sp"
+                tools:ignore="HardcodedText" />
+
+
+            <!-- Future user email -->
+
+            <TextView
+                android:id="@+id/txtProfileEmail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="center"
+                android:textColor="@color/dashboard_text_secondary"
+                android:textSize="13sp"
+                android:visibility="gone" />
+
+
+            <!-- Guest user description -->
+
+            <TextView
+                android:id="@+id/txtProfileDescription"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:gravity="center"
+                android:text="Sign in to save your trips and personalise your travel experience."
+                android:textColor="@color/dashboard_text_secondary"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp"
+                tools:ignore="HardcodedText" />
+
+
+            <!-- ================================== -->
+            <!-- GUEST AUTHENTICATION ACTIONS       -->
+            <!-- ================================== -->
+
+            <LinearLayout
+                android:id="@+id/profileGuestActions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:orientation="vertical">
+
+
+                <!-- Login button -->
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnProfileLogin"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="52dp"
+                    android:text="@string/profile_login"
+                    android:textColor="@color/dashboard_button_primary_text"
+                    android:textSize="14sp"
+                    android:textAllCaps="false"
+                    android:fontFamily="sans-serif-medium"
+                    app:backgroundTint="@color/dashboard_button_primary"
+                    app:cornerRadius="14dp"
+                    app:rippleColor="@color/dashboard_overlay" />
+
+
+                <!-- Create account button -->
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnProfileRegister"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:minHeight="52dp"
+                    android:text="@string/profile_register"
+                    android:textColor="@color/dashboard_text_gold"
+                    android:textSize="14sp"
+                    android:textAllCaps="false"
+                    android:fontFamily="sans-serif-medium"
+                    app:backgroundTint="@color/transparent"
+                    app:cornerRadius="14dp"
+                    app:strokeColor="@color/dashboard_gold"
+                    app:strokeWidth="1dp"
+                    app:rippleColor="@color/dashboard_ripple" />
+
+            </LinearLayout>
+
+
+            <!-- ================================== -->
+            <!-- AUTHENTICATED USER ACTIONS         -->
+            <!-- Hidden until Firebase integration  -->
+            <!-- ================================== -->
+
+            <LinearLayout
+                android:id="@+id/profileAuthenticatedActions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnProfileLogout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="52dp"
+                    android:text="@string/profile_logout"
+                    android:textColor="@color/dashboard_error"
+                    android:textSize="14sp"
+                    android:textAllCaps="false"
+                    app:backgroundTint="@color/transparent"
+                    app:cornerRadius="14dp"
+                    app:strokeColor="@color/dashboard_error"
+                    app:strokeWidth="1dp"
+                    app:rippleColor="@color/dashboard_ripple" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+
+        <!-- ================================== -->
+        <!-- ACCOUNT SETTINGS SECTION           -->
+        <!-- ================================== -->
+
+        <TextView
+            android:id="@+id/txtAccountSettingsTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:text="@string/profile_account_settings"
+            android:textColor="@color/dashboard_text_primary"
+            android:textSize="18sp"
+            android:fontFamily="sans-serif-medium" />
+
+
+        <LinearLayout
+            android:id="@+id/cardAccountSettings"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_dashboard_card"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+
+            <!-- Edit profile option -->
+
+            <LinearLayout
+                android:id="@+id/rowEditProfile"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="64dp"
+                android:background="?attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="8dp">
+
+                <FrameLayout
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:background="@drawable/bg_icon_journey">
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_profile"
+                        android:importantForAccessibility="no" />
+
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="12dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/profile_edit"
+                        android:textColor="@color/dashboard_text_primary"
+                        android:textSize="15sp"
+                        android:fontFamily="sans-serif-medium" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:text="Manage your personal information"
+                        android:textColor="@color/dashboard_text_secondary"
+                        android:textSize="12sp"
+                        tools:ignore="HardcodedText" />
+
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_marginStart="8dp"
+                    android:src="@drawable/ic_chevron_right"
+                    android:importantForAccessibility="no" />
+
+            </LinearLayout>
+
+
+            <!-- Settings divider -->
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="8dp"
+                android:background="@color/dashboard_divider"
+                android:importantForAccessibility="no" />
+
+
+            <!-- Account settings option -->
+
+            <LinearLayout
+                android:id="@+id/rowAccountSettings"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="64dp"
+                android:background="?attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="8dp">
+
+                <FrameLayout
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:background="@drawable/bg_icon_journey">
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_tools"
+                        app:tint="@color/dashboard_gold"
+                        android:importantForAccessibility="no" />
+
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="12dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/profile_account_settings"
+                        android:textColor="@color/dashboard_text_primary"
+                        android:textSize="15sp"
+                        android:fontFamily="sans-serif-medium" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:text="Manage your account preferences"
+                        android:textColor="@color/dashboard_text_secondary"
+                        android:textSize="12sp"
+                        tools:ignore="HardcodedText" />
+
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_marginStart="8dp"
+                    android:src="@drawable/ic_chevron_right"
+                    android:importantForAccessibility="no" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+
+        <!-- ================================== -->
+        <!-- PAGE FOOTER                        -->
+        <!-- ================================== -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:gravity="center"
+            android:text="@string/app_name"
+            android:textColor="@color/dashboard_text_gold"
+            android:textSize="15sp"
+            android:fontFamily="sans-serif-medium" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center"
+            android:text="@string/app_version"
+            android:textColor="@color/dashboard_text_muted"
+            android:textSize="12sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="8dp"
+            android:gravity="center"
+            android:text="@string/dashboard_footer"
+            android:textColor="@color/dashboard_text_muted"
+            android:textSize="12sp"
+            android:fontFamily="sans-serif-light" />
+
+    </LinearLayout>
+
+</androidx.core.widget.NestedScrollView>

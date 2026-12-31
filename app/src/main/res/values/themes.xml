@@ -1,9 +1,50 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.TravelMate" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- TravelMate Base Application Theme -->
+    <style name="Base.Theme.TravelMate"
+        parent="Theme.Material3.Dark.NoActionBar">
+
+        <!-- Primary Brand Colours -->
+        <item name="colorPrimary">@color/premium_gold</item>
+        <item name="colorOnPrimary">@color/midnight_navy</item>
+        <item name="colorPrimaryContainer">@color/deep_navy</item>
+        <item name="colorOnPrimaryContainer">@color/light_gold</item>
+
+        <!-- Secondary Colours -->
+        <item name="colorSecondary">@color/light_gold</item>
+        <item name="colorOnSecondary">@color/midnight_navy</item>
+
+        <!-- Surface Colours -->
+        <item name="colorSurface">@color/deep_navy</item>
+        <item name="colorOnSurface">@color/white</item>
+        <item name="colorSurfaceVariant">@color/navy_light</item>
+        <item name="colorOnSurfaceVariant">@color/text_muted</item>
+
+        <!-- Application Background -->
+        <item name="android:colorBackground">@color/midnight_navy</item>
+        <item name="android:windowBackground">@color/midnight_navy</item>
+
+        <!-- Text Colours -->
+        <item name="android:textColorPrimary">@color/text_white</item>
+        <item name="android:textColorSecondary">@color/text_muted</item>
+
+        <!-- Error Colour -->
+        <item name="colorError">@color/error</item>
+
+        <!-- System Bars -->
+        <item name="android:statusBarColor">@color/midnight_navy</item>
+        <item name="android:navigationBarColor">@color/midnight_navy</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+
+        <!-- Font -->
+        <item name="android:fontFamily">sans</item>
+
     </style>
 
-    <style name="Theme.TravelMate" parent="Base.Theme.TravelMate" />
+    <!-- Main Application Theme -->
+    <style name="Theme.TravelMate"
+        parent="Base.Theme.TravelMate" />
+
 </resources>
