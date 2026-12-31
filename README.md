@@ -19,7 +19,8 @@ TravelMate is an Android application developed by JAVON GROUP for the ICT602 gro
 | Platform | Android |
 | UI theme | Midnight Navy & Muted Gold |
 | Repository | [TravelMate-ICT602](https://github.com/fairuz8sulaiman/TravelMate-ICT602) |
-| Current integration branch | [`dev-fairuz`](https://github.com/fairuz8sulaiman/TravelMate-ICT602/tree/dev-fairuz) |
+| Official release branch | [`main`](https://github.com/fairuz8sulaiman/TravelMate-ICT602/tree/main) |
+| Development branch | [`dev-fairuz`](https://github.com/fairuz8sulaiman/TravelMate-ICT602/tree/dev-fairuz) |
 
 ## Features
 
@@ -87,11 +88,11 @@ git clone https://github.com/fairuz8sulaiman/TravelMate-ICT602.git
 Set-Location TravelMate-ICT602
 
 git fetch origin
-git switch dev-fairuz
-git pull --ff-only origin dev-fairuz
+git switch main
+git pull --ff-only origin main
 ```
 
-Use the branch specified by the team for the latest integration build. The `dev-fairuz` branch is the development reference until the team approves and merges a final submission branch into `main`.
+The main branch contains the official TravelMate v1.0 submission. The dev-fairuz branch is retained as the development reference.
 
 Open the repository's root folder in Android Studio (the folder containing `settings.gradle` and `gradlew.bat`).
 
@@ -325,8 +326,8 @@ Create an individual branch from the current integration branch (replace `member
 
 ```powershell
 git fetch origin
-git switch dev-fairuz
-git pull --ff-only origin dev-fairuz
+git switch main
+git pull --ff-only origin main
 git switch -c dev-member-name
 ```
 
@@ -382,7 +383,7 @@ Before submission, verify the current build on a device or emulator:
 
 ## Developers
 
-**JAVON GROUP**  
+**JAVON GROUP**
 Universiti Teknologi MARA (UiTM) — ICT602
 
 | Developer | Role |
