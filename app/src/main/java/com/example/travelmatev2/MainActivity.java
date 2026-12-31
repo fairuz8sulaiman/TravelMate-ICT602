@@ -1,6 +1,7 @@
-
 package com.example.travelmatev2;
 
+import android.content.Intent;
+import android.util.Log;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
@@ -21,6 +22,8 @@ import androidx.fragment.app.FragmentTransaction;
 import androidx.lifecycle.Lifecycle;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 
 /**
  * TravelMate - Main Activity
@@ -84,6 +87,13 @@ public class MainActivity extends AppCompatActivity {
 
     private int selectedTabId = R.id.nav_home;
 
+    // FT-03D - Firebase session and Firestore synchronization
+    private static final String LOG_TAG = "TravelMateFirestore";
+    private boolean redirectingToAuth = false;
+    private boolean profileSyncInProgress = false;
+    private String syncedUserId;
+    private String dashboardUserId;
+
 
     // ==========================================
     // ACTIVITY INITIALISATION
@@ -95,6 +105,13 @@ public class MainActivity extends AppCompatActivity {
     ) {
 
         super.onCreate(savedInstanceState);
+
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        if (user == null) {
+            redirectToAuthentication();
+            return;
+        }
+        dashboardUserId = user.getUid();
 
         configureSystemBars();
 
@@ -115,6 +132,73 @@ public class MainActivity extends AppCompatActivity {
     // ==========================================
     // INITIALISE VIEW REFERENCES
     // ==========================================
+
+    // FT-03D - Check session and synchronize on foreground entry.
+    @Override
+    protected void onStart() {
+        super.onStart();
+
+        if (redirectingToAuth || isFinishing()) {
+            return;
+        }
+
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        if (user == null || !user.getUid().equals(dashboardUserId)) {
+            redirectToAuthentication();
+            return;
+        }
+
+        synchronizeUserProfile(user.getUid());
+    }
+
+    private void synchronizeUserProfile(@NonNull String uid) {
+        if (profileSyncInProgress || uid.equals(syncedUserId)) {
+            return;
+        }
+
+        profileSyncInProgress = true;
+
+        FirestoreRepository.getInstance()
+                .syncCurrentUserProfile()
+                .addOnCompleteListener(task -> {
+                    profileSyncInProgress = false;
+
+                    if (isFinishing() || isDestroyed()) {
+                        return;
+                    }
+
+                    FirebaseUser currentUser =
+                            FirebaseAuth.getInstance().getCurrentUser();
+                    if (currentUser == null || !uid.equals(currentUser.getUid())) {
+                        return;
+                    }
+
+                    if (task.isSuccessful()) {
+                        syncedUserId = uid;
+                        Log.i(LOG_TAG, "User profile synchronized successfully.");
+                    } else {
+                        Log.w(LOG_TAG, "Profile synchronization failed.",
+                                task.getException());
+                        android.widget.Toast.makeText(
+                                MainActivity.this,
+                                "Profile sync failed. Reopen the app to retry.",
+                                android.widget.Toast.LENGTH_LONG
+                        ).show();
+                    }
+                });
+    }
+
+    private void redirectToAuthentication() {
+        if (redirectingToAuth || isFinishing()) {
+            return;
+        }
+        redirectingToAuth = true;
+        Intent intent = new Intent(this, AuthActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK
+                | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+        finish();
+    }
 
     private void initialiseViews() {
 
