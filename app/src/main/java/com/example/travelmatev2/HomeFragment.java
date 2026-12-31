@@ -15,23 +15,31 @@ import androidx.core.view.ViewCompat;
 import androidx.fragment.app.Fragment;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 
 /**
  * TravelMate - Home Fragment
  * ICT602 Group Project
  * JAVON GROUP
- * <p>
- * STEP 2F.9 / STEP 2G.17
- * <p>
+ *
+ * FT-03F.1 - Personalized Dashboard Greeting
+ *
  * Responsibilities:
- * 1. Inflate the premium dashboard layout.
- * 2. Initialise dashboard components.
- * 3. Display default dashboard information.
- * 4. Handle dashboard click interactions.
- * 5. Provide temporary user feedback.
- * 6. Manage Fragment view lifecycle safely.
+ * 1. Display premium dashboard.
+ * 2. Display authenticated user's name.
+ * 3. Refresh greeting when returning to Home.
+ * 4. Handle dashboard navigation.
+ * 5. Manage feature information dialogs.
+ * 6. Manage Fragment lifecycle safely.
  */
 public class HomeFragment extends Fragment {
+
+    // ==========================================
+    // FIREBASE AUTHENTICATION
+    // ==========================================
+
+    private FirebaseAuth firebaseAuth;
 
     // ==========================================
     // DASHBOARD TEXT COMPONENTS
@@ -101,10 +109,40 @@ public class HomeFragment extends Fragment {
 
         super.onViewCreated(view, savedInstanceState);
 
+        firebaseAuth = FirebaseAuth.getInstance();
+
         initialiseViews(view);
         setupDefaultDashboard();
         setupClickListeners();
         setupAccessibility(view);
+
+        updatePersonalizedGreeting();
+    }
+
+    // ==========================================
+    // REFRESH DASHBOARD WHEN RESUMED
+    // ==========================================
+
+    @Override
+    public void onResume() {
+
+        super.onResume();
+
+        updatePersonalizedGreeting();
+    }
+
+    // ==========================================
+    // REFRESH WHEN HOME BECOMES VISIBLE
+    // ==========================================
+
+    @Override
+    public void onHiddenChanged(boolean hidden) {
+
+        super.onHiddenChanged(hidden);
+
+        if (!hidden) {
+            updatePersonalizedGreeting();
+        }
     }
 
     // ==========================================
@@ -112,8 +150,6 @@ public class HomeFragment extends Fragment {
     // ==========================================
 
     private void initialiseViews(@NonNull View view) {
-
-        // Text components
 
         txtDashboardWelcome =
                 view.findViewById(R.id.txtDashboardWelcome);
@@ -124,15 +160,11 @@ public class HomeFragment extends Fragment {
         txtLocationDescription =
                 view.findViewById(R.id.txtLocationDescription);
 
-        // Buttons
-
         btnDashboardProfile =
                 view.findViewById(R.id.btnDashboardProfile);
 
         btnRefreshLocation =
                 view.findViewById(R.id.btnRefreshLocation);
-
-        // Core feature cards
 
         cardSmartNavigation =
                 view.findViewById(R.id.cardSmartNavigation);
@@ -145,8 +177,6 @@ public class HomeFragment extends Fragment {
 
         cardQiblahFinder =
                 view.findViewById(R.id.cardQiblahFinder);
-
-        // Journey card
 
         cardMyJourney =
                 view.findViewById(R.id.cardMyJourney);
@@ -172,23 +202,105 @@ public class HomeFragment extends Fragment {
     }
 
     // ==========================================
+    // PERSONALIZED DASHBOARD GREETING
+    // ==========================================
+
+    private void updatePersonalizedGreeting() {
+
+        if (txtDashboardWelcome == null || !isAdded()) {
+            return;
+        }
+
+        if (firebaseAuth == null) {
+            firebaseAuth = FirebaseAuth.getInstance();
+        }
+
+        FirebaseUser currentUser =
+                firebaseAuth.getCurrentUser();
+
+        // Display default greeting if no user is signed in.
+
+        if (currentUser == null) {
+
+            txtDashboardWelcome.setText(
+                    R.string.dashboard_welcome
+            );
+
+            return;
+        }
+
+        String displayName =
+                currentUser.getDisplayName();
+
+        // Display default greeting if name is unavailable.
+
+        if (displayName == null
+                || displayName.trim().isEmpty()) {
+
+            txtDashboardWelcome.setText(
+                    R.string.dashboard_welcome
+            );
+
+            return;
+        }
+
+        // Display the authenticated user's full name.
+
+        String greeting =
+                "Welcome, " + displayName.trim() + "!";
+
+        txtDashboardWelcome.setText(greeting);
+    }
+
+    // ==========================================
     // DASHBOARD ACCESSIBILITY
     // ==========================================
 
     private void setupAccessibility(@NonNull View view) {
-        ViewCompat.setAccessibilityHeading(view.findViewById(R.id.txtDashboardTitle), true);
-        ViewCompat.setAccessibilityHeading(view.findViewById(R.id.txtLocationLabel), true);
-        ViewCompat.setAccessibilityHeading(view.findViewById(R.id.txtTravelEssentials), true);
-        ViewCompat.setAccessibilityHeading(view.findViewById(R.id.txtMyJourney), true);
 
-        ViewCompat.setScreenReaderFocusable(cardSmartNavigation, true);
-        ViewCompat.setScreenReaderFocusable(cardCameraTranslator, true);
-        ViewCompat.setScreenReaderFocusable(cardVoiceTranslator, true);
-        ViewCompat.setScreenReaderFocusable(cardQiblahFinder, true);
-        ViewCompat.setScreenReaderFocusable(cardMyJourney, true);
+        ViewCompat.setAccessibilityHeading(
+                view.findViewById(R.id.txtDashboardTitle),
+                true
+        );
+
+        ViewCompat.setAccessibilityHeading(
+                view.findViewById(R.id.txtLocationLabel),
+                true
+        );
+
+        ViewCompat.setAccessibilityHeading(
+                view.findViewById(R.id.txtTravelEssentials),
+                true
+        );
+
+        ViewCompat.setAccessibilityHeading(
+                view.findViewById(R.id.txtMyJourney),
+                true
+        );
+
+        ViewCompat.setScreenReaderFocusable(
+                cardSmartNavigation, true
+        );
+
+        ViewCompat.setScreenReaderFocusable(
+                cardCameraTranslator, true
+        );
+
+        ViewCompat.setScreenReaderFocusable(
+                cardVoiceTranslator, true
+        );
+
+        ViewCompat.setScreenReaderFocusable(
+                cardQiblahFinder, true
+        );
+
+        ViewCompat.setScreenReaderFocusable(
+                cardMyJourney, true
+        );
 
         txtCurrentLocation.setAccessibilityLiveRegion(
-                View.ACCESSIBILITY_LIVE_REGION_POLITE);
+                View.ACCESSIBILITY_LIVE_REGION_POLITE
+        );
     }
 
     // ==========================================
@@ -197,43 +309,29 @@ public class HomeFragment extends Fragment {
 
     private void setupClickListeners() {
 
-        // Profile button
-
         btnDashboardProfile.setOnClickListener(
                 view -> openProfile()
         );
-
-        // Refresh location button
 
         btnRefreshLocation.setOnClickListener(
                 view -> refreshCurrentLocation()
         );
 
-        // Smart Navigation
-
         cardSmartNavigation.setOnClickListener(
                 view -> openSmartNavigation()
         );
-
-        // Camera Translator
 
         cardCameraTranslator.setOnClickListener(
                 view -> openCameraTranslator()
         );
 
-        // Voice Translator
-
         cardVoiceTranslator.setOnClickListener(
                 view -> openVoiceTranslator()
         );
 
-        // Qiblah Finder
-
         cardQiblahFinder.setOnClickListener(
                 view -> openQiblahFinder()
         );
-
-        // My Journey
 
         cardMyJourney.setOnClickListener(
                 view -> openMyJourney()
@@ -247,6 +345,7 @@ public class HomeFragment extends Fragment {
     private void openProfile() {
 
         if (getActivity() instanceof MainActivity) {
+
             ((MainActivity) getActivity())
                     .navigateToTab(R.id.nav_profile);
         }
@@ -348,6 +447,7 @@ public class HomeFragment extends Fragment {
     private void openMyJourney() {
 
         if (getActivity() instanceof MainActivity) {
+
             ((MainActivity) getActivity())
                     .navigateToTab(R.id.nav_trips);
         }
@@ -425,8 +525,6 @@ public class HomeFragment extends Fragment {
         if (!canShowDialog()) {
             return;
         }
-
-        // Prevent duplicate dialogs.
 
         if (activeDialog != null
                 && activeDialog.isShowing()) {
@@ -510,8 +608,6 @@ public class HomeFragment extends Fragment {
     @Override
     public void onDestroyView() {
 
-        // Close any active dialog.
-
         if (activeDialog != null) {
 
             activeDialog.setOnDismissListener(null);
@@ -519,28 +615,22 @@ public class HomeFragment extends Fragment {
             activeDialog = null;
         }
 
-        // Remove click listeners.
-
         clearClickListeners();
-
-        // Clear text component references.
 
         txtDashboardWelcome = null;
         txtCurrentLocation = null;
         txtLocationDescription = null;
 
-        // Clear button references.
-
         btnDashboardProfile = null;
         btnRefreshLocation = null;
-
-        // Clear feature card references.
 
         cardSmartNavigation = null;
         cardCameraTranslator = null;
         cardVoiceTranslator = null;
         cardQiblahFinder = null;
         cardMyJourney = null;
+
+        firebaseAuth = null;
 
         super.onDestroyView();
     }

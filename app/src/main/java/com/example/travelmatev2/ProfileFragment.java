@@ -29,7 +29,7 @@ import com.google.firebase.auth.UserProfileChangeRequest;
  * ICT602 Group Project
  * JAVON GROUP
  *
- * FT-02C.6
+ * FT-03E - Firestore profile synchronization
  *
  * Features:
  * - Firebase user profile
@@ -474,49 +474,61 @@ public class ProfileFragment extends Fragment {
 
         user.updateProfile(request)
                 .addOnCompleteListener(task -> {
-
-                    isUpdatingProfile = false;
-
-                    if (!isViewAvailable()) {
+                    if (!task.isSuccessful()) {
+                        finishProfileUpdate(dialog, editName, false,
+                                "Unable to update profile. Please try again.");
                         return;
                     }
 
-                    if (task.isSuccessful()) {
-
-                        dialog.dismiss();
-
-                        refreshUserProfile();
-
-                        showToast(
-                                "Profile updated successfully."
-                        );
-
-                    } else {
-
-                        if (dialog.isShowing()) {
-
-                            dialog.setCancelable(true);
-
-                            editName.setEnabled(true);
-
-                            dialog.getButton(
-                                    AlertDialog.BUTTON_POSITIVE
-                            ).setEnabled(true);
-
-                            dialog.getButton(
-                                    AlertDialog.BUTTON_NEGATIVE
-                            ).setEnabled(true);
-
-                            dialog.getButton(
-                                    AlertDialog.BUTTON_POSITIVE
-                            ).setText("Save");
-                        }
-
-                        showToast(
-                                "Unable to update profile. Please try again."
-                        );
+                    FirebaseUser current = firebaseAuth.getCurrentUser();
+                    if (current == null || !user.getUid().equals(current.getUid())) {
+                        finishProfileUpdate(dialog, editName, false,
+                                "Session changed. Please sign in again.");
+                        return;
                     }
+
+                    // Synchronize Auth identity to Firestore, creating the
+                    // document if necessary and preserving createdAt.
+                    FirestoreRepository.getInstance()
+                            .syncCurrentUserProfile()
+                            .addOnCompleteListener(syncTask -> {
+                                if (syncTask.isSuccessful()) {
+                                    android.util.Log.i("TravelMateFirestore",
+                                            "Profile update synchronized successfully.");
+                                    finishProfileUpdate(dialog, editName, true,
+                                            "Profile updated and synchronized successfully.");
+                                } else {
+                                    android.util.Log.w("TravelMateFirestore",
+                                            "Profile update synchronization failed.",
+                                            syncTask.getException());
+                                    finishProfileUpdate(dialog, editName, false,
+                                            "Name saved to your account, but database sync failed. Please tap Save to retry.");
+                                }
+                            });
                 });
+    }
+
+    private void finishProfileUpdate(AlertDialog dialog,
+                                     TextInputEditText editName,
+                                     boolean success,
+                                     String message) {
+        isUpdatingProfile = false;
+        if (!isViewAvailable()) {
+            return;
+        }
+        refreshUserProfile();
+        if (activeDialog == dialog && dialog.isShowing()) {
+            if (success) {
+                dialog.dismiss();
+            } else {
+                dialog.setCancelable(true);
+                editName.setEnabled(true);
+                dialog.getButton(AlertDialog.BUTTON_POSITIVE).setEnabled(true);
+                dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setEnabled(true);
+                dialog.getButton(AlertDialog.BUTTON_POSITIVE).setText("Save");
+            }
+        }
+        showToast(message);
     }
 
     // ==========================================
