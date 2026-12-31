@@ -46,16 +46,20 @@ public class HomeFragment extends Fragment {
     public View onCreateView(
             @NonNull LayoutInflater inflater,
             @Nullable ViewGroup container,
-            @Nullable Bundle savedInstanceState) {
-
-        return inflater.inflate(R.layout.fragment_home, container, false);
+            @Nullable Bundle savedInstanceState
+    ) {
+        return inflater.inflate(
+                R.layout.fragment_home,
+                container,
+                false
+        );
     }
 
     @Override
     public void onViewCreated(
             @NonNull View view,
-            @Nullable Bundle savedInstanceState) {
-
+            @Nullable Bundle savedInstanceState
+    ) {
         super.onViewCreated(view, savedInstanceState);
 
         firebaseAuth = FirebaseAuth.getInstance();
@@ -83,24 +87,49 @@ public class HomeFragment extends Fragment {
     }
 
     private void initialiseViews(@NonNull View view) {
-        txtDashboardWelcome = view.findViewById(R.id.txtDashboardWelcome);
-        txtCurrentLocation = view.findViewById(R.id.txtCurrentLocation);
-        txtLocationDescription = view.findViewById(R.id.txtLocationDescription);
+        txtDashboardWelcome =
+                view.findViewById(R.id.txtDashboardWelcome);
 
-        btnDashboardProfile = view.findViewById(R.id.btnDashboardProfile);
-        btnRefreshLocation = view.findViewById(R.id.btnRefreshLocation);
+        txtCurrentLocation =
+                view.findViewById(R.id.txtCurrentLocation);
 
-        cardSmartNavigation = view.findViewById(R.id.cardSmartNavigation);
-        cardCameraTranslator = view.findViewById(R.id.cardCameraTranslator);
-        cardVoiceTranslator = view.findViewById(R.id.cardVoiceTranslator);
-        cardQiblahFinder = view.findViewById(R.id.cardQiblahFinder);
-        cardMyJourney = view.findViewById(R.id.cardMyJourney);
+        txtLocationDescription =
+                view.findViewById(R.id.txtLocationDescription);
+
+        btnDashboardProfile =
+                view.findViewById(R.id.btnDashboardProfile);
+
+        btnRefreshLocation =
+                view.findViewById(R.id.btnRefreshLocation);
+
+        cardSmartNavigation =
+                view.findViewById(R.id.cardSmartNavigation);
+
+        cardCameraTranslator =
+                view.findViewById(R.id.cardCameraTranslator);
+
+        cardVoiceTranslator =
+                view.findViewById(R.id.cardVoiceTranslator);
+
+        cardQiblahFinder =
+                view.findViewById(R.id.cardQiblahFinder);
+
+        cardMyJourney =
+                view.findViewById(R.id.cardMyJourney);
     }
 
     private void setupDefaultDashboard() {
-        txtDashboardWelcome.setText(R.string.dashboard_welcome);
-        txtCurrentLocation.setText(R.string.dashboard_location_default);
-        txtLocationDescription.setText(R.string.dashboard_location_description);
+        txtDashboardWelcome.setText(
+                R.string.dashboard_welcome
+        );
+
+        txtCurrentLocation.setText(
+                R.string.dashboard_location_default
+        );
+
+        txtLocationDescription.setText(
+                R.string.dashboard_location_description
+        );
     }
 
     private void updatePersonalizedGreeting() {
@@ -112,112 +141,178 @@ public class HomeFragment extends Fragment {
             firebaseAuth = FirebaseAuth.getInstance();
         }
 
-        FirebaseUser currentUser = firebaseAuth.getCurrentUser();
+        FirebaseUser currentUser =
+                firebaseAuth.getCurrentUser();
 
         if (currentUser == null) {
-            txtDashboardWelcome.setText(R.string.dashboard_welcome);
+            txtDashboardWelcome.setText(
+                    R.string.dashboard_welcome
+            );
             return;
         }
 
         String displayName = currentUser.getDisplayName();
 
-        if (displayName == null || displayName.trim().isEmpty()) {
-            txtDashboardWelcome.setText(R.string.dashboard_welcome);
+        if (displayName == null
+                || displayName.trim().isEmpty()) {
+
+            txtDashboardWelcome.setText(
+                    R.string.dashboard_welcome
+            );
             return;
         }
 
-        String greeting = "Welcome, " + displayName.trim() + "!";
+        String greeting =
+                "Welcome, " + displayName.trim() + "!";
+
         txtDashboardWelcome.setText(greeting);
     }
 
     private void setupAccessibility(@NonNull View view) {
         ViewCompat.setAccessibilityHeading(
-                view.findViewById(R.id.txtDashboardTitle), true);
+                view.findViewById(R.id.txtDashboardTitle),
+                true
+        );
 
         ViewCompat.setAccessibilityHeading(
-                view.findViewById(R.id.txtLocationLabel), true);
+                view.findViewById(R.id.txtLocationLabel),
+                true
+        );
 
         ViewCompat.setAccessibilityHeading(
-                view.findViewById(R.id.txtTravelEssentials), true);
+                view.findViewById(R.id.txtTravelEssentials),
+                true
+        );
 
         ViewCompat.setAccessibilityHeading(
-                view.findViewById(R.id.txtMyJourney), true);
+                view.findViewById(R.id.txtMyJourney),
+                true
+        );
 
-        ViewCompat.setScreenReaderFocusable(cardSmartNavigation, true);
-        ViewCompat.setScreenReaderFocusable(cardCameraTranslator, true);
-        ViewCompat.setScreenReaderFocusable(cardVoiceTranslator, true);
-        ViewCompat.setScreenReaderFocusable(cardQiblahFinder, true);
-        ViewCompat.setScreenReaderFocusable(cardMyJourney, true);
+        ViewCompat.setScreenReaderFocusable(
+                cardSmartNavigation,
+                true
+        );
+
+        ViewCompat.setScreenReaderFocusable(
+                cardCameraTranslator,
+                true
+        );
+
+        ViewCompat.setScreenReaderFocusable(
+                cardVoiceTranslator,
+                true
+        );
+
+        ViewCompat.setScreenReaderFocusable(
+                cardQiblahFinder,
+                true
+        );
+
+        ViewCompat.setScreenReaderFocusable(
+                cardMyJourney,
+                true
+        );
 
         txtCurrentLocation.setAccessibilityLiveRegion(
-                View.ACCESSIBILITY_LIVE_REGION_POLITE);
+                View.ACCESSIBILITY_LIVE_REGION_POLITE
+        );
     }
 
     private void setupClickListeners() {
-        btnDashboardProfile.setOnClickListener(view -> openProfile());
-        btnRefreshLocation.setOnClickListener(view -> refreshCurrentLocation());
+        btnDashboardProfile.setOnClickListener(
+                view -> openProfile()
+        );
 
-        cardSmartNavigation.setOnClickListener(view -> openSmartNavigation());
-        cardCameraTranslator.setOnClickListener(view -> openCameraTranslator());
-        cardVoiceTranslator.setOnClickListener(view -> openVoiceTranslator());
-        cardQiblahFinder.setOnClickListener(view -> openQiblahFinder());
-        cardMyJourney.setOnClickListener(view -> openMyJourney());
+        btnRefreshLocation.setOnClickListener(
+                view -> refreshCurrentLocation()
+        );
+
+        cardSmartNavigation.setOnClickListener(
+                view -> openSmartNavigation()
+        );
+
+        cardCameraTranslator.setOnClickListener(
+                view -> openCameraTranslator()
+        );
+
+        cardVoiceTranslator.setOnClickListener(
+                view -> openVoiceTranslator()
+        );
+
+        cardQiblahFinder.setOnClickListener(
+                view -> openQiblahFinder()
+        );
+
+        cardMyJourney.setOnClickListener(
+                view -> openMyJourney()
+        );
     }
 
     private void openProfile() {
         if (getActivity() instanceof MainActivity) {
-            ((MainActivity) getActivity()).navigateToTab(R.id.nav_profile);
+            ((MainActivity) getActivity())
+                    .navigateToTab(R.id.nav_profile);
         }
     }
 
     private void refreshCurrentLocation() {
-        showComingSoonDialog(R.string.dashboard_location_refresh);
+        showComingSoonDialog(
+                R.string.dashboard_location_refresh
+        );
     }
 
     private void openSmartNavigation() {
-        if (!canShowDialog()) {
-            return;
-        }
-
-        Intent intent = new Intent(
-                requireContext(), SmartNavigationActivity.class);
-
-        startActivity(intent);
+        openFeatureActivity(
+                SmartNavigationActivity.class
+        );
     }
 
     private void openCameraTranslator() {
-        showFeatureDialog(
-                R.string.feature_camera_title,
-                R.string.feature_camera_detail);
+        openFeatureActivity(
+                CameraTranslatorActivity.class
+        );
     }
 
     private void openVoiceTranslator() {
         showFeatureDialog(
                 R.string.feature_voice_title,
-                R.string.feature_voice_detail);
+                R.string.feature_voice_detail
+        );
     }
 
     private void openQiblahFinder() {
+        openFeatureActivity(
+                QiblahFinderActivity.class
+        );
+    }
+
+    private void openMyJourney() {
+        if (getActivity() instanceof MainActivity) {
+            ((MainActivity) getActivity())
+                    .navigateToTab(R.id.nav_trips);
+        }
+    }
+
+    private void openFeatureActivity(
+            @NonNull Class<?> activityClass
+    ) {
         if (!canShowDialog()) {
             return;
         }
 
         Intent intent = new Intent(
-                requireContext(), QiblahFinderActivity.class);
+                requireContext(),
+                activityClass
+        );
 
         startActivity(intent);
     }
 
-    private void openMyJourney() {
-        if (getActivity() instanceof MainActivity) {
-            ((MainActivity) getActivity()).navigateToTab(R.id.nav_trips);
-        }
-    }
-
     private void showFeatureDialog(
             @StringRes int titleResId,
-            @StringRes int detailResId) {
-
+            @StringRes int detailResId
+    ) {
         if (!canShowDialog()) {
             return;
         }
@@ -226,48 +321,62 @@ public class HomeFragment extends Fragment {
         String featureDetail = getString(detailResId);
 
         String developmentMessage = getString(
-                R.string.message_feature_development, featureTitle);
+                R.string.message_feature_development,
+                featureTitle
+        );
 
-        String message = featureDetail + "\n\n" + developmentMessage;
+        String message = featureDetail
+                + "\n\n"
+                + developmentMessage;
 
         showInformationDialog(featureTitle, message);
     }
 
-    private void showComingSoonDialog(@StringRes int titleResId) {
+    private void showComingSoonDialog(
+            @StringRes int titleResId
+    ) {
         if (!canShowDialog()) {
             return;
         }
 
-        String featureTitle = getString(titleResId);
+        String title = getString(titleResId);
 
         String message = getString(
-                R.string.message_feature_development, featureTitle);
+                R.string.message_feature_development,
+                title
+        );
 
-        showInformationDialog(featureTitle, message);
+        showInformationDialog(title, message);
     }
 
     private void showInformationDialog(
             @NonNull String title,
-            @NonNull String message) {
-
+            @NonNull String message
+    ) {
         if (!canShowDialog()) {
             return;
         }
 
-        if (activeDialog != null && activeDialog.isShowing()) {
+        if (activeDialog != null
+                && activeDialog.isShowing()) {
             return;
         }
 
-        activeDialog = new MaterialAlertDialogBuilder(requireContext())
-                .setTitle(title)
-                .setMessage(message)
-                .setPositiveButton(
-                        R.string.button_ok,
-                        (dialog, which) -> dialog.dismiss())
-                .setCancelable(true)
-                .create();
+        activeDialog =
+                new MaterialAlertDialogBuilder(requireContext())
+                        .setTitle(title)
+                        .setMessage(message)
+                        .setPositiveButton(
+                                R.string.button_ok,
+                                (dialog, which) -> dialog.dismiss()
+                        )
+                        .setCancelable(true)
+                        .create();
 
-        activeDialog.setOnDismissListener(dialog -> activeDialog = null);
+        activeDialog.setOnDismissListener(
+                dialog -> activeDialog = null
+        );
+
         activeDialog.show();
     }
 

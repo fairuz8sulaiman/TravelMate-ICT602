@@ -27,48 +27,65 @@ public class ToolsFragment extends Fragment {
     @Override
     public void onViewCreated(
             @NonNull View view,
-            @Nullable Bundle savedInstanceState) {
-
+            @Nullable Bundle savedInstanceState
+    ) {
         super.onViewCreated(view, savedInstanceState);
 
         configureAccessibility(view);
         initialiseFeatureCards(view);
     }
 
-    private void configureAccessibility(@NonNull View rootView) {
+    private void configureAccessibility(
+            @NonNull View rootView
+    ) {
         ViewCompat.setAccessibilityHeading(
-                rootView.findViewById(R.id.txtToolsTitle), true);
+                rootView.findViewById(R.id.txtToolsTitle),
+                true
+        );
 
         ViewCompat.setAccessibilityHeading(
-                rootView.findViewById(R.id.txtToolsCoreFeaturesTitle), true);
+                rootView.findViewById(R.id.txtToolsCoreFeaturesTitle),
+                true
+        );
 
-        ViewCompat.setScreenReaderFocusable(
-                rootView.findViewById(R.id.cardToolsNavigation), true);
+        int[] featureCardIds = {
+                R.id.cardToolsNavigation,
+                R.id.cardToolsCamera,
+                R.id.cardToolsVoice,
+                R.id.cardToolsQiblah
+        };
 
-        ViewCompat.setScreenReaderFocusable(
-                rootView.findViewById(R.id.cardToolsCamera), true);
-
-        ViewCompat.setScreenReaderFocusable(
-                rootView.findViewById(R.id.cardToolsVoice), true);
-
-        ViewCompat.setScreenReaderFocusable(
-                rootView.findViewById(R.id.cardToolsQiblah), true);
+        for (int cardId : featureCardIds) {
+            ViewCompat.setScreenReaderFocusable(
+                    rootView.findViewById(cardId),
+                    true
+            );
+        }
     }
 
-    private void initialiseFeatureCards(@NonNull View rootView) {
+    private void initialiseFeatureCards(
+            @NonNull View rootView
+    ) {
         View navigationCard =
                 rootView.findViewById(R.id.cardToolsNavigation);
 
-        navigationCard.setOnClickListener(
-                view -> openSmartNavigation());
+        View cameraCard =
+                rootView.findViewById(R.id.cardToolsCamera);
 
-        configureFeatureCard(
-                rootView,
-                R.id.cardToolsCamera,
-                R.string.feature_camera_title,
-                R.string.feature_camera_detail,
-                R.string.feature_camera_hardware,
-                R.drawable.ic_camera);
+        View qiblahCard =
+                rootView.findViewById(R.id.cardToolsQiblah);
+
+        navigationCard.setOnClickListener(
+                view -> openSmartNavigation()
+        );
+
+        cameraCard.setOnClickListener(
+                view -> openCameraTranslator()
+        );
+
+        qiblahCard.setOnClickListener(
+                view -> openQiblahFinder()
+        );
 
         configureFeatureCard(
                 rootView,
@@ -76,33 +93,39 @@ public class ToolsFragment extends Fragment {
                 R.string.feature_voice_title,
                 R.string.feature_voice_detail,
                 R.string.feature_voice_hardware,
-                R.drawable.ic_voice);
-
-        View qiblahCard =
-                rootView.findViewById(R.id.cardToolsQiblah);
-
-        qiblahCard.setOnClickListener(
-                view -> openQiblahFinder());
+                R.drawable.ic_voice
+        );
     }
 
     private void openSmartNavigation() {
-        openFeatureActivity(SmartNavigationActivity.class);
+        openFeatureActivity(
+                SmartNavigationActivity.class
+        );
+    }
+
+    private void openCameraTranslator() {
+        openFeatureActivity(
+                CameraTranslatorActivity.class
+        );
     }
 
     private void openQiblahFinder() {
-        openFeatureActivity(QiblahFinderActivity.class);
+        openFeatureActivity(
+                QiblahFinderActivity.class
+        );
     }
 
-    private void openFeatureActivity(@NonNull Class<?> activityClass) {
-        if (!isAdded() || getView() == null
-                || getActivity() == null
-                || getActivity().isFinishing()
-                || getActivity().isDestroyed()) {
+    private void openFeatureActivity(
+            @NonNull Class<?> activityClass
+    ) {
+        if (!canInteract()) {
             return;
         }
 
         Intent intent = new Intent(
-                requireContext(), activityClass);
+                requireContext(),
+                activityClass
+        );
 
         startActivity(intent);
     }
@@ -113,42 +136,48 @@ public class ToolsFragment extends Fragment {
             @StringRes int titleRes,
             @StringRes int descriptionRes,
             @StringRes int hardwareRes,
-            @DrawableRes int iconRes) {
-
+            @DrawableRes int iconRes
+    ) {
         View featureCard = rootView.findViewById(cardId);
 
-        featureCard.setOnClickListener(view ->
-                showFeatureInformationDialog(
+        featureCard.setOnClickListener(
+                view -> showFeatureInformationDialog(
                         titleRes,
                         descriptionRes,
                         hardwareRes,
-                        iconRes));
+                        iconRes
+                )
+        );
     }
 
     private void showFeatureInformationDialog(
             @StringRes int titleRes,
             @StringRes int descriptionRes,
             @StringRes int hardwareRes,
-            @DrawableRes int iconRes) {
-
-        if (!isAdded() || getView() == null
-                || getActivity() == null
-                || getActivity().isFinishing()
-                || getActivity().isDestroyed()) {
+            @DrawableRes int iconRes
+    ) {
+        if (!canInteract()) {
             return;
         }
 
-        if (activeDialog != null && activeDialog.isShowing()) {
+        if (activeDialog != null
+                && activeDialog.isShowing()) {
             return;
         }
 
         String featureTitle = getString(titleRes);
         String featureDescription = getString(descriptionRes);
-        String hardwareLabel = getString(R.string.tools_hardware_label);
+
+        String hardwareLabel = getString(
+                R.string.tools_hardware_label
+        );
+
         String hardwareDescription = getString(hardwareRes);
 
         String developmentMessage = getString(
-                R.string.message_feature_development, featureTitle);
+                R.string.message_feature_development,
+                featureTitle
+        );
 
         String dialogMessage = featureDescription
                 + "\n\n"
@@ -158,22 +187,39 @@ public class ToolsFragment extends Fragment {
                 + "\n\n"
                 + developmentMessage;
 
-        activeDialog = new MaterialAlertDialogBuilder(requireContext())
-                .setTitle(featureTitle)
-                .setIcon(iconRes)
-                .setMessage(dialogMessage)
-                .setPositiveButton(
-                        R.string.button_ok,
-                        (dialog, which) -> dialog.dismiss())
-                .setCancelable(true)
-                .create();
+        activeDialog =
+                new MaterialAlertDialogBuilder(requireContext())
+                        .setTitle(featureTitle)
+                        .setIcon(iconRes)
+                        .setMessage(dialogMessage)
+                        .setPositiveButton(
+                                R.string.button_ok,
+                                (dialog, which) -> dialog.dismiss()
+                        )
+                        .setCancelable(true)
+                        .create();
 
-        activeDialog.setOnDismissListener(dialog -> activeDialog = null);
+        activeDialog.setOnDismissListener(
+                dialog -> activeDialog = null
+        );
+
         activeDialog.show();
 
         activeDialog.getButton(AlertDialog.BUTTON_POSITIVE)
-                .setTextColor(ContextCompat.getColor(
-                        requireContext(), R.color.dashboard_gold));
+                .setTextColor(
+                        ContextCompat.getColor(
+                                requireContext(),
+                                R.color.dashboard_gold
+                        )
+                );
+    }
+
+    private boolean canInteract() {
+        return isAdded()
+                && getView() != null
+                && getActivity() != null
+                && !getActivity().isFinishing()
+                && !getActivity().isDestroyed();
     }
 
     @Override
